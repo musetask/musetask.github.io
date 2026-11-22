@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>残差网络：一个两层例子算到底 · 前向、反向与根本原理</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f8f'/%3E%3Cpath d='M9 8h9a4.5 4.5 0 0 1 0 9H9zm0 9h9a4.5 4.5 0 0 1 0 9H9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/detail.css">
+<script>(function(){try{var t=localStorage.getItem('pdf2html-theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){}})();</script>
+</head>
+<body class="detail">
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <a class="btn" href="../index.html" title="目录">&#9776;</a>
+  <a class="brand" href="index.html">残差网络算到底</a>
+  <button class="btn" id="themeToggle" aria-label="切换深色模式">&#9788;</button>
+</header>
+<main id="main">
+
+<h1>残差网络：一个两层例子算到底</h1>
+<p class="eq-note">原创中文讲解。起点是一个具体问题：<strong>为什么给两层网络加一条「把输入直接加回来」的线，效果会完全不同？</strong>本文不满足于比喻——前向传播用三组数字逐步算完，反向传播把每个梯度都算出具体数值（全部数字均经脚本验算、并用有限差分复核过），最后再讲三层根本原理：雅可比里的 \(+I\)、展开后的求和结构、以及 \(2^n\) 条路径的集成视角。读者假设：会矩阵乘向量、知道链式法则。</p>
+
+<div class="key"><span class="tag">一句话主线</span>
+<p>残差连接做的事只有一件：<strong>把「每层必须从头造出输出」改成「每层只需要在输入的基础上改一点」</strong>。前向看，它让恒等映射的代价从「精心调参」变成「权重归零」；反向看，它在雅可比里硬塞了一个单位矩阵 \(I\)，给梯度留了一条不经过任何权重的直达通道。这两件事是同一个 \(+x\) 的一体两面。</p>
+</div>
+
+<h2>目录</h2>
+<ol>
+<li><a href="#s1">根本问题：网络变深，为什么反而变差</a></li>
+<li><a href="#s2">结构与记号：一个两层残差块</a></li>
+<li><a href="#s3">前向例一：权重全零时，恒等映射是免费的</a></li>
+<li><a href="#s4">前向例二：一组非零权重，一步不跳地算完</a></li>
+<li><a href="#s5">前向例三：微调只需要学差值（附普通网络对照）</a></li>
+<li><a href="#s6">反向传播的一般公式：雅可比里的 \(+I\)</a></li>
+<li><a href="#s7">反向算到底：每个梯度的具体数值</a></li>
+<li><a href="#s8">堆深之后：梯度为什么不再指数衰减</a></li>
+<li><a href="#s9">根本原理一：展开视角——输出 = 输入 + 所有修正之和</a></li>
+<li><a href="#s10">根本原理二：动力学视角——残差网络是离散的 ODE</a></li>
+<li><a href="#s11">根本原理三：路径视角——\(2^n\) 条路径的集成</a></li>
+<li><a href="#s12">两个容易忽略的细节</a></li>
+<li><a href="#s13">从 ResNet 到 Transformer 的残差流</a></li>
+</ol>
+
+<h2 id="s1">一、根本问题：网络变深，为什么反而变差</h2>
+
+<p>直觉上，网络加深只应该更好不会更差。理由很朴素：假设一个 20 层网络已经学到了某个不错的函数，那么 56 层网络<strong>至少</strong>可以做到一样好——前 20 层照抄，多出来的 36 层只需要做恒等映射（identity mapping），把输入原样传出即可。更深网络的可达函数集合理应包含浅层网络的，训练误差不该更高。</p>
+
+<p>但 ResNet 论文（He et al., 2015）在 CIFAR-10 和 ImageNet 上实测到的恰恰相反：56 层普通网络的<strong>训练误差</strong>比 20 层还高。注意是训练误差，不是测试误差——所以这不是过拟合，而是<strong>优化失败</strong>：解明明存在（照抄 + 恒等），梯度下降就是找不到。这个现象叫<strong>退化问题（degradation problem）</strong>。</p>
+
+<div class="key"><span class="tag">关键追问</span>
+<p>为什么「多出来的层做恒等映射」这么难？因为对普通网络的一层 \(y=\mathrm{ReLU}(Wx+b)\) 来说，恒等映射是一个<strong>需要精确配合的解</strong>：\(W\) 要恰好是单位矩阵、\(b\) 要恰好是 0，而且 ReLU 还会把负分量直接砍掉——输入里只要有负数，单靠一层 ReLU 网络连恒等都表示不出来（输出分量永远 \(\ge 0\)）。两层叠起来、再堆上几十层，这个「精确配合」要在每一层同时成立，优化器要在参数空间里找一根针。</p>
+</div>
+
+<p>残差网络的回答是：<strong>不要让网络层去表示恒等映射，把恒等映射写死在结构里。</strong>每层只学「想改动的那一点点」，不想改就把权重推向 0——推向 0 恰好是优化器最擅长的事（权重衰减甚至在天天帮它往 0 推）。下面用数字把这句话算实。</p>
+
+<h2 id="s2">二、结构与记号：一个两层残差块</h2>
+
+<p>全文只用这一个最小结构：输入 \(x\in\mathbb{R}^2\)，经过两层线性变换，中间过一次 ReLU，最后把原始输入加回来，再过一次 ReLU：</p>
+
+\[ z_1 = W_1 x + b_1,\qquad h_1 = \mathrm{ReLU}(z_1), \]
+\[ F(x) = W_2 h_1 + b_2, \]
+\[ y = \mathrm{ReLU}\big(F(x) + x\big). \]
+
+<p>其中 \(W_1,W_2\in\mathbb{R}^{2\times 2}\)，\(b_1,b_2\in\mathbb{R}^2\)。三件事先说清：</p>
+<ul>
+<li>\(F(x)\) 叫<strong>残差分支（residual branch）</strong>：这两层网络真正计算的东西。它的官方名字叫「残差」，因为如果期望的完整映射是 \(H(x)\)，那么 \(F(x)=H(x)-x\)，正是「目标与输入之差」——残差在数值分析里就是「还差多少」的意思。</li>
+<li>\(+x\) 这条不经过任何参数的线叫<strong>跳跃连接（skip connection）</strong>或恒等捷径（identity shortcut）。它没有权重、没有参数、不参与「学习」，是纯结构。</li>
+<li>为了让 \(F(x)\) 能和 \(x\) 逐分量相加，残差块要求<strong>输入输出同维</strong>。维度要变时（比如通道数翻倍），捷径上可以加一个 \(1\times1\) 卷积做投影，但那是工程变体，原理不变。本文只谈同维情形。</li>
+</ul>
+
+<p>对照组是<strong>普通两层网络</strong>：把 \(+x\) 删掉，\(y=\mathrm{ReLU}(F(x))\)。全文每个例子都会把两组并排算，这样「差别到底出在哪一步」看得最清楚。</p>
+
+<h2 id="s3">三、前向例一：权重全零时，恒等映射是免费的</h2>
+
+<p>取 Gemini 对话里用的那个输入，并假设训练后这一块「认为最好的动作就是保持原样」：</p>
+
+\[ x=\begin{bmatrix}10\\2\end{bmatrix},\qquad
+W_1=\begin{bmatrix}0&0\\0&0\end{bmatrix},\ b_1=\begin{bmatrix}0\\0\end{bmatrix},\qquad
+W_2=\begin{bmatrix}0&0\\0&0\end{bmatrix},\ b_2=\begin{bmatrix}0\\0\end{bmatrix}. \]
+
+<p>逐步算：</p>
+
+\[ z_1 = W_1x+b_1 = \begin{bmatrix}0\\0\end{bmatrix},\qquad
+h_1=\mathrm{ReLU}(z_1)=\begin{bmatrix}0\\0\end{bmatrix}, \]
+\[ F(x)=W_2h_1+b_2=\begin{bmatrix}0\\0\end{bmatrix}, \]
+\[ y=\mathrm{ReLU}\big(F(x)+x\big)=\mathrm{ReLU}\left(\begin{bmatrix}0\\0\end{bmatrix}+\begin{bmatrix}10\\2\end{bmatrix}\right)=\begin{bmatrix}10\\2\end{bmatrix}=x. \]
+
+<p>残差分支算出了一个彻头彻尾的 0，但输出<strong>完好无损</strong>——因为信息根本不靠残差分支传递，捷径把它原样送过来了。这就是「恒等映射免费」的字面意思：\(F\equiv 0\) 与 \(H(x)=x\) 在残差结构里是同一件事。</p>
+
+<p>再看对照组：同样的零权重，普通网络输出 \(y=\mathrm{ReLU}(F(x))=[0,0]^T\)——输入被彻底销毁。对普通网络，零权重是「什么都不输出」；对残差网络，零权重是「什么都不改变」。深层网络的默认状态因此完全不同：残差网络初始化时每层 \(F\approx 0\)，整个网络近似恒等，信号可以先无损地穿过去，再在训练中逐层学「要改哪里」；普通深网络初始化时信号每过一层就被随机矩阵搅一次，还没开始学，信息已经丢了大半。</p>
+
+<h2 id="s4">四、前向例二：一组非零权重，一步不跳地算完</h2>
+
+<p>零权重例子容易给人错觉，以为残差块「平时什么都不干」。换一组实打实的非零权重，换一个小一点的输入，把每一步的矩阵乘法都展开：</p>
+
+\[ x=\begin{bmatrix}2\\1\end{bmatrix},\qquad
+W_1=\begin{bmatrix}1&1\\0&1\end{bmatrix},\ b_1=\begin{bmatrix}0\\0\end{bmatrix},\qquad
+W_2=\begin{bmatrix}1&0\\1&1\end{bmatrix},\ b_2=\begin{bmatrix}0\\0\end{bmatrix}. \]
+
+<p><strong>第一步：第一层线性变换。</strong>矩阵乘向量的算法是「输出的每个分量 = 矩阵对应行与输入的点积」：</p>
+
+\[ z_1 = W_1x = \begin{bmatrix}1&1\\0&1\end{bmatrix}\begin{bmatrix}2\\1\end{bmatrix}
+=\begin{bmatrix}1\times 2 + 1\times 1\\ 0\times 2 + 1\times 1\end{bmatrix}
+=\begin{bmatrix}3\\1\end{bmatrix}. \]
+
+<p><strong>第二步：ReLU。</strong>两个分量都是正数，ReLU 原样放行：</p>
+
+\[ h_1=\mathrm{ReLU}(z_1)=\begin{bmatrix}3\\1\end{bmatrix}. \]
+
+<p><strong>第三步：第二层线性变换，得到残差。</strong></p>
+
+\[ F(x)=W_2h_1=\begin{bmatrix}1&0\\1&1\end{bmatrix}\begin{bmatrix}3\\1\end{bmatrix}
+=\begin{bmatrix}1\times 3 + 0\times 1\\ 1\times 3 + 1\times 1\end{bmatrix}
+=\begin{bmatrix}3\\4\end{bmatrix}. \]
+
+<p>注意读这个结果的方式：\([3,4]^T\) <strong>不是输出</strong>，而是「修改意见」——第一维想加 3，第二维想加 4。</p>
+
+<p><strong>第四步：残差相加 + 激活。</strong></p>
+
+\[ y=\mathrm{ReLU}\big(F(x)+x\big)=\mathrm{ReLU}\left(\begin{bmatrix}3\\4\end{bmatrix}+\begin{bmatrix}2\\1\end{bmatrix}\right)=\mathrm{ReLU}\begin{bmatrix}5\\5\end{bmatrix}=\begin{bmatrix}5\\5\end{bmatrix}. \]
+
+<p>对照组在同一步得到 \(y=\mathrm{ReLU}(F(x))=[3,4]^T\)：它把「修改意见」直接当成了输出，输入 \([2,1]^T\) 本身没有出现在结果里。两个网络用了完全相同的 \(W_1,W_2\) 做完全相同的计算，唯一差别就是最后那一下 \(+x\)——一个输出「在输入基础上的修正版」，一个输出「凭空算出的新向量」。</p>
+
+<div class="plainbox">
+<p>一个有用的读法：把 \(x\) 想成底稿，\(F(x)\) 是这一块写下的修改批注，最终输出是「底稿 + 批注」。批注可以写得很少（例一：一个字不改），也可以写得很多（本例：改动比原稿还大）。结构不限制改多少，只保证「不写批注」永远是一个合法且廉价的选项。</p>
+</div>
+
+<h2 id="s5">五、前向例三：微调只需要学差值（附普通网络对照）</h2>
+
+<p>回到 \(x=[10,2]^T\)。假设任务希望输出 \([11,1]^T\)：第一维加 1，第二维减 1——一个典型的「大体不动、局部微调」。</p>
+
+<p>残差块要做的事被 \(+x\) 完全定死了：既然输出 \(=F(x)+x\)（设相加后两分量为正，外层 ReLU 不起作用），那么</p>
+
+\[ F(x) = \begin{bmatrix}11\\1\end{bmatrix}-\begin{bmatrix}10\\2\end{bmatrix}=\begin{bmatrix}+1\\-1\end{bmatrix}. \]
+
+<p>两层网络的学习目标从「造出 \([11,1]^T\)」缩水成「造出 \([+1,-1]^T\)」。目标向量的范数从 \(\sqrt{11^2+1^2}\approx 11.05\) 缩到 \(\sqrt{2}\approx 1.41\)，而且关键不在大小，在<strong>参照系</strong>：网络不需要在权重里编码「10 和 2 这两个数从哪来」——那是输入自带的，捷径负责搬运；权重只需编码「往哪边挪、挪多少」。</p>
+
+<p>对照组普通网络则必须让 \(W_2\,\mathrm{ReLU}(W_1x)\) 精确等于 \([11,1]^T\)。这意味着：输入的全部信息（包括那个 10）都要穿过两层矩阵乘法和一次 ReLU 的「针眼」，在输出端被分毫不差地重建出来，顺便再完成 +1/−1 的修改。重建和修改纠缠在同一组权重里，改任何一处都会同时扰动另一处。这就是深层普通网络难训的微观版本：<strong>每一层都被迫同时做「传递」和「加工」两件事，而这两件事对权重的要求互相打架。</strong>残差结构把它们拆开了：传递由结构（捷径）保证，加工由权重负责。</p>
+
+<h2 id="s6">六、反向传播的一般公式：雅可比里的 \(+I\)</h2>
+
+<p>前向的 \(+x\) 在反向会变成什么？先抛开外层 ReLU（下一节算数字时再把它放回来），只看加法结构 \(y=F(x)+x\)。对 \(x\) 求导：</p>
+
+\[ \frac{\partial y}{\partial x}=\frac{\partial F(x)}{\partial x}+I, \]
+
+<p>其中 \(I\) 是单位矩阵，它来自 \(\partial x/\partial x\)——捷径对输入的导数恒为 1，不经过任何权重。设最终损失为 \(\mathcal L\)，链式法则给出：</p>
+
+\[ \frac{\partial \mathcal L}{\partial x}=\frac{\partial \mathcal L}{\partial y}\left(\frac{\partial F(x)}{\partial x}+I\right)
+=\underbrace{\frac{\partial \mathcal L}{\partial y}\frac{\partial F(x)}{\partial x}}_{\text{绕残差分支回来的梯度}}
++\underbrace{\frac{\partial \mathcal L}{\partial y}}_{\text{走捷径直达的梯度}}. \]
+
+<div class="key"><span class="tag">全文最重要的一行</span>
+<p>反传回来的梯度是<strong>两项之和</strong>，不是两项之积。第二项 \(\partial\mathcal L/\partial y\) 与残差分支的权重<strong>毫无关系</strong>：哪怕 \(\partial F/\partial x\) 因为权重太小、ReLU 关断等原因变成零矩阵，第一项消失，第二项仍把梯度原封不动地送到上一层。普通网络里梯度是连乘结构，一项归零、全盘归零；残差网络里梯度是「连乘项 + 直达项」的和结构，想让总和归零，得让两项精确抵消——那是测度为零的巧合，不是常态。</p>
+</div>
+
+<p>「加法结构对梯度友好、乘法结构对梯度苛刻」是理解一切残差类设计的总钥匙。下一节把它落到数字上。</p>
+
+<h2 id="s7">七、反向算到底：每个梯度的具体数值</h2>
+
+<p>继续用例二的网络和结果：\(x=[2,1]^T\)，\(z_1=h_1=[3,1]^T\)，\(F(x)=[3,4]^T\)，\(y=[5,5]^T\)。现在给它一个目标 \(t=[4,6]^T\)，损失取最常用的平方误差：</p>
+
+\[ \mathcal L=\tfrac12\|y-t\|^2=\tfrac12\left[(5-4)^2+(5-6)^2\right]=\tfrac12(1+1)=1. \]
+
+<p>反向从损失开始，一站一站往回走。每一站的规则都是同一句话：<strong>上游梯度 × 本站的局部雅可比</strong>。</p>
+
+<p><strong>第 1 站：损失对输出。</strong>\(\mathcal L=\frac12\sum_i (y_i-t_i)^2\)，逐分量求导，\(\frac12\) 与平方的 2 抵消：</p>
+
+\[ \frac{\partial \mathcal L}{\partial y}=y-t=\begin{bmatrix}1\\-1\end{bmatrix}. \]
+
+<p><strong>第 2 站：穿过外层 ReLU。</strong>\(y=\mathrm{ReLU}(F(x)+x)\)，相加点的值是 \([5,5]^T\)，两个分量都大于 0，ReLU 在此处导数都是 1，梯度不变：</p>
+
+\[ \frac{\partial \mathcal L}{\partial (F(x)+x)}=\begin{bmatrix}1\\-1\end{bmatrix}. \]
+
+<p>（若某个分量 \(\le 0\)，ReLU 导数为 0，那个分量的梯度会在这里被截断——捷径也救不了被 ReLU 关掉的分量，这是第十二节要谈的细节。ReLU 恰好在 0 点不可导，工程上约定取 0，本节的数字避开了这一点。）</p>
+
+<p><strong>第 3 站：加法分叉。</strong>这是残差块独有的一站。加法节点 \(u=F(x)+x\) 的反向规则是：<strong>上游梯度原样复制两份</strong>，一份给 \(F\) 分支，一份给 \(x\) 分支（因为 \(\partial u/\partial F=I\)、\(\partial u/\partial x=I\)）。所以</p>
+
+\[ \frac{\partial \mathcal L}{\partial F}=\begin{bmatrix}1\\-1\end{bmatrix},\qquad
+\left.\frac{\partial \mathcal L}{\partial x}\right|_{\text{捷径直达}}=\begin{bmatrix}1\\-1\end{bmatrix}. \]
+
+<p>第二份就是第六节公式里的直达项，它已经到站了，后面再难的路都与它无关。第一份继续往残差分支里走。</p>
+
+<p><strong>第 4 站：第二层线性变换。</strong>\(F=W_2h_1\)。对 \(h_1\) 的梯度要用 \(W_2\) 的转置乘回去：</p>
+
+\[ \frac{\partial \mathcal L}{\partial h_1}=W_2^T\frac{\partial \mathcal L}{\partial F}
+=\begin{bmatrix}1&1\\0&1\end{bmatrix}\begin{bmatrix}1\\-1\end{bmatrix}
+=\begin{bmatrix}1\times 1 + 1\times(-1)\\ 0\times 1 + 1\times(-1)\end{bmatrix}
+=\begin{bmatrix}0\\-1\end{bmatrix}. \]
+
+<p>顺带得到这一层的参数梯度（外积：上游梯度 \(\otimes\) 本层输入）：</p>
+
+\[ \frac{\partial \mathcal L}{\partial W_2}=\frac{\partial \mathcal L}{\partial F}\,h_1^T
+=\begin{bmatrix}1\\-1\end{bmatrix}\begin{bmatrix}3&1\end{bmatrix}
+=\begin{bmatrix}3&1\\-3&-1\end{bmatrix},\qquad
+\frac{\partial \mathcal L}{\partial b_2}=\begin{bmatrix}1\\-1\end{bmatrix}. \]
+
+<p><strong>第 5 站：穿过中间的 ReLU。</strong>\(z_1=[3,1]^T\) 全正，导数全 1，梯度不变：</p>
+
+\[ \frac{\partial \mathcal L}{\partial z_1}=\begin{bmatrix}0\\-1\end{bmatrix}. \]
+
+<p><strong>第 6 站：第一层线性变换。</strong>同样转置乘回：</p>
+
+\[ \left.\frac{\partial \mathcal L}{\partial x}\right|_{\text{经残差分支}}=W_1^T\frac{\partial \mathcal L}{\partial z_1}
+=\begin{bmatrix}1&0\\1&1\end{bmatrix}\begin{bmatrix}0\\-1\end{bmatrix}
+=\begin{bmatrix}0\\-1\end{bmatrix}, \]
+\[ \frac{\partial \mathcal L}{\partial W_1}=\frac{\partial \mathcal L}{\partial z_1}\,x^T
+=\begin{bmatrix}0\\-1\end{bmatrix}\begin{bmatrix}2&1\end{bmatrix}
+=\begin{bmatrix}0&0\\-2&-1\end{bmatrix},\qquad
+\frac{\partial \mathcal L}{\partial b_1}=\begin{bmatrix}0\\-1\end{bmatrix}. \]
+
+<p><strong>最后：两路梯度在 \(x\) 处汇合。</strong></p>
+
+\[ \frac{\partial \mathcal L}{\partial x}
+=\underbrace{\begin{bmatrix}0\\-1\end{bmatrix}}_{\text{经残差分支}}
++\underbrace{\begin{bmatrix}1\\-1\end{bmatrix}}_{\text{捷径直达}}
+=\begin{bmatrix}1\\-2\end{bmatrix}. \]
+
+<p>（以上每个数都可以用有限差分复核：把 \(x_1\) 扰动 \(\pm10^{-6}\) 重算损失，差商给出 1.0000000001，与解析值 1 一致；\(x_2\) 给出 −2.0000000003，与 −2 一致。）</p>
+
+<div class="key"><span class="tag">看第一维发生了什么</span>
+<p>经残差分支回来的梯度，第一维是 <strong>0</strong>——信号在 \(W_2^T\) 那一步被恰好抵消（\(1\times1+1\times(-1)=0\)）。如果这是普通网络，传到 \(x\) 的梯度就是 \([0,-1]^T\)：<strong>「输出对 \(x_1\) 的依赖」这条信息彻底丢了</strong>，上一层永远不会知道自己第一维该往哪调。而残差网络靠直达项把第一维的 1 原样补了回来，总梯度 \([1,-2]^T\) 两个分量都活着。这不是「梯度变大了一点」，是「一条本来断掉的通道被结构性地保住了」。</p>
+</div>
+
+<h2 id="s8">八、堆深之后：梯度为什么不再指数衰减</h2>
+
+<p>把上面的对比放大到深层。普通网络堆 \(n\) 层，梯度要连乘 \(n\) 个雅可比。哪怕每层只把梯度缩小到 0.5 倍（这已经不算病态），结果也是指数衰减：</p>
+
+<div class="tablewrap">
+<table>
+<tr><th>层数 \(n\)</th><th>普通网络：\(0.5^n\)</th><th>残差网络（初始化附近）：\((1+\varepsilon)^n,\ \varepsilon\approx 0\)</th></tr>
+<tr><td>10</td><td>\(9.8\times10^{-4}\)</td><td>\(\approx 1\)</td></tr>
+<tr><td>20</td><td>\(9.5\times10^{-7}\)</td><td>\(\approx 1\)</td></tr>
+<tr><td>50</td><td>\(8.9\times10^{-16}\)</td><td>\(\approx 1\)</td></tr>
+<tr><td>100</td><td>\(7.9\times10^{-31}\)</td><td>\(\approx 1\)</td></tr>
+</table>
+</div>
+
+<p>残差网络每层的雅可比是 \(I+J_i\)，其中 \(J_i=\partial F_i/\partial x\)。初始化时权重小、\(F_i\approx 0\)，\(J_i\) 也小，于是每层因子 \(\approx I\)：连乘 100 个「约等于单位矩阵的矩阵」，结果还是约等于单位矩阵——梯度既不消失也不爆炸，先活着到达第一层，训练才有机会慢慢把 \(J_i\) 养大到有用的程度。这正是 ResNet 能训到 152 层（后续工作到 1000+ 层）的直接原因。</p>
+
+<div class="warn"><span class="tag">诚实的边界</span>
+<p>残差连接<strong>不是</strong>梯度的保险丝。如果某一层学出 \(J_i\approx -I\)，因子 \(I+J_i\approx 0\)，梯度照样断；如果每个 \(J_i\) 都很大，连乘照样爆炸。它真正保证的是两件事：① <strong>默认状态</strong>（小权重初始化）下梯度通道是通的，普通网络连这一点都没有；② 梯度公式里永远有展开后的「1」那一项（下一节），通道的通断不再<strong>完全</strong>由权重决定。把它说成「彻底解决了梯度消失」是夸大，说成「把梯度消失从必然变成了需要刻意作死才会发生」是准确的。</p>
+</div>
+
+<h2 id="s9">九、根本原理一：展开视角——输出 = 输入 + 所有修正之和</h2>
+
+<p>把残差块堆起来：\(x_{l+1}=x_l+F_l(x_l)\)，\(l=0,1,\dots,L-1\)（这一节略去外层 ReLU，即所谓的 pre-activation 形式，结论更干净）。把递推逐层代入：</p>
+
+\[ x_1 = x_0 + F_0(x_0), \]
+\[ x_2 = x_1 + F_1(x_1) = x_0 + F_0(x_0) + F_1(x_1), \]
+\[ \vdots \]
+\[ \boxed{\,x_L = x_0 + \sum_{l=0}^{L-1} F_l(x_l)\,} \]
+
+<p>望远镜式地 telescoping 展开后，结论一目了然：<strong>任意一层的输出，都是原始输入加上此前所有层修改意见的总和</strong>。没有任何一层「拥有」表示，任何一层都可以直接读到原始输入（只隔着一串加法），也可以直接把自己的修改写进最终输出（只隔着一串加法）。</p>
+
+<p>对这个展开式求导，梯度的结构同样一目了然。对任意中间层 \(x_l\)：</p>
+
+\[ \frac{\partial \mathcal L}{\partial x_l}=\frac{\partial \mathcal L}{\partial x_L}\left(I+\frac{\partial}{\partial x_l}\sum_{m\ge l} F_m(x_m)\ \text{的连锁项}\right), \]
+
+<p>展开式的第一项恒为 \(I\)：从损失到任意一层，永远存在一条只经过加法节点的路径。这就是第六节 \(+I\) 在深层网络里的推广——不是某一层有直达通道，而是<strong>每一层都与输出之间有直达通道</strong>。普通网络的展开式则是纯连乘 \(x_L = (\prod W_l)\,x_0\) 式的东西，中间没有任何加法项可以「兜底」。</p>
+
+<h2 id="s10">十、根本原理二：动力学视角——残差网络是离散的 ODE</h2>
+
+<p>换一个眼光看递推式 \(x_{l+1}=x_l+F_l(x_l)\)。把它和常微分方程 \(\dot x = f(x,t)\) 的欧拉离散化并排写：</p>
+
+\[ \text{欧拉步：}\quad x(t+\Delta t) = x(t) + \Delta t\cdot f(x(t),t), \]
+\[ \text{残差块：}\quad x_{l+1} = x_l + F_l(x_l). \]
+
+<p>形式完全相同，残差块就是步长 \(\Delta t=1\) 的一步欧拉积分：<strong>深度对应时间，表示 \(x\) 是一条随「时间」连续演化的轨迹，每层只给它一个有限的推动。</strong>这个视角（2018 年 Neural ODE 工作把它正式化）解释了几件用「层」的眼光看不通的事：</p>
+
+<ul>
+<li><strong>为什么每层的改动天然应该小</strong>：轨迹是连续曲线，相邻时刻的状态本就接近。\(F_l\) 学的是「速度」而不是「位置」，速度乘步长得到位移——量级自然受控。</li>
+<li><strong>为什么残差网络对删层、乱序相对鲁棒</strong>：把某一步欧拉步删掉，相当于那段时间不施力，轨迹偏一点但不会凭空消失；步长减半、层数翻倍，逼近的是同一条轨迹。这也是随机深度（stochastic depth，训练时随机丢弃整层）能成立的原因——丢一层只是少推一下，不是把信号链剪断。</li>
+<li><strong>为什么它训得动</strong>：优化的对象从「一串互相纠缠的变换」变成「一条轨迹的形状」，每层的职责被时间局部性限制住，信用分配（credit assignment）不再需要跨越几十层连乘。</li>
+</ul>
+
+<h2 id="s11">十一、根本原理三：路径视角——\(2^n\) 条路径的集成</h2>
+
+<p>还有一个更组合学的看法。每个残差块都有两条路可选：走 \(F_l\)，或走捷径。\(n\) 个块串联，从输入到输出一共有 \(2^n\) 条不同路径（每个块二选一）。以 \(n=10\) 为例，共 1024 条路径，按「经过的残差分支个数 \(k\)」统计，路径数服从二项分布：</p>
+
+\[ k=0,1,2,\dots,10:\qquad 1,\ 10,\ 45,\ 120,\ 210,\ 252,\ 210,\ 120,\ 45,\ 10,\ 1. \]
+
+<p>Veit et al.（2016）的实验把这个视角落了实：残差网络的梯度<strong>主要由短路径贡献</strong>——绝大多数有效路径只经过少数几个残差分支，长路径的梯度在训练早期就衰减到可忽略。换句话说，一个名义上 100 层的 ResNet，行为上更像<strong>许多个浅层网络的集成（ensemble）</strong>：浅网络本来就训得动，集成又天然更稳。这同时解释了两个现象：删掉单个残差块，性能只轻微下降（集成里少一个成员而已）；而删掉普通网络的一层，输出直接崩坏（唯一的链断了）。</p>
+
+<p>三个视角并不矛盾，它们是同一结构的三个投影：代数上，展开是求和；微分方程上，求和是积分的离散化；组合上，求和的每一项对应一族路径。抓住任何一个，都能把「残差为什么有效」讲圆。</p>
+
+<h2 id="s12">十二、两个容易忽略的细节</h2>
+
+<p><strong>细节一：加法之后那层 ReLU 会关掉捷径。</strong>本文采用的 \(y=\mathrm{ReLU}(F(x)+x)\) 是 ResNet v1 的 post-activation 结构。它的毛病在第七节第 2 站已经露头：若 \(F(x)+x\) 的某个分量为负，外层 ReLU 会把该分量的前向信号和反向梯度<strong>一起</strong>截断——捷径修得再好，门口的 ReLU 还是个门卫。ResNet v2（pre-activation）把激活和归一化挪进残差分支内部，让主干变成纯加法 \(x_{l+1}=x_l+F_l(x_l)\)，第九节的展开式才严格成立，1000+ 层也是在这个版本上训出来的。本文保留 post-activation 版本，是因为它和最初的问题（两层例子）一致，也正好能把这个坑算给你看。</p>
+
+<p><strong>细节二：捷径不带参数，是有意为之。</strong>给捷径也加一个可学矩阵 \(y=F(x)+W_sx\) 看起来更「灵活」，但 \(W_s\) 一旦可学，它就可以被优化器推小、推歪，直达通道的导数 \(\partial (W_sx)/\partial x = W_s\) 不再恒等于 \(I\)，「\(+I\)」的保证随之消失。实验上带参数的投影捷径只在维度必须改变时才值得用。恒等捷径的强大恰恰来自它的<strong>不可学</strong>：优化器再怎么折腾权重，也动不了这条线。</p>
+
+<h2 id="s13">十三、从 ResNet 到 Transformer 的残差流</h2>
+
+<p>今天看残差连接，最大的用武之地早已不是 CNN。Transformer 的每个子层都是同一个模板：</p>
+
+\[ x \leftarrow x + \mathrm{Attention}(\mathrm{Norm}(x)),\qquad x \leftarrow x + \mathrm{MLP}(\mathrm{Norm}(x)), \]
+
+<p>pre-norm 结构（注意：正是第十二节说的 pre-activation 思想）让主干成为一条纯加法的<strong>残差流（residual stream）</strong>：每个注意力头和每个 MLP 都只是「从流里读、往流里加一笔修正」，和例二里 \(F(x)=[3,4]^T\) 是「修改意见」完全同构。几十层堆下来，最终表示仍然是第九节那条展开式：embedding 加上所有层修改之和。这也是为什么可以逐层、逐头地做可解释性分析（每个头的输出就是它往流里加的那一项）、为什么删掉个别头模型往往还能工作——路径集成的老故事，在 LLM 里原样重演。</p>
+
+<div class="key"><span class="tag">总结</span>
+<p>残差连接的全部魔法在一个加号里。前向：它把恒等映射从「需要精确调参的解」变成「权重归零的默认状态」，把每层的任务从「重造输出」降格为「提出修正」。反向：它在每层雅可比里塞入 \(+I\)，把梯度的连乘结构改成「连乘 + 直达」的和结构，通道不再一断全断。展开看是求和，动力学看是积分，组合看是 \(2^n\) 条路径的集成。理解了这个两层、二维、全程可手算的例子，就理解了从 ResNet 到 Transformer 所有残差结构的共同内核。</p>
+</div>
+
+<nav class="deriv-nav">
+<a href="../index.html"><span class="dir">返回</span>musetask 首页</a>
+<a href="../deepseek-arch/"><span class="dir">相关</span>DeepSeek 架构演进（残差流与 mHC）</a>
+<a href="../bllmmath/"><span class="dir">相关</span>bllmmath · 大语言模型的数学</a>
+</nav>
+
+</main>
+<script src="app.js"></script>
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false}
+    ],
+    throwOnError: false
+  });
+  document.body.dataset.math = "ready";
+});
+</script>
+</body>
+</html>
