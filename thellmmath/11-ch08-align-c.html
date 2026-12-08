@@ -26,7 +26,7 @@
 
 <h2 id="toc-c">本页公式一览</h2>
 <table class="sym">
-<tr><th>编号</th><th>一句话</th><th>核心数学工具</th></tr>
+<tr><th scope="col">编号</th><th scope="col">一句话</th><th scope="col">核心数学工具</th></tr>
 <tr><td><a href="#eq-8-33">8.33</a></td><td>KL 正则最优解：策略是"参考模型 × 指数化奖励"再归一化</td><td>KKT 条件 / 带约束熵极小</td></tr>
 <tr><td><a href="#eq-8-34">8.34</a></td><td>同式改写，准备两边取对数</td><td>代数变形</td></tr>
 <tr><td><a href="#eq-8-35">8.35</a></td><td>取对数：对数把乘积变加法</td><td>\(\log ab=\log a+\log b\)</td></tr>
@@ -45,7 +45,7 @@
 
 <h2 id="sym-c">本页符号约定</h2>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\pi_\theta(y\mid x)\)</td><td>正在训练的策略模型（policy）给出回复 \(y\) 的条件概率</td><td>标量，\((0,1)\)</td></tr>
 <tr><td>\(\pi_{\theta_{\mathrm{old}}}(y\mid x)\)</td><td>参考模型（冻结的 SFT 模型），提供 KL 锚点</td><td>标量，\((0,1)\)</td></tr>
 <tr><td>\(\pi_r(y\mid x)\)</td><td>最优策略；8.40–8.42 沿用此记号，8.43 起换成 \(\pi_\theta\)</td><td>标量</td></tr>
@@ -78,7 +78,7 @@
 <section class="fml" id="eq-8-33">
 <h2><span class="num">(8.33)</span>KL 正则最优解：\(\pi_r=\pi^*=\frac{1}{Z(x)}\pi_{\theta_{\mathrm{old}}}e^{r/\beta}\)<a class="anchor" href="#eq-8-33">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.3.1 节 Introduction to the DPO Algorithm　<a href="../thellm/15-8-human-alignment.html#8-3-1-representative-supervised-alignment-meth">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0211.png" alt="原书公式 8.33"><span class="cap">原书公式 8.33</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0211.png" width="1179" height="139" alt="原书公式 8.33"><span class="cap">原书公式 8.33</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -87,7 +87,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\pi_r(y\mid x)\)</td><td>公式 8.32 的最优策略</td><td>标量，\((0,1)\)</td></tr>
 <tr><td>\(Z(x)\)</td><td>配分函数，使右边对 \(y\) 求和等于 1</td><td>标量</td></tr>
 <tr><td>\(r(x,y)\)</td><td>待学到的奖励</td><td>标量</td></tr>
@@ -117,7 +117,7 @@
 <section class="fml" id="eq-8-34">
 <h2><span class="num">(8.34)</span>待反解的等式（把 \(\pi_r\) 单独留在左边）<a class="anchor" href="#eq-8-34">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.3.1 节　<a href="../thellm/15-8-human-alignment.html#8-3-1-representative-supervised-alignment-meth">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0212.png" alt="原书公式 8.34"><span class="cap">原书公式 8.34</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0212.png" width="1073" height="89" alt="原书公式 8.34"><span class="cap">原书公式 8.34</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -126,7 +126,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\pi_r,\pi_{\theta_{\mathrm{old}}},Z,\beta\)</td><td>同 <a href="#eq-8-33">8.33</a></td><td>标量</td></tr>
 <tr><td>\(r(x,y)\)</td><td>奖励；在括号内取负号，与 8.33 的 \(\exp(+r/\beta)\) 等价</td><td>标量</td></tr>
 </table>
@@ -148,7 +148,7 @@
 <section class="fml" id="eq-8-35">
 <h2><span class="num">(8.35)</span>两边取对数：乘积结构塌成加法结构<a class="anchor" href="#eq-8-35">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.3.1 节　<a href="../thellm/15-8-human-alignment.html#8-3-1-representative-supervised-alignment-meth">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0213.png" alt="原书公式 8.35"><span class="cap">原书公式 8.35</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0213.png" width="1105" height="91" alt="原书公式 8.35"><span class="cap">原书公式 8.35</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -157,7 +157,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\log\)</td><td>自然对数，单位 nat（与交叉熵同底）</td><td>标量</td></tr>
 <tr><td>\(\pi_r, Z(x), \pi_{\theta_{\mathrm{old}}}, r, \beta\)</td><td>同 <a href="#eq-8-34">8.34</a></td><td>标量</td></tr>
 </table>
@@ -181,7 +181,7 @@
 <section class="fml" id="eq-8-36">
 <h2><span class="num">(8.36)</span>移项：把参考项与配分函数搬到左边<a class="anchor" href="#eq-8-36">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.3.1 节　<a href="../thellm/15-8-human-alignment.html#8-3-1-representative-supervised-alignment-meth">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0214.png" alt="原书公式 8.36"><span class="cap">原书公式 8.36</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0214.png" width="1105" height="91" alt="原书公式 8.36"><span class="cap">原书公式 8.36</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -190,7 +190,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\log\pi_r\)</td><td>可训练项，会产生梯度</td><td>标量</td></tr>
 <tr><td>\(\log\pi_{\theta_{\mathrm{old}}}\)</td><td>参考项，<strong>与 \(\theta\) 无关，梯度恒为 0</strong></td><td>标量</td></tr>
 <tr><td>\(\log\frac{1}{Z(x)}\)</td><td>只依赖 \(x\)，在整个数据集上是常数</td><td>标量</td></tr>
@@ -214,7 +214,7 @@
 <section class="fml" id="eq-8-37">
 <h2><span class="num">(8.37)</span>隐式奖励：\(r(x,y)=\beta\log\frac{\pi_r(y\mid x)}{\pi_{\theta_{\mathrm{old}}}(y\mid x)}+\beta\log Z(x)\)<a class="anchor" href="#eq-8-37">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.3.1 节　<a href="../thellm/15-8-human-alignment.html#8-3-1-representative-supervised-alignment-meth">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0215.png" alt="原书公式 8.37"><span class="cap">原书公式 8.37</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0215.png" width="1096" height="97" alt="原书公式 8.37"><span class="cap">原书公式 8.37</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -223,7 +223,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\log\frac{\pi_r}{\pi_{\theta_{\mathrm{old}}}}\)</td><td>隐式奖励的主体，度量"策略比参考模型偏好这个回复多少"</td><td>标量（nat）</td></tr>
 <tr><td>\(\beta\log Z(x)\)</td><td>与 \(y\) <strong>无关</strong>的常数项：回复间的奖励差里它会抵消</td><td>标量</td></tr>
 <tr><td>\(r(x,y)\)</td><td>反解出的真实奖励</td><td>标量</td></tr>
@@ -248,7 +248,7 @@
 <section class="fml" id="eq-8-38">
 <h2><span class="num">(8.38)</span>Bradley–Terry 偏好模型：两候选 softmax<a class="anchor" href="#eq-8-38">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.3.1 节　<a href="../thellm/15-8-human-alignment.html#8-3-1-representative-supervised-alignment-meth">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0216.png" alt="原书公式 8.38"><span class="cap">原书公式 8.38</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0216.png" width="902" height="96" alt="原书公式 8.38"><span class="cap">原书公式 8.38</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -257,7 +257,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(P(y^+\succ y^-\mid x)\)</td><td>人类在 \(x\) 下更偏好 \(y^+\) 的概率</td><td>标量，\((0,1)\)</td></tr>
 <tr><td>\(\succ\)</td><td>"严格优于"偏好关系</td><td>二元关系</td></tr>
 <tr><td>\(\exp(r(x,y))\)</td><td>奖励的指数权重（温度为 1）</td><td>标量</td></tr>
@@ -283,7 +283,7 @@
 <section class="fml" id="eq-8-39">
 <h2><span class="num">(8.39)</span>化简为 \(\frac{1}{1+e^{r^- - r^+}}\)，即 \(\sigma(r^+-r^-)\)<a class="anchor" href="#eq-8-39">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.3.1 节　<a href="../thellm/15-8-human-alignment.html#8-3-1-representative-supervised-alignment-meth">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0217.png" alt="原书公式 8.39"><span class="cap">原书公式 8.39</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0217.png" width="711" height="110" alt="原书公式 8.39"><span class="cap">原书公式 8.39</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -292,7 +292,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(r(x,y^+)-r(x,y^-)\)</td><td>奖励差（log-odds），是偏好概率的唯一自变量</td><td>标量</td></tr>
 <tr><td>\(\sigma(u)\)</td><td>\(1/(1+e^{-u})\)，此处 \(u=r^+-r^-\)</td><td>标量，\((0,1)\)</td></tr>
 </table>
@@ -314,7 +314,7 @@
 <section class="fml" id="eq-8-40">
 <h2><span class="num">(8.40)</span>代入隐式奖励（未化简）<a class="anchor" href="#eq-8-40">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.3.1 节　<a href="../thellm/15-8-human-alignment.html#8-3-1-representative-supervised-alignment-meth">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0218.png" alt="原书公式 8.40"><span class="cap">原书公式 8.40</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0218.png" width="1065" height="152" alt="原书公式 8.40"><span class="cap">原书公式 8.40</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -323,7 +323,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\beta\log\frac{\pi_r(y\mid x)}{\pi_{\theta_{\mathrm{old}}}(y\mid x)}\)</td><td>隐式奖励主体（8.37 第一项）</td><td>标量</td></tr>
 <tr><td>\(\beta\log Z(x)\)</td><td>隐式奖励的常数项（8.37 第二项）</td><td>标量，与 \(y\) 无关</td></tr>
 <tr><td>\(\pi_r\)</td><td>此处即待训练的策略 \(\pi_\theta\)，原书换了个记号</td><td>标量</td></tr>
@@ -345,7 +345,7 @@
 <section class="fml" id="eq-8-41">
 <h2><span class="num">(8.41)</span>合并指数：\(\log Z(x)\) 在相除时消失<a class="anchor" href="#eq-8-41">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.3.1 节　<a href="../thellm/15-8-human-alignment.html#8-3-1-representative-supervised-alignment-meth">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0219.png" alt="原书公式 8.41"><span class="cap">原书公式 8.41</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0219.png" width="874" height="173" alt="原书公式 8.41"><span class="cap">原书公式 8.41</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -354,7 +354,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\beta\log\frac{\pi_r(y^-)}{\pi_{\theta_{\mathrm{old}}}(y^-)}-\beta\log\frac{\pi_r(y^+)}{\pi_{\theta_{\mathrm{old}}}(y^+)}\)</td><td>两个隐式奖励之差 \(\hat r(y^-)-\hat r(y^+)\)（符号为负）</td><td>标量</td></tr>
 <tr><td>\(Z(x)\)</td><td>已完全消失</td><td>—</td></tr>
 </table>
@@ -379,7 +379,7 @@
 <section class="fml" id="eq-8-42">
 <h2><span class="num">(8.42)</span>偏好概率写成 sigmoid 形式<a class="anchor" href="#eq-8-42">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.3.1 节　<a href="../thellm/15-8-human-alignment.html#8-3-1-representative-supervised-alignment-meth">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0220.png" alt="原书公式 8.42"><span class="cap">原书公式 8.42</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0220.png" width="874" height="101" alt="原书公式 8.42"><span class="cap">原书公式 8.42</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -388,7 +388,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\beta\log\frac{\pi_r(y^{+})}{\pi_{\theta_{\mathrm{old}}}(y^{+})}\)</td><td>赢方隐式奖励（不含 \(\log Z\)）</td><td>标量</td></tr>
 <tr><td>\(\beta\log\frac{\pi_r(y^{-})}{\pi_{\theta_{\mathrm{old}}}(y^{-})}\)</td><td>输方隐式奖励（不含 \(\log Z\)）</td><td>标量</td></tr>
 <tr><td>\(\sigma(\cdot)\)</td><td>sigmoid，输入为"赢方奖励减输方奖励"</td><td>标量</td></tr>
@@ -411,7 +411,7 @@
 <section class="fml" id="eq-8-43">
 <h2><span class="num">(8.43)</span>DPO 损失：偏好似然的负对数<a class="anchor" href="#eq-8-43">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.3.1 节　<a href="../thellm/15-8-human-alignment.html#8-3-1-representative-supervised-alignment-meth">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0221.png" alt="原书公式 8.43"><span class="cap">原书公式 8.43</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0221.png" width="1127" height="102" alt="原书公式 8.43"><span class="cap">原书公式 8.43</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -420,7 +420,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(L(\theta)\)</td><td>待极小化的损失（标量）</td><td>标量，nat</td></tr>
 <tr><td>\(\pi_\theta\)</td><td>可训练策略模型</td><td>标量概率</td></tr>
 <tr><td>\(\pi_{\theta_{\mathrm{old}}}\)</td><td>冻结参考模型（由同一个 SFT 检查点初始化）</td><td>标量概率</td></tr>
@@ -449,7 +449,7 @@
 <section class="fml" id="eq-8-44">
 <h2><span class="num">(8.44)</span>对 DPO 损失求梯度：链式法则<a class="anchor" href="#eq-8-44">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.3.1 节 Analysis of the DPO Algorithm　<a href="../thellm/15-8-human-alignment.html#8-3-1-representative-supervised-alignment-meth">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0223.png" alt="原书公式 8.44"><span class="cap">原书公式 8.44</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0223.png" width="1075" height="91" alt="原书公式 8.44"><span class="cap">原书公式 8.44</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -458,7 +458,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(u\)</td><td>\(\beta\log\frac{\pi_\theta(y^{+}\mid x)}{\pi_{\theta_{\mathrm{old}}}(y^{+}\mid x)}-\beta\log\frac{\pi_\theta(y^{-}\mid x)}{\pi_{\theta_{\mathrm{old}}}(y^{-}\mid x)}\)，<strong>是 \(\theta\) 的函数</strong></td><td>标量</td></tr>
 <tr><td>\(\nabla u\)</td><td>标量对参数向量求梯度，同形状 \(\mathbb{R}^{|\theta|}\)</td><td>向量</td></tr>
 <tr><td>\(\nabla\sigma(u)\)</td><td>同形状向量</td><td>向量</td></tr>
@@ -485,7 +485,7 @@
 <section class="fml" id="eq-8-45">
 <h2><span class="num">(8.45)</span>DPO 梯度最终式：自适应步长的"推高 / 压低"<a class="anchor" href="#eq-8-45">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.3.1 节 Analysis of the DPO Algorithm　<a href="../thellm/15-8-human-alignment.html#8-3-1-representative-supervised-alignment-meth">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0227.png" alt="原书公式 8.45"><span class="cap">原书公式 8.45</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0227.png" width="1120" height="96" alt="原书公式 8.45"><span class="cap">原书公式 8.45</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -495,7 +495,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\hat r_\theta(x,y)\)</td><td>隐式奖励估计，<strong>不含</strong> \(\beta\log Z(x)\)</td><td>标量</td></tr>
 <tr><td>\(\sigma(\hat r^- - \hat r^+)\)</td><td>梯度系数（标量），落在 \((0,1)\)</td><td>标量</td></tr>
 <tr><td>\(\nabla\log\pi_\theta(y\mid x)\)</td><td>策略的得分函数／对数似然梯度</td><td>向量 \(\mathbb{R}^{|\theta|}\)</td></tr>
@@ -521,7 +521,7 @@
 <section class="fml" id="eq-8-46">
 <h2><span class="num">(8.46)</span>监督式对齐算法的通用骨架：主目标 + 辅助项<a class="anchor" href="#eq-8-46">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.3.2 节 Other Supervised Alignment Algorithms　<a href="../thellm/15-8-human-alignment.html#8-3-2-other-supervised-alignment-algorithms">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0228.png" alt="原书公式 8.46"><span class="cap">原书公式 8.46</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0228.png" width="982" height="118" alt="原书公式 8.46"><span class="cap">原书公式 8.46</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -530,7 +530,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(y^{+}_{t}\)</td><td>正例回复 \(y^+\) 的第 \(t\) 个 token</td><td>词表中的一个符号</td></tr>
 <tr><td>\(y^{+}_{&lt;t}\)</td><td>前 \(t-1\) 个 token 组成的序列（自回归条件）</td><td>序列</td></tr>
 <tr><td>\(T\)</td><td>正例回复的 token 数</td><td>整数</td></tr>
@@ -561,8 +561,8 @@
 <nav class="chapnav" aria-label="上下页导航"><div class="chapnav-inner">
 <a class="" href="10-ch08-align-b.html"><span class="lbl">上一章</span><span class="nm">Chapter 8 · 2/3　第 8 章 · 人类对齐（2/3）</span></a><a class="next" href="12-ch09-dec-a.html"><span class="lbl">下一章</span><span class="nm">Chapter 9 · 1/2　第 9 章 · 解码与部署（1/2）</span></a>
 </div></nav>
-<script src="../assets/katex/katex.min.js"></script>
-<script src="../assets/katex/auto-render.min.js"></script>
-<script src="app.js"></script>
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>

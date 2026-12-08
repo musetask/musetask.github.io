@@ -48,7 +48,7 @@ J(\theta) = \mathbb{E}_{x \sim \mathcal{D}}\ \mathbb{E}_{y \sim \pi_\theta(\cdot
 
 <div class="tw">
 <table>
-<thead><tr><th>符号</th><th>含义</th><th>来源</th></tr></thead>
+<thead><tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">来源</th></tr></thead>
 <tbody>
 <tr><td>\(G\)</td><td>每个 prompt 采样的 rollout 数（组大小）</td><td>图 6.9</td></tr>
 <tr><td>\(o_i\)</td><td>第 \(i\) 个 rollout，即 completion / 响应序列</td><td>图 6.8 步骤 2–3</td></tr>
@@ -93,7 +93,7 @@ J(\theta) = \mathbb{E}_{x \sim \mathcal{D}}\ \mathbb{E}_{y \sim \pi_\theta(\cdot
 
 <div class="tw">
 <table>
-<thead><tr><th></th><th>PPO</th><th>GRPO</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">PPO</th><th scope="col">GRPO</th></tr></thead>
 <tbody>
 <tr><td>advantage 来源</td><td>critic \(V_\psi\) 回归估计 + GAE</td><td><b>同组内其它 rollout 的 reward</b></td></tr>
 <tr><td>额外模型</td><td>reference + reward + <b>critic</b> = 3</td><td>reference = 1（还常常省掉）</td></tr>
@@ -186,7 +186,7 @@ J(\theta) = \mathbb{E}_{x \sim \mathcal{D}}\ \mathbb{E}_{y \sim \pi_\theta(\cdot
 
 <div class="tw">
 <table>
-<thead><tr><th>方法</th><th>聚合方式</th><th>后果</th></tr></thead>
+<thead><tr><th scope="col">方法</th><th scope="col">聚合方式</th><th scope="col">后果</th></tr></thead>
 <tbody>
 <tr><td>原版 GRPO</td><td>token 级 mean：\(\frac{1}{|o_i|}\sum_t\)</td><td>对<b>错误答案的</b>长推理惩罚更重（低质量轨迹被压得更扁）</td></tr>
 <tr><td><b>DAPO</b></td><td>token 级 mean，但<b>去掉长度分组归一化</b></td><td>避免长答案被系统性压低</td></tr>
@@ -225,7 +225,7 @@ J(\theta) = \mathbb{E}_{x \sim \mathcal{D}}\ \mathbb{E}_{y \sim \pi_\theta(\cdot
 
 <div class="tw">
 <table>
-<thead><tr><th>公式项</th><th>代码（listing 6.6 / 6.9）</th><th>详解</th></tr></thead>
+<thead><tr><th scope="col">公式项</th><th scope="col">代码（listing 6.6 / 6.9）</th><th scope="col">详解</th></tr></thead>
 <tbody>
 <tr><td>\(\log\pi_\theta(y_t|\cdot)\)</td><td><code>new_logps</code></td><td><a href="page-58-detail.html">6.8</a></td></tr>
 <tr><td>\(\log\pi_{\text{old}}(y_t|\cdot)\)</td><td><code>old_logps</code></td><td><a href="page-58-detail.html">6.8</a></td></tr>

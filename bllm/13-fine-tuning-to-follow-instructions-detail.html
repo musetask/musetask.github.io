@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <title>数学推导详解 · 7.3 −100 掩码与损失聚合 · Build a Large Language Model (From Scratch)</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f8f'/%3E%3Cpath d='M9 8h9a4.5 4.5 0 0 1 0 9H9zm0 9h9a4.5 4.5 0 0 1 0 9H9z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -159,7 +160,7 @@ print("loss_1 == loss_3:", loss_1 == loss_3)   <span class="t-com"># tensor(True
 
 <div class="tablewrap">
 <table>
-<thead><tr><th></th><th>第 5 章（预训练）</th><th>第 7 章（指令微调，有 mask）</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">第 5 章（预训练）</th><th scope="col">第 7 章（指令微调，有 mask）</th></tr></thead>
 <tbody>
 <tr><td>分母</td><td>\(B \times T\)</td><td>\(B \times T - \#\{\text{掩掉的}\}\)</td></tr>
 <tr><td>batch 内样本长短不一</td><td>无 padding，全部有效</td><td><b>有 padding，长样本的 token 权重更大</b></td></tr>
@@ -199,7 +200,7 @@ print("loss_1 == loss_3:", loss_1 == loss_3)   <span class="t-com"># tensor(True
 
 <div class="tablewrap">
 <table>
-<thead><tr><th></th><th>方案 A（不掩）</th><th>方案 B（掩 instruction）</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">方案 A（不掩）</th><th scope="col">方案 B（掩 instruction）</th></tr></thead>
 <tbody>
 <tr><td>监督的范围</td><td>学会「给定前缀，续写下一个 token」</td><td>学会「<b>只在回答区</b>，给定前缀续写下一个 token」</td></tr>
 <tr><td>有效 token 数</td><td>大</td><td>小（可能只有 20–50）</td></tr>

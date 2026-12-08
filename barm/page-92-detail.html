@@ -150,7 +150,7 @@ R(\theta)^\top =
 
 <div class="tw">
 <table>
-<thead><tr><th>\(i\)</th><th>\(\omega_i = 10000^{-2i/64}\)</th><th>波长 \(\lambda_i\)（token）</th><th>在 \(m = 4096\) 处的角度</th></tr></thead>
+<thead><tr><th scope="col">\(i\)</th><th scope="col">\(\omega_i = 10000^{-2i/64}\)</th><th scope="col">波长 \(\lambda_i\)（token）</th><th scope="col">在 \(m = 4096\) 处的角度</th></tr></thead>
 <tbody>
 <tr><td>0</td><td>1.000000</td><td>6.3</td><td>4096.0 rad（绕了几百圈）</td></tr>
 <tr><td>1</td><td>0.749894</td><td>8.4</td><td>3071.6 rad</td></tr>
@@ -219,7 +219,7 @@ y_{i+d/2} &= x_{i+d/2} c_i + x_i\, s_i = x_{i+d/2}\cos\theta_i + x_i\sin\theta_i
 
 <div class="tw">
 <table>
-<thead><tr><th>布局</th><th>第 \(i\) 个频率配到的两个维度</th><th>\(\cos\) 向量长什么样</th></tr></thead>
+<thead><tr><th scope="col">布局</th><th scope="col">第 \(i\) 个频率配到的两个维度</th><th scope="col">\(\cos\) 向量长什么样</th></tr></thead>
 <tbody>
 <tr><td><b>interleaved</b>（原论文 / Llama）</td><td>\((2i,\ 2i+1)\)<br>相邻维度成对</td><td>\([c_0, c_0, c_1, c_1, c_2, c_2, \dots]\)</td></tr>
 <tr><td><b>split-halves</b>（本书 / HF）</td><td>\((i,\ i + d/2)\)<br>前后两半对应位置成对</td><td>\([c_0, c_1, c_2, \dots, c_0, c_1, c_2, \dots]\)</td></tr>
@@ -294,7 +294,7 @@ R_{\text{split}}\,\mathbf{k} = P R_{\text{inter}} P^\top \mathbf{k}
 
 <div class="tw">
 <table>
-<thead><tr><th>位置差</th><th>split-halves</th><th>interleaved（同一 \(\mathbf{q},\mathbf{k}\)）</th><th>interleaved（作用在 \(P\mathbf{q}, P\mathbf{k}\) 上）</th></tr></thead>
+<thead><tr><th scope="col">位置差</th><th scope="col">split-halves</th><th scope="col">interleaved（同一 \(\mathbf{q},\mathbf{k}\)）</th><th scope="col">interleaved（作用在 \(P\mathbf{q}, P\mathbf{k}\) 上）</th></tr></thead>
 <tbody>
 <tr><td>\(m = 0,\ n = 3\)</td><td>−7.640041</td><td>+8.981546</td><td>−7.640041</td></tr>
 <tr><td>\(m = 5,\ n = 8\)</td><td>−7.640041</td><td>+8.981546</td><td>−7.640041</td></tr>

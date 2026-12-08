@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <meta name="generator" content="pdf2html2.py">
 <title>Fine-tuning for classification · Build a Large Language Model (From Scratch)</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f8f'/%3E%3Cpath d='M9 8h9a4.5 4.5 0 0 1 0 9H9zm0 9h9a4.5 4.5 0 0 1 0 9H9z' fill='%23fff'/%3E%3C/svg%3E">
@@ -24,20 +25,20 @@
 <p>So far, we have coded the LLM architecture, pretrained it, and learned how to import pretrained weights from an external source, such as OpenAI, into our model. Now we will reap the fruits of our labor by fine-tuning the LLM on a specific target task, such as classifying text. The concrete example we examine is classifying text messages as “spam” or “not spam.” Figure 6.1 highlights the two main ways of fine-tuning an LLM: fine-tuning for classification (step 8) and fine-tuning to follow instructions (step 9).</p>
 <p><strong>169</strong></p>
 <div class="pdfpage" data-page="191">PDF p. 191</div>
-<figure><img src="assets/fig-0123.png" alt="" loading="lazy"><figcaption>Figure 6.1 The three main stages of coding an LLM. This chapter focus on stage 3 (step 8): fine-tuning a  pretrained LLM as a classifier.</figcaption></figure>
-<figure><img src="assets/fig-0124.png" alt="" loading="lazy"><figcaption>Figure 6.2 Two different instruction fine-tuning scenarios. At the top, the model is tasked with determining  whether a given text is spam. At the bottom, the model is given an instruction on how to translate an English  sentence into German.</figcaption></figure>
+<figure><img src="assets/fig-0123.png" width="1077" height="558" alt="" loading="lazy"><figcaption>Figure 6.1 The three main stages of coding an LLM. This chapter focus on stage 3 (step 8): fine-tuning a  pretrained LLM as a classifier.</figcaption></figure>
+<figure><img src="assets/fig-0124.png" width="1077" height="464" alt="" loading="lazy"><figcaption>Figure 6.2 Two different instruction fine-tuning scenarios. At the top, the model is tasked with determining  whether a given text is spam. At the bottom, the model is given an instruction on how to translate an English  sentence into German.</figcaption></figure>
 <h2 id="different-categories-of-fine-tuning">6.1 Different categories of fine-tuning<a class="anchor" href="#different-categories-of-fine-tuning">#</a></h2>
 <p>The most common ways to fine-tune language models are <em>instruction fine-tuning</em> and <em>classification fine-tuning</em>. Instruction fine-tuning involves training a language model on a set of tasks using specific instructions to improve its ability to understand and execute tasks described in natural language prompts, as illustrated in figure 6.2. </p>
 <p>In classification fine-tuning, a concept you might already be acquainted with if you have a background in machine learning, the model is trained to recognize a specific</p>
 <div class="pdfpage" data-page="192">PDF p. 192</div>
-<figure><img src="assets/fig-0125.png" alt="" loading="lazy"><figcaption>Figure 6.3 A text classification scenario using an LLM. A model fine-tuned for spam  classification does not require further instruction alongside the input. In contrast to  an instruction fine-tuned model, it can only respond with “spam” or “not spam.”</figcaption></figure>
+<figure><img src="assets/fig-0125.png" width="811" height="453" alt="" loading="lazy"><figcaption>Figure 6.3 A text classification scenario using an LLM. A model fine-tuned for spam  classification does not require further instruction alongside the input. In contrast to  an instruction fine-tuned model, it can only respond with “spam” or “not spam.”</figcaption></figure>
 <p>set of class labels, such as “spam” and “not spam.” Examples of classification tasks extend beyond LLMs and email filtering: they include identifying different species of plants from images; categorizing news articles into topics like sports, politics, and technology; and distinguishing between benign and malignant tumors in medical imaging.</p>
 <p> The key point is that a classification fine-tuned model is restricted to predicting classes it has encountered during its training. For instance, it can determine whether something is “spam” or “not spam,” as illustrated in figure 6.3, but it can’t say anything else about the input text. </p>
 <p>In contrast to the classification fine-tuned model depicted in figure 6.3, an instruction fine-tuned model typically can undertake a broader range of tasks. We can view a classification fine-tuned model as highly specialized, and generally, it is easier to develop a specialized model than a generalist model that works well across various tasks.</p>
 <h3 id="choosing-the-right-approach">Choosing the right approach <a class="anchor" href="#choosing-the-right-approach">#</a></h3>
 <div class="plainbox"><p>Instruction fine-tuning improves a model’s ability to understand and generate responses</p><p>based on specific user instructions. Instruction fine-tuning is best suited for models</p><p>that need to handle a variety of tasks based on complex user instructions, improving</p><p>flexibility and interaction quality. Classification fine-tuning is ideal for projects requir-</p><p>ing precise categorization of data into predefined classes, such as sentiment analy-</p><p>sis or spam detection. </p><p>While instruction fine-tuning is more versatile, it demands larger datasets and greater</p><p>computational resources to develop models proficient in various tasks. In contrast,</p><p>classification fine-tuning requires less data and compute power, but its use is con-</p><p>fined to the specific classes on which the model has been trained.</p></div>
 <div class="pdfpage" data-page="193">PDF p. 193</div>
-<figure><img src="assets/fig-0126.png" alt="" loading="lazy"><figcaption>Figure 6.4 The three-stage process for classification fine-tuning an LLM. Stage 1 involves dataset  preparation. Stage 2 focuses on model setup. Stage 3 covers fine-tuning and evaluating the model.</figcaption></figure>
+<figure><img src="assets/fig-0126.png" width="988" height="521" alt="" loading="lazy"><figcaption>Figure 6.4 The three-stage process for classification fine-tuning an LLM. Stage 1 involves dataset  preparation. Stage 2 focuses on model setup. Stage 3 covers fine-tuning and evaluating the model.</figcaption></figure>
 <p class="listing-title"><span class="no">Listing 6.1</span><span class="tl">Downloading and unzipping the dataset</span></p>
 <h2 id="preparing-the-dataset">6.2 Preparing the dataset<a class="anchor" href="#preparing-the-dataset">#</a></h2>
 <p>We will modify and classification fine-tune the GPT model we previously implemented and pretrained. We begin by downloading and preparing the dataset, as highlighted in figure 6.4. To provide an intuitive and useful example of classification fine-tuning, we will work with a text message dataset that consists of spam and non-spam messages. </p>
@@ -55,8 +56,8 @@ data_file_path <span class="t-op">=</span> <span class="t-fn">Path</span>(extrac
  url, zip_path, extracted_path, data_file_path):
  <span class="t-kw">if</span> data_file_path.<span class="t-fn">exists</span>():</code></pre></div>
 <div class="pdfpage" data-page="194">PDF p. 194</div>
-<figure><img src="assets/fig-0128.png" alt="" loading="lazy"></figure>
-<figure><img src="assets/fig-0127.png" alt="" loading="lazy"><figcaption>Figure 6.5 Preview of the </figcaption></figure>
+<figure><img src="assets/fig-0128.png" width="571" height="680" alt="" loading="lazy"></figure>
+<figure><img src="assets/fig-0127.png" width="878" height="594" alt="" loading="lazy"><figcaption>Figure 6.5 Preview of the </figcaption></figure>
 <div class="codeblock"><details class="cnotes"><summary>代码旁注 3 条</summary><ul><li>Downloads the file</li><li>Unzips the file</li><li>Adds a .tsv file extension</li></ul></details><pre><code> <span class="t-bi">print</span>(f<span class="t-str">"{data_file_path} already exists. Skipping download "</span>
  <span class="t-str">"and extraction."</span>
  )
@@ -79,7 +80,7 @@ data_file_path <span class="t-op">=</span> <span class="t-fn">Path</span>(extrac
 <p>Let’s examine the class label distribution:</p>
 <div class="codeblock"><pre><code><span class="t-bi">print</span>(df[<span class="t-str">"Label"</span>].<span class="t-fn">value_counts</span>())</code></pre></div>
 <div class="pdfpage" data-page="195">PDF p. 195</div>
-<figure><img src="assets/fig-0129.png" alt="" loading="lazy"></figure>
+<figure><img src="assets/fig-0129.png" width="983" height="310" alt="" loading="lazy"></figure>
 <p class="listing-title"><span class="no">Listing 6.2</span><span class="tl">Creating a balanced dataset</span></p>
 <p>Executing the previous code, we find that the data contains “ham” (i.e., not spam) far more frequently than “spam”:</p>
 <div class="codeblock"><pre><code>Label
@@ -110,7 +111,7 @@ Name: count, dtype: int64</code></pre></div>
 <p>This process is similar to converting text into token IDs. However, instead of using the GPT vocabulary, which consists of more than 50,000 words, we are dealing with just two token IDs: 0 and 1.</p>
 <div class="pdfpage" data-page="196">PDF p. 196</div>
 <p class="listing-title"><span class="no">Listing 6.3</span><span class="tl">Splitting the dataset</span></p>
-<figure><img src="assets/fig-0130.png" alt="" loading="lazy"></figure>
+<figure><img src="assets/fig-0130.png" width="362" height="218" alt="" loading="lazy"></figure>
 <ul><li>  Truncate all messages to the length of the shortest message in the dataset or batch.</li><li>  Pad all messages to the length of the longest message in the dataset or batch. The first option is computationally cheaper, but it may result in significant information loss if shorter messages are much smaller than the average or longest messages,</li></ul>
 <p> Next, we create a <code>random_split</code> function to split the dataset into three parts: 70% for training, 10% for validation, and 20% for testing. (These ratios are common in machine learning to train, adjust, and evaluate models.)</p>
 <div class="codeblock"><pre><code><span class="t-kw">def</span> <span class="t-fn">random_split</span>(df, train_frac, validation_frac):</code></pre></div>
@@ -134,7 +135,7 @@ test_df.<span class="t-fn">to_csv</span>(<span class="t-str">"test.csv"</span>, 
 <h2 id="creating-data-loaders">6.3 Creating data loaders<a class="anchor" href="#creating-data-loaders">#</a></h2>
 <p>We will develop PyTorch data loaders conceptually similar to those we implemented while working with text data. Previously, we utilized a sliding window technique to generate uniformly sized text chunks, which we then grouped into batches for more efficient model training. Each chunk functioned as an individual training instance. However, we are now working with a spam dataset that contains text messages of varying lengths. To batch these messages as we did with the text chunks, we have two primary options:</p>
 <div class="pdfpage" data-page="197">PDF p. 197</div>
-<figure><img src="assets/fig-0131.png" alt="" loading="lazy"><figcaption>Figure 6.6 The input text preparation process. First, each input text message is converted into a sequence of  token IDs. Then, to ensure uniform sequence lengths, shorter sequences are padded with a padding token (in this  case, token ID 50256) to match the length of the longest sequence.</figcaption></figure>
+<figure><img src="assets/fig-0131.png" width="1077" height="561" alt="" loading="lazy"><figcaption>Figure 6.6 The input text preparation process. First, each input text message is converted into a sequence of  token IDs. Then, to ensure uniform sequence lengths, shorter sequences are padded with a padding token (in this  case, token ID 50256) to match the length of the longest sequence.</figcaption></figure>
 <p>potentially reducing model performance. So, we opt for the second option, which preserves the entire content of all messages.</p>
 <p> To implement batching, where all messages are padded to the length of the longest message in the dataset, we add padding tokens to all shorter messages. For this purpose, we use <code>"&lt;|endoftext|&gt;"</code> as a padding token. </p>
 <p> However, instead of appending the string <code>"&lt;|endoftext|&gt;"</code> to each of the text messages directly, we can add the token ID corresponding to <code>"&lt;|endoftext|&gt;"</code> to the encoded text messages, as illustrated in figure 6.6. <code>50256</code> is the token ID of the padding token <code>"&lt;|endoftext|&gt;"</code>. We can double-check whether the token ID is correct by encoding the <code>"&lt;|endoftext|&gt;"</code> using the <em>GPT-2 tokenizer</em> from the <code>tiktoken</code> package that we used previously:</p>
@@ -207,7 +208,7 @@ test_dataset <span class="t-op">=</span> <span class="t-fn">SpamDataset</span>(
  tokenizer<span class="t-op">=</span>tokenizer
 )</code></pre></div>
 <div class="pdfpage" data-page="200">PDF p. 200</div>
-<figure><img src="assets/fig-0132.png" alt="" loading="lazy"></figure>
+<figure><img src="assets/fig-0132.png" width="971" height="234" alt="" loading="lazy"></figure>
 <h3 id="exercise-6-1-increasing-the-context-length">Exercise 6.1 Increasing the context length <a class="anchor" href="#exercise-6-1-increasing-the-context-length">#</a></h3>
 <div class="plainbox"><p>Pad the inputs to the maximum number of tokens the model supports and observe</p><p>how it affects the predictive performance.</p></div>
 <p>Using the datasets as inputs, we can instantiate the data loaders similarly to when we were working with text data. However, in this case, the targets represent class labels rather than the next tokens in the text. For instance, if we choose a batch size of 8, each batch will consist of eight training examples of length 120 and the corresponding class label of each example, as illustrated in figure 6.7.</p>
@@ -257,7 +258,7 @@ Label batch dimensions <span class="t-bi">torch</span>.<span class="t-fn">Size</
 <p>As we can see, the input batches consist of eight training examples with 120 tokens each, as expected. The label tensor stores the class labels corresponding to the eight training examples.</p>
 <p> Lastly, to get an idea of the dataset size, let’s print the total number of batches in each dataset:</p>
 <div class="pdfpage" data-page="202">PDF p. 202</div>
-<figure><img src="assets/fig-0133.png" alt="" loading="lazy"><figcaption>Figure 6.8 The three-stage process for classification fine-tuning the LLM. Having completed stage 1,  preparing the dataset, we now must initialize the LLM, which we will then fine-tune to classify spam  messages.</figcaption></figure>
+<figure><img src="assets/fig-0133.png" width="974" height="654" alt="" loading="lazy"><figcaption>Figure 6.8 The three-stage process for classification fine-tuning the LLM. Having completed stage 1,  preparing the dataset, we now must initialize the LLM, which we will then fine-tune to classify spam  messages.</figcaption></figure>
 <div class="codeblock"><pre><code><span class="t-bi">print</span>(f<span class="t-str">"{len(train_loader)} training batches"</span>)
 <span class="t-bi">print</span>(f<span class="t-str">"{len(val_loader)} validation batches"</span>)
 <span class="t-bi">print</span>(f<span class="t-str">"{len(test_loader)} test batches"</span>)</code></pre></div>
@@ -272,7 +273,7 @@ Label batch dimensions <span class="t-bi">torch</span>.<span class="t-fn">Size</
 <div class="codeblock"><pre><code>CHOOSE_MODEL <span class="t-op">=</span> <span class="t-str">"gpt2-small (124M)"</span>
 INPUT_PROMPT <span class="t-op">=</span> <span class="t-str">"Every effort moves"</span></code></pre></div>
 <div class="pdfpage" data-page="203">PDF p. 203</div>
-<figure><img src="assets/fig-0134.png" alt="" loading="lazy"></figure>
+<figure><img src="assets/fig-0134.png" width="281" height="138" alt="" loading="lazy"></figure>
 <p class="listing-title"><span class="no">Listing 6.6</span><span class="tl">Loading a pretrained GPT model</span></p>
 <div class="codeblock"><pre><code>BASE_CONFIG <span class="t-op">=</span> {</code></pre></div>
 <div class="codeblock"><details class="cnotes"><summary>代码旁注 4 条</summary><ul><li>Vocabulary size</li><li>Context length</li><li>Dropout rate</li><li>Query-key-value bias</li></ul></details><pre><code> <span class="t-str">"vocab_size"</span>: <span class="t-num">50257</span>,
@@ -336,7 +337,7 @@ The following text <span class="t-str">'spam'</span>? Answer <span class="t-kw">
 <h3 id="output-layer-nodes">Output layer nodes <a class="anchor" href="#output-layer-nodes">#</a></h3>
 <div class="plainbox"><p>We could technically use a single output node since we are dealing with a binary clas-</p><p>sification task. However, it would require modifying the loss function, as I discuss in</p><p>“Losses Learned—Optimizing Negative Log-Likelihood and Cross-Entropy in PyTorch”</p><p>(<a href="https://mng.bz/NRZ2" rel="noopener">https://mng.bz/NRZ2</a>). Therefore, we choose a more general approach, where the</p><p>number of output nodes matches the number of classes. For example, for a three-</p><p>class problem, such as classifying news articles as “Technology,” “Sports,” or “Pol-</p><p>itics,” we would use three output nodes, and so forth.</p></div>
 <div class="pdfpage" data-page="205">PDF p. 205</div>
-<figure><img src="assets/fig-0135.png" alt="" loading="lazy"><figcaption>The original linear output layer mapped 768 hidden units to 50,257 units (the number of tokens in the vocabulary).</figcaption></figure>
+<figure><img src="assets/fig-0135.png" width="1065" height="795" alt="" loading="lazy"><figcaption>The original linear output layer mapped 768 hidden units to 50,257 units (the number of tokens in the vocabulary).</figcaption></figure>
 <div class="codeblock"><details class="cnotes"><summary>代码旁注 1 条</summary><ul><li>The GPT model we implemented in chapter 5 and loaded in the previous section</li></ul></details><pre><code>Outputs</code></pre></div>
 <p class="caption">modelGPT</p>
 <p class="caption">Figure 6.9 Adapting a GPT model for spam classification by altering its architecture. Initially, the model’s linear  output layer mapped 768 hidden units to a vocabulary of 50,257 tokens. To detect spam, we replace this layer  with a new output layer that maps the same 768 hidden units to just two classes, representing “spam” and “not  spam.”</p>
@@ -400,7 +401,7 @@ model.out_head <span class="t-op">=</span> <span class="t-bi">torch</span>.<span
 <div class="plainbox"><p>Instead of fine-tuning just the final transformer block, fine-tune the entire model and</p><p>assess the effect on predictive performance.</p></div>
 <p>Even though we added a new output layer and marked certain layers as trainable or nontrainable, we can still use this model similarly to how we have previously. For</p>
 <div class="pdfpage" data-page="208">PDF p. 208</div>
-<figure><img src="assets/fig-0136.png" alt="" loading="lazy"><figcaption>Figure 6.10 The GPT model includes 12 repeated transformer blocks. Alongside the output layer, we set the final </figcaption></figure>
+<figure><img src="assets/fig-0136.png" width="798" height="700" alt="" loading="lazy"><figcaption>Figure 6.10 The GPT model includes 12 repeated transformer blocks. Alongside the output layer, we set the final </figcaption></figure>
 <div class="codeblock"><details class="cnotes"><summary>代码旁注 4 条</summary><ul><li>The GPT model we We make the output layer,</li><li>implemented in chapter 5 final LayerNorm, and the last</li><li>and loaded in the previous transformer block trainable</li><li>section</li></ul></details><pre><code>Outputs</code></pre></div>
 <p class="caption">modelGPT</p>
 <p class="caption">Transformer block</p>
@@ -436,14 +437,14 @@ Outputs dimensions: <span class="t-bi">torch</span>.<span class="t-fn">Size</spa
 <p>We still need to convert the values into a class-label prediction. But first, let’s understand why we are particularly interested in the last output token only.</p>
 <p> We have already explored the attention mechanism, which establishes a relationship between each input token and every other input token, and the concept of a <em>causal</em> <em>attention mask</em>, commonly used in GPT-like models (see chapter 3). This mask restricts a</p>
 <div class="pdfpage" data-page="210">PDF p. 210</div>
-<figure><img src="assets/fig-0137.png" alt="" loading="lazy"><figcaption>Figure 6.11 The GPT model with a four-token example input and output. The output tensor consists of  two columns due to the modified output layer. We are only interested in the last row corresponding to  the last token when fine-tuning the model for spam classification.</figcaption></figure>
+<figure><img src="assets/fig-0137.png" width="774" height="698" alt="" loading="lazy"><figcaption>Figure 6.11 The GPT model with a four-token example input and output. The output tensor consists of  two columns due to the modified output layer. We are only interested in the last row corresponding to  the last token when fine-tuning the model for spam classification.</figcaption></figure>
 <div class="codeblock"><details class="cnotes"><summary>代码旁注 5 条</summary><ul><li>A 4 × 2–dimensional tensor</li><li>The last row corresponds</li><li>The number of rows correspondsto the number of input tokens, to the last token.</li><li>as discussed in chapter 4.</li><li>The GPT model we implemented in chapter 5 and loaded in the previous section</li></ul></details><pre><code>[[<span class="t-op">-</span><span class="t-num">1.5854</span>, <span class="t-num">0.9904</span>],
 [<span class="t-op">-</span><span class="t-num">3.7235</span>, <span class="t-num">7.4548</span>],
 [<span class="t-op">-</span><span class="t-num">2.2661</span>, <span class="t-num">6.6049</span>],
 [<span class="t-op">-</span><span class="t-num">3.5983</span>, <span class="t-num">3.9902</span>]]</code></pre></div>
 <p class="caption">modelGPT</p>
 <div class="pdfpage" data-page="211">PDF p. 211</div>
-<figure><img src="assets/fig-0138.png" alt="" loading="lazy"><figcaption>Figure 6.12 The causal attention  mechanism, where the attention scores  between input tokens are displayed in a  matrix format. The empty cells indicate  masked positions due to the causal attention  mask, preventing tokens from attending to  future tokens. The values in the cells  represent attention scores; the last token, </figcaption></figure>
+<figure><img src="assets/fig-0138.png" width="520" height="298" alt="" loading="lazy"><figcaption>Figure 6.12 The causal attention  mechanism, where the attention scores  between input tokens are displayed in a  matrix format. The empty cells indicate  masked positions due to the causal attention  mask, preventing tokens from attending to  future tokens. The values in the cells  represent attention scores; the last token, </figcaption></figure>
 <p>token’s focus to its current position and the those before it, ensuring that each token can only be influenced by itself and the preceding tokens, as illustrated in figure 6.12.</p>
 <aside class="sidenote">The last token is the only token with an attention score to all other tokens.</aside>
 <p><code>time</code><strong>, is the only one that computes </strong></p>
@@ -457,8 +458,8 @@ Outputs dimensions: <span class="t-bi">torch</span>.<span class="t-fn">Size</spa
 <p>Only one small task remains before we fine-tune the model: we must implement the model evaluation functions used during fine-tuning, as illustrated in figure 6.13.</p>
 <p> Before implementing the evaluation utilities, let’s briefly discuss how we convert the model outputs into class label predictions. We previously computed the token ID of the next token generated by the LLM by converting the 50,257 outputs into probabilities via the <code>softmax</code> function and then returning the position of the highest probability via the <code>argmax</code> function. We take the same approach here to calculate whether the model outputs a “spam” or “not spam” prediction for a given input, as shown in figure 6.14. The only difference is that we work with 2-dimensional instead of 50,257dimensional outputs. </p>
 <div class="pdfpage" data-page="212">PDF p. 212</div>
-<figure><img src="assets/fig-0139.png" alt="" loading="lazy"><figcaption>Figure 6.13 The three-stage process for classification fine-tuning the LLM.  We've completed the first six steps. We are now ready to undertake the last step  of stage 2: implementing the functions to evaluate the model’s performance to  classify spam messages before, during, and after the fine-tuning.</figcaption></figure>
-<figure><img src="assets/fig-0140.png" alt="" loading="lazy"><figcaption>Index position:</figcaption></figure>
+<figure><img src="assets/fig-0139.png" width="738" height="634" alt="" loading="lazy"><figcaption>Figure 6.13 The three-stage process for classification fine-tuning the LLM.  We've completed the first six steps. We are now ready to undertake the last step  of stage 2: implementing the functions to evaluate the model’s performance to  classify spam messages before, during, and after the fine-tuning.</figcaption></figure>
+<figure><img src="assets/fig-0140.png" width="1010" height="243" alt="" loading="lazy"><figcaption>Index position:</figcaption></figure>
 <div class="codeblock"><details class="cnotes"><summary>代码旁注 7 条</summary><ul><li>Input text</li><li>Outputs corresponding</li><li>1. Convert outputs to</li><li>The predicted</li><li>message to the last row (token)</li><li>softmax probabilities.</li><li>labels</li></ul></details><pre><code>[ <span class="t-num">0.99</span>, <span class="t-num">0.01</span> ]<span class="t-num">10</span></code></pre></div>
 <p class="caption">LLM</p>
 <div class="codeblock"><pre><code>[ <span class="t-num">3.5983</span>, <span class="t-op">-</span><span class="t-num">3.9902</span> ]</code></pre></div>
@@ -570,13 +571,13 @@ Validation loss: <span class="t-num">2.583</span>
 Test loss: <span class="t-num">2.322</span></code></pre></div>
 <p>Next, we will implement a training function to fine-tune the model, which means adjusting the model to minimize the training set loss. Minimizing the training set loss will help increase the classification accuracy, which is our overall goal.</p>
 <div class="pdfpage" data-page="216">PDF p. 216</div>
-<figure><img src="assets/fig-0141.png" alt="" loading="lazy"><figcaption>Figure 6.15 A typical training loop for training deep neural networks in  PyTorch consists of several steps, iterating over the batches in the training  set for several epochs. In each loop, we calculate the loss for each training  set batch to determine loss gradients, which we use to update the model  weights to minimize the training set loss.</figcaption></figure>
+<figure><img src="assets/fig-0141.png" width="720" height="814" alt="" loading="lazy"><figcaption>Figure 6.15 A typical training loop for training deep neural networks in  PyTorch consists of several steps, iterating over the batches in the training  set for several epochs. In each loop, we calculate the loss for each training  set batch to determine loss gradients, which we use to update the model  weights to minimize the training set loss.</figcaption></figure>
 <h2 id="fine-tuning-the-model-on-supervised-data">6.7 Fine-tuning the model on supervised data<a class="anchor" href="#fine-tuning-the-model-on-supervised-data">#</a></h2>
 <p>We must define and use the training function to fine-tune the pretrained LLM and improve its spam classification accuracy. The training loop, illustrated in figure 6.15, is the same overall training loop we used for pretraining; the only difference is that we calculate the classification accuracy instead of generating a sample text to evaluate the model.</p>
 <p>The training function implementing the concepts shown in figure 6.15 also closely mirrors the <code>train_model_simple</code> function used for pretraining the model. The only two distinctions are that we now track the number of training examples seen (<code>examples_seen</code>) instead of the number of tokens, and we calculate the accuracy after each epoch instead of printing a sample text.</p>
 <div class="pdfpage" data-page="217">PDF p. 217</div>
 <p class="listing-title"><span class="no">Listing 6.10</span><span class="tl">Fine-tuning the model to classify spam</span></p>
-<figure><img src="assets/fig-0142.png" alt="" loading="lazy"></figure>
+<figure><img src="assets/fig-0142.png" width="998" height="250" alt="" loading="lazy"></figure>
 <div class="codeblock"><details class="cnotes"><summary>代码旁注 3 条</summary><ul><li>Initialize lists to track losses and examples seen</li><li>Main training loop</li><li>Sets model to training mode</li></ul></details><pre><code><span class="t-kw">def</span> <span class="t-fn">train_classifier_simple</span>(
  model, train_loader, val_loader, optimizer, device,
  num_epochs, eval_freq, eval_iter):
@@ -664,8 +665,8 @@ Training accuracy: <span class="t-num">100.00</span><span class="t-op">%</span> 
 Training completed <span class="t-kw">in</span> <span class="t-num">5.65</span> minutes.</code></pre></div>
 <div class="pdfpage" data-page="219">PDF p. 219</div>
 <p class="listing-title"><span class="no">Listing 6.11</span><span class="tl">Plotting the classification loss</span></p>
-<figure><img src="assets/fig-0144.png" alt="" loading="lazy"></figure>
-<figure><img src="assets/fig-0143.png" alt="" loading="lazy"><figcaption>Figure 6.16 The model’s training and  validation loss over the five training  epochs. Both the training loss,  represented by the solid line, and the  validation loss, represented by the  dashed line, sharply decline in the first  epoch and gradually stabilize toward the  fifth epoch. This pattern indicates good  learning progress and suggests that the  model learned from the training data  while generalizing well to the unseen  validation data.</figcaption></figure>
+<figure><img src="assets/fig-0144.png" width="564" height="232" alt="" loading="lazy"></figure>
+<figure><img src="assets/fig-0143.png" width="648" height="113" alt="" loading="lazy"><figcaption>Figure 6.16 The model’s training and  validation loss over the five training  epochs. Both the training loss,  represented by the solid line, and the  validation loss, represented by the  dashed line, sharply decline in the first  epoch and gradually stabilize toward the  fifth epoch. This pattern indicates good  learning progress and suggests that the  model learned from the training data  while generalizing well to the unseen  validation data.</figcaption></figure>
 <p>We then use Matplotlib to plot the loss function for the training and validation set.</p>
 <div class="codeblock"><details class="cnotes"><summary>代码旁注 2 条</summary><ul><li>Plots training and validation loss</li><li>against epochs</li></ul></details><pre><code><span class="t-kw">import</span> matplotlib.pyplot <span class="t-kw">as</span> plt
 <span class="t-kw">def</span> <span class="t-fn">plot_values</span>(
@@ -692,7 +693,7 @@ examples_seen_tensor <span class="t-op">=</span> <span class="t-bi">torch</span>
 <span class="t-fn">plot_values</span>(epochs_tensor, examples_seen_tensor, train_losses, val_losses)</code></pre></div>
 <p>Figure 6.16 plots the resulting loss curves.</p>
 <div class="pdfpage" data-page="220">PDF p. 220</div>
-<figure><img src="assets/fig-0145.png" alt="" loading="lazy"><figcaption>Figure 6.17 Both the training accuracy (solid line) and the validation  accuracy (dashed line) increase substantially in the early epochs and  then plateau, achieving almost perfect accuracy scores of 1.0. The  close proximity of the two lines throughout the epochs suggests that  the model does not overfit the training data very much.</figcaption></figure>
+<figure><img src="assets/fig-0145.png" width="645" height="460" alt="" loading="lazy"><figcaption>Figure 6.17 Both the training accuracy (solid line) and the validation  accuracy (dashed line) increase substantially in the early epochs and  then plateau, achieving almost perfect accuracy scores of 1.0. The  close proximity of the two lines throughout the epochs suggests that  the model does not overfit the training data very much.</figcaption></figure>
 <p>As we can see based on the sharp downward slope in figure 6.16, the model is learning well from the training data, and there is little to no indication of overfitting; that is, there is no noticeable gap between the training and validation set losses.</p>
 <h3 id="choosing-the-number-of-epochs">Choosing the number of epochs <a class="anchor" href="#choosing-the-number-of-epochs">#</a></h3>
 <div class="plainbox"><p>Earlier, when we initiated the training, we set the number of epochs to five. The num-</p><p>ber of epochs depends on the dataset and the task’s difficulty, and there is no uni-</p><p>versal solution or recommendation, although an epoch number of five is usually a</p><p>good starting point. If the model overfits after the first few epochs as a loss plot (see</p><p>figure 6.16), you may need to reduce the number of epochs. Conversely, if the trend-</p><p>line suggests that the validation loss could improve with further training, you should</p><p>increase the number of epochs. In this concrete case, five epochs is a reasonable</p><p>number as there are no signs of early overfitting, and the validation loss is close to 0.</p></div>
@@ -721,10 +722,10 @@ Test accuracy: <span class="t-num">95.67</span><span class="t-op">%</span></code
 <h2 id="using-the-llm-as-a-spam-classifier">6.8 Using the LLM as a spam classifier<a class="anchor" href="#using-the-llm-as-a-spam-classifier">#</a></h2>
 <p>Having fine-tuned and evaluated the model, we are now ready to classify spam messages (see figure 6.18). Let’s use our fine-tuned GPT-based spam classification model. The following <code>classify_review</code> function follows data preprocessing steps similar to those we used in the <code>SpamDataset</code> implemented earlier. Then, after processing text into token IDs, the function uses the model to predict an integer class label, similar to what we implemented in section 6.6, and then returns the corresponding class name.</p>
 <div class="pdfpage" data-page="222">PDF p. 222</div>
-<figure><img src="assets/fig-0146.png" alt="" loading="lazy"><figcaption>Figure 6.18 The three-stage process for classification fine-tuning our LLM. Step  10 is the final step of stage 3—using the fine-tuned model to classify new spam  messages.</figcaption></figure>
+<figure><img src="assets/fig-0146.png" width="795" height="587" alt="" loading="lazy"><figcaption>Figure 6.18 The three-stage process for classification fine-tuning our LLM. Step  10 is the final step of stage 3—using the fine-tuned model to classify new spam  messages.</figcaption></figure>
 <p class="listing-title"><span class="no">Listing 6.12</span><span class="tl">Using the model to classify new texts</span></p>
-<figure><img src="assets/fig-0147.png" alt="" loading="lazy"></figure>
-<figure><img src="assets/fig-0148.png" alt="" loading="lazy"></figure>
+<figure><img src="assets/fig-0147.png" width="336" height="156" alt="" loading="lazy"></figure>
+<figure><img src="assets/fig-0148.png" width="921" height="295" alt="" loading="lazy"></figure>
 <div class="codeblock"><pre><code><span class="t-kw">def</span> <span class="t-fn">classify_review</span>(
  text, model, tokenizer, device, max_length<span class="t-op">=</span><span class="t-kw">None</span>,
  pad_token_id<span class="t-op">=</span><span class="t-num">50256</span>):

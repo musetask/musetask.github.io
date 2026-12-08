@@ -62,7 +62,7 @@ $$
 </div></div>
 <p>推导：$N^{j+k-2}\cdot\frac{1}{N}\sum_{i=1}^{N}(i/N)^{j+k-2}=N^{j+k-3}\sum_{i=1}^Ni^{j+k-2}\approx N^{j+k-2}\int_0^1t^{j+k-2}dt=N^{j+k-2}\cdot\frac{1}{j+k-1}$。所以 $H^\top H$ 在 $N\to\infty$ 时<strong>收敛到 Hilbert 矩阵</strong> $G_{jk}=1/(j+k-1)$。这是多项式基一切数值麻烦的根源。</p>
 <p>Hilbert 矩阵的条件数增长极快（可数值验证，下表是 2 范数条件数）：</p>
-<div class="tscroll-x"><table class="fx"><thead><tr><th>阶 $M$</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody><tr><td>$\kappa_2(H_M)$</td><td>$1.9\times10^{1}$</td><td>$5.2\times10^{2}$</td><td>$1.6\times10^{4}$</td><td>$4.9\times10^{5}$</td><td>$1.5\times10^{7}$</td></tr></tbody></table></div>
+<div class="tscroll-x"><table class="fx"><thead><tr><th scope="col">阶 $M$</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead><tbody><tr><td>$\kappa_2(H_M)$</td><td>$1.9\times10^{1}$</td><td>$5.2\times10^{2}$</td><td>$1.6\times10^{4}$</td><td>$4.9\times10^{5}$</td><td>$1.5\times10^{7}$</td></tr></tbody></table></div>
 <div class="aside calc"><p class="hd">数值</p><p>每加一阶条件数大约乘 30。由预备知识 N1，正规方程把条件数<strong>平方</strong>了：$\kappa_2(H^\top H)=\kappa_2(H)^2$，所以消元法在 5 阶以上已经完全不可信。</p>
 <p>对策有三条，本章分别在不同小节用到：</p>
 <ul><li>换成<strong>正交基</strong>：离散傅里叶基、正交样条基。$H^\top H$ 变成对角阵，$\kappa=1$。</li><li><strong>惩罚</strong>：$+ \lambda I$ 把最小特征值从 $0$ 抬到 $\lambda$，见 §5.2。</li><li><strong>降维</strong>：只保留方差大的方向（PCR），见 §5.3。</li></ul></div>
@@ -284,7 +284,7 @@ $$
 $$
 </div><span class="tag">(5.15)</span></div>
 <p>$H_\xi$ 是<strong>投影（帽子）矩阵</strong>。两者的对照表：</p>
-<div class="tscroll-x"><table class="fx"><thead><tr><th></th><th>$H_\xi$（投影平滑器）</th><th>$S_\lambda$（收缩平滑器）</th></tr></thead><tbody><tr><td>结构</td><td>幂等 $H_\xi^2=H_\xi$</td><td>收缩 $S_\lambda S_\lambda\preceq S_\lambda$</td></tr><tr><td>秩</td><td>$M$</td><td>$N$</td></tr><tr><td>特征值</td><td>$M$ 个 1，其余 0</td><td>$\rho_k(\lambda)\in(0,1]$</td></tr><tr><td>对 $y$ 的线性性</td><td>有</td><td>有</td></tr></tbody></table></div>
+<div class="tscroll-x"><table class="fx"><thead><tr><th scope="col"></th><th scope="col">$H_\xi$（投影平滑器）</th><th scope="col">$S_\lambda$（收缩平滑器）</th></tr></thead><tbody><tr><td>结构</td><td>幂等 $H_\xi^2=H_\xi$</td><td>收缩 $S_\lambda S_\lambda\preceq S_\lambda$</td></tr><tr><td>秩</td><td>$M$</td><td>$N$</td></tr><tr><td>特征值</td><td>$M$ 个 1，其余 0</td><td>$\rho_k(\lambda)\in(0,1]$</td></tr><tr><td>对 $y$ 的线性性</td><td>有</td><td>有</td></tr></tbody></table></div>
 <p><strong>第三步：有效自由度 (5.16)。</strong> $H_\xi$ 的迹等于投影空间的维数：设 $B_\xi=UDV^\top$（SVD，见预备知识 L3），则 $B_\xi^\top B_\xi=VD^2V^\top$，$H_\xi=UDV^\top(VD^2V^\top)^{-1}VDU^\top=UU^\top$，于是</p>
 <div class="eq"><div class="escroll">
 $$
@@ -685,7 +685,7 @@ $$
 <h3 id="s-5-2-8" class="anchored"><span class="num">5.2.8</span> 变量选择方法综述</h3>
 <p>问题：把本章出现的选择/正则化方法放在一张图里对比。</p>
 <p>基展开带来一个字典（基函数库 $\mathcal D$，通常 $|\mathcal D|\gg N$）。用它的三条路线：</p>
-<div class="tscroll-x"><table class="fx"><thead><tr><th>方法</th><th>用字典的方式</th><th>代表</th><th>特点</th></tr></thead><tbody><tr><td>限制法</td><td>事先固定类（低维/加性）</td><td>(5.2) 可加、稀疏多项式</td><td>可解释，防过拟合；但漏掉交互</td></tr><tr><td>选择法</td><td>扫描字典，只留贡献大的</td><td>CART、MARS、boosting、前向逐步</td><td>稀疏、自动；但 stepwise 搜索不稳定</td></tr><tr><td>正则化法</td><td>全部用，靠惩罚压系数</td><td>ridge (5.53)、lasso (3.51)、小波 (5.68)</td><td>连续、稳健；lasso 兼有选择</td></tr></tbody></table></div>
+<div class="tscroll-x"><table class="fx"><thead><tr><th scope="col">方法</th><th scope="col">用字典的方式</th><th scope="col">代表</th><th scope="col">特点</th></tr></thead><tbody><tr><td>限制法</td><td>事先固定类（低维/加性）</td><td>(5.2) 可加、稀疏多项式</td><td>可解释，防过拟合；但漏掉交互</td></tr><tr><td>选择法</td><td>扫描字典，只留贡献大的</td><td>CART、MARS、boosting、前向逐步</td><td>稀疏、自动；但 stepwise 搜索不稳定</td></tr><tr><td>正则化法</td><td>全部用，靠惩罚压系数</td><td>ridge (5.53)、lasso (3.51)、小波 (5.68)</td><td>连续、稳健；lasso 兼有选择</td></tr></tbody></table></div>
 <p>lasso 的特殊地位：它既正则化（软阈值压缩全部系数）又选择（$|\cdot|$ 的尖角把小的压成 0）。坐标下降、LARS、随机梯度都只是求解它的算法。ridge 在 $p\gg N$ 时必选（无选择但稳定）；lasso 在 $p$ 中等、变量相关时注意「成组只选一个」；elastic net 在变量相关且希望成组进入时用。</p>
 <div class="aside key"><p class="hd">结果</p><p>选择正则化参数的两条主线：<strong>偏差–方差（调 $df$ 或 $\lambda$，用 EPE/CV）</strong>与<strong>解释（$L_0$ 型惩罚、直接搜索）</strong>。本节所有方法的自由度都可以用 $\mathrm{tr}(S_\lambda)$ 统一记账，这是它们能互相比较的原因。</p></div>
 <h2 id="s-5-3" class="anchored"><span class="num">5.3</span> PCR/PLS 与监督降维</h2>
@@ -1119,7 +1119,7 @@ $$
 <p><strong>多分辨分析（简要）。</strong> 令 $V_j$ 由伸缩平移的伸缩（father）函数 $\phi_{j,k}=2^{j/2}\phi(2^jx-k)$ 张成（$V_1\supset V_0$），$W_j$ 是 $V_j$ 在 $V_{j+1}$ 中的正交补（细节 mother wavelet 张成）。Haar：$\phi(x)=I(x\in[0,1])$，$\psi(x)=\phi(2x)-\phi(2x-1)$，两族各自正交，且 $V_{j+1}=V_j\oplus W_j$，最终 $V_J=V_0\oplus W_0\oplus\cdots\oplus W_{J-1}$（$N=2^J$ 时共 $2^J-1$ 个细节函数加 1 个粗糙函数）。symmlet-$p$ 有 $p$ 个消失矩 $\int\psi(x)x^jdx=0$（$j=0,\dots,p-1$），故任意 $p$ 阶多项式在 $V_0$ 中被精确再现——<strong>$V_0$ 相当于平滑样条惩罚的零空间</strong>。</p>
 <h3 id="s-5-6-2" class="anchored"><span class="num">5.6.2</span> 与平滑样条的对比</h3>
 <p>小波 (5.68) 与平滑样条 (5.21) 表面上都是「罚 $L_p$ 的最小二乘」，实质差别有四条：</p>
-<div class="tscroll-x"><table class="fx"><thead><tr><th></th><th>平滑样条 (5.21)</th><th>小波 SURE (5.68)</th></tr></thead><tbody><tr><td>基的正交性</td><td>不正交（结点的存在使 $S_\lambda$ 只是带状）</td><td>正交（$W^\top W=I$，故 (5.69) 有闭式解）</td></tr><tr><td>惩罚</td><td>$L_2$：纯<strong>收缩</strong></td><td>$L_1$：<strong>收缩兼选择</strong>（系数被截断到 0）</td></tr><tr><td>分层的收缩常数</td><td>固定的 $d_k$，对所有 $k$ 一视同仁</td><td>按层（尺度）不同，细节层收得更狠</td></tr><tr><td>局部性</td><td>局部（$S_\lambda$ 近似带状）</td><td>时间与频率<strong>双重局部</strong>（每个基函数有自己的位置和带宽）</td></tr></tbody></table></div>
+<div class="tscroll-x"><table class="fx"><thead><tr><th scope="col"></th><th scope="col">平滑样条 (5.21)</th><th scope="col">小波 SURE (5.68)</th></tr></thead><tbody><tr><td>基的正交性</td><td>不正交（结点的存在使 $S_\lambda$ 只是带状）</td><td>正交（$W^\top W=I$，故 (5.69) 有闭式解）</td></tr><tr><td>惩罚</td><td>$L_2$：纯<strong>收缩</strong></td><td>$L_1$：<strong>收缩兼选择</strong>（系数被截断到 0）</td></tr><tr><td>分层的收缩常数</td><td>固定的 $d_k$，对所有 $k$ 一视同仁</td><td>按层（尺度）不同，细节层收得更狠</td></tr><tr><td>局部性</td><td>局部（$S_\lambda$ 近似带状）</td><td>时间与频率<strong>双重局部</strong>（每个基函数有自己的位置和带宽）</td></tr></tbody></table></div>
 <p>两条路线都在做「把原信号压缩到更少的非零表示」：平滑样条压缩的是<strong>光滑性</strong>（把高频压没，得到平滑曲线），小波压缩的是<strong>稀疏性</strong>（把不重要处的系数置零，得到局部 bump 定位）。图 5.19 用一个 NMR 信号和一个光滑真函数对比两者：前者小波能把孤立尖峰定位得很好（平滑样条为了拟合尖峰在<strong>所有</strong>地方都加了细节），后者真函数光滑、噪声大，小波会引入多余的 wiggle——这是自适应性的方差代价。</p>
 <p><strong>为什么 Haar 小波变换是 $O(N)$。</strong> (5.68) 的代价瓶颈本来是矩阵乘法 $O(N^2)$，但 $W$ 有稀疏的金字塔结构：第 $j$ 层只有 $2^j$ 个基函数且每个非零区间长度为 $2^{-j}$，$\sum_j2^j\cdot2^{-j}=J$。把信号逐层做「两点平均 + 两点差」（即 Haar 变换的蝶形），每层 $O(N/2^j)$ 步、共 $J$ 层，总共 $O(N)$，比 FFT 的 $O(N\log N)$ 还快（习题 5.19）。逆变换 $W\hat\theta$ 同样 $O(N)$。symmlet 情形结构相同。</p>
 <div class="aside key"><p class="hd">结果</p><p>平滑样条与小波的两个本质区别：小波<strong>按层做差分收缩</strong>（每层常数不同，且在时间上局部），平滑样条用固定 $d_k$ 收缩；小波 $L_1$ 惩罚<strong>收缩兼选择</strong>，平滑样条 $L_2$ 惩罚只收缩。</p></div>

@@ -233,7 +233,7 @@ function table(rows) {
   if (!cells.length) return "";
   const head = cells[0];
   const body = cells.slice(1);
-  const th = "<tr>" + head.map((c) => `<th>${inline(c)}</th>`).join("") + "</tr>";
+  const th = "<tr>" + head.map((c) => `<th scope="col">${inline(c)}</th>`).join("") + "</tr>";
   const tb = body.map((r) => "<tr>" + r.map((c) => `<td>${inline(c)}</td>`).join("")
     + "</tr>").join("");
   return `<table class="tb">${th}${tb}</table>`;

@@ -1,0 +1,341 @@
+/* inferserver 数学基础 —— 共享样式 */
+
+:root{
+  --bg:#f7f7f5; --panel:#fff; --ink:#15171b; --ink-soft:#3b4048; --muted:#6c737d;
+  --rule:#e3e6ea; --accent:#1f5f8f; --accent-soft:#eaf1f7; --warm:#c8102e;
+  --code-bg:#f2f4f7; --code-border:#e0e4ea; --code-ink:#1c2128;
+  --bar:color-mix(in srgb,var(--bg) 93%,transparent);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Songti SC","Noto Serif CJK SC",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 var(--serif);
+  -webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+a{color:var(--accent)}
+main{padding:22px 18px 120px;max-width:52rem;margin:0 auto;
+  position:relative}
+p,li{text-wrap:pretty}
+
+/* 顶栏 */
+.topbar{position:sticky;top:0;z-index:30;display:flex;gap:8px;align-items:center;
+  padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:var(--bar);
+  backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--rule)}
+.topbar .brand{flex:1;min-width:0;min-height:44px;display:inline-flex;align-items:center;
+  font:600 14px/1.3 var(--sans);color:var(--ink);text-decoration:none;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap;padding:6px 2px}
+.btn{font:500 14px/1 var(--sans);color:var(--ink-soft);background:var(--panel);
+  border:1px solid var(--rule);border-radius:10px;padding:10px 12px;cursor:pointer;
+  min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+  gap:6px;text-decoration:none}
+.btn:active{background:var(--accent-soft);color:var(--accent)}
+
+/* 标题与正文 */
+h1,h2,h3,h4{line-height:1.3;scroll-margin-top:64px}
+h1{font-size:1.75rem;font-weight:600;margin:1.1em 0 .6em;padding-bottom:.3em;border-bottom:2px solid var(--accent)}
+h2{font-size:1.32rem;font-weight:700;margin:2.2em 0 .6em}
+h3{font-size:1.08rem;font-weight:700;margin:1.6em 0 .4em}
+article>h2:first-of-type{margin-top:1.2em}
+p{margin:0 0 1.05em}
+ul,ol{margin:.3em 0 1.1em;padding-left:1.3em}
+li{margin:.3em 0}
+code{font:.86em/1.55 var(--mono);background:var(--code-bg);border:1px solid var(--code-border);
+  border-radius:5px;padding:.08em .34em}
+pre{margin:1.1em 0;padding:13px 14px;overflow-x:auto;background:var(--code-bg);color:var(--code-ink);
+  border:1px solid var(--code-border);border-radius:10px;font:12.8px/1.6 var(--mono);tab-size:4}
+pre code{background:none;border:0;padding:0;font-size:inherit}
+
+/* 面包屑 */
+.crumb{font:13px/1.5 var(--sans);color:var(--muted);margin:0 0 1.4em}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--accent)}
+.crumb .sep{margin:0 .45em;opacity:.6}
+
+/* KaTeX */
+.katex-display{margin:1.1rem 0 !important;padding:.85rem .6rem;background:var(--accent-soft);
+  border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:6px;
+  overflow-x:auto;overflow-y:hidden;color:var(--ink);text-align:left}
+.katex-display>.katex{display:block;width:max-content;min-width:100%;text-align:left}
+.katex{font-size:1.04em}
+p>.katex{white-space:nowrap}
+/* 超宽的行内公式在自身盒内横滑，不撑宽整页（显示公式维持块级） */
+.katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.katex-display>.katex{display:block;max-width:none;overflow:visible}
+
+/* 插图 */
+.fig{margin:1.4em 0;text-align:center}
+.fig img{max-width:100%;height:auto;display:block;margin:0 auto;border:1px solid var(--rule);
+  border-radius:8px;background:#fff}
+.fig figcaption{margin:.55em auto 0;max-width:34rem;font:13.5px/1.65 var(--sans);
+  color:var(--ink-soft);text-align:left}
+.fig figcaption .katex{font-size:1em}
+
+/* 提示块 */
+.plainbox{margin:1.2em 0;padding:.85em 1em;background:var(--panel);border:1px solid var(--rule);
+  border-radius:10px;font-size:.95rem}
+.plainbox p:last-child{margin-bottom:0}
+.key{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 6px 6px 0;
+  padding:.75rem .9rem;margin:1.1rem 0}
+.key .tag{font:700 .7rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);display:block;margin-bottom:.3rem}
+.key p:last-child{margin-bottom:0}
+.warn{background:#fdf1ef;border-left:3px solid var(--warm);border-radius:0 6px 6px 0;
+  padding:.75rem .9rem;margin:1.1rem 0}
+.warn .tag{font:700 .7rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--warm);display:block;margin-bottom:.3rem}
+.warn p:last-child{margin-bottom:0}
+.note{border-left:3px solid var(--rule);background:var(--panel);border-radius:0 6px 6px 0;
+  padding:.7rem .9rem;margin:1.1rem 0;font-size:.95rem;color:var(--ink-soft)}
+.note p:last-child{margin-bottom:0}
+
+/* 编号步骤 */
+ol.steps{counter-reset:st;list-style:none;padding-left:0;margin:.3em 0 1.1em}
+ol.steps>li{counter-increment:st;position:relative;padding-left:2.2rem;margin:.75rem 0}
+ol.steps>li::before{content:counter(st);position:absolute;left:0;top:.3rem;width:1.5rem;height:1.5rem;
+  line-height:1.5rem;text-align:center;border-radius:50%;background:var(--accent);color:#fff;
+  font:700 .75rem/1.5rem var(--sans);font-variant-numeric:tabular-nums}
+ol.steps>li>:first-child{margin-top:0}
+
+/* 表格 */
+.tablewrap{overflow-x:auto;margin:1.3em 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+/* 默认允许单元格换行；只有确实需要固定宽度的表格才应局部设置 min-width。 */
+.tablewrap.tight table{font-size:.84rem}
+.tablewrap.tight th,.tablewrap.tight td{padding:.45em .35em}
+th,td{text-align:left;vertical-align:top;padding:.5em .65em;border-bottom:1px solid var(--rule)}
+th{font:600 .76rem/1.4 var(--sans);letter-spacing:.03em;color:var(--muted);
+  text-transform:uppercase;border-bottom:2px solid var(--accent)}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sym td:first-child,.sym th:first-child{white-space:nowrap}
+td,th{overflow-wrap:anywhere}
+
+/* 交互 demo */
+.demo{margin:1.2em 0;padding:1em;border:1px solid var(--rule);border-radius:10px;background:var(--panel)}
+.demo h4{margin:0 0 .6em;font:700 .8rem/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.bar-row{display:flex;align-items:center;gap:.6rem;margin:.35rem 0}
+.bar-label{width:3.2rem;flex:none;font:14px/1.4 var(--sans)}
+.bar-track{flex:1;background:var(--rule);border-radius:6px;height:1.1rem;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;background:var(--accent);transition:width .12s}
+.bar-val{width:4.2rem;flex:none;text-align:right;font-variant-numeric:tabular-nums;font-size:.88rem}
+input[type=range]{width:100%;min-height:44px;margin:.5em 0}
+.demo .stat{font-size:.92rem;color:var(--ink-soft)}
+.demo .stat b{font-variant-numeric:tabular-nums;color:var(--ink)}
+
+/* 首页目录卡片 */
+ul.index{list-style:none;margin:1.4em 0 0;padding:0}
+ul.index>li{border-top:1px solid var(--rule);padding:.9em 0}
+ul.index .row{display:flex;gap:10px;align-items:baseline}
+ul.index .n{font:600 12px/1.6 var(--sans);color:var(--accent);min-width:2em}
+ul.index .row a{display:flex;align-items:center;min-height:44px;font:600 17px/1.45 var(--sans);
+  color:var(--ink);text-decoration:none;flex:1}
+ul.index .row a:hover{color:var(--accent)}
+ul.index .secs{list-style:none;margin:.5em 0 0;padding:0 0 0 2.6em}
+ul.index .secs a{display:flex;align-items:center;min-height:44px;padding:5px 0;font:14.5px/1.5 var(--sans);
+  color:var(--ink-soft);text-decoration:none}
+ul.index .secs a:hover{color:var(--accent)}
+ul.index .secs .l3{padding-left:14px;font-size:13.5px;color:var(--muted)}
+ul.index li p.note{margin:.45em 0 0;padding:0;border:0;background:none;font-size:.94rem}
+
+/* 章节底部导航 */
+.chapnav{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));
+  gap:.55rem;margin:2.6rem 0 0;padding-top:1rem;border-top:1px solid var(--rule)}
+.chapnav a{display:block;padding:.6rem .7rem;border:1px solid var(--rule);border-radius:8px;
+  background:var(--panel);color:var(--ink);text-decoration:none;line-height:1.45;font-size:.9rem}
+.chapnav a:hover{background:var(--accent-soft)}
+.chapnav a .dir{display:block;font:600 .68rem/1 var(--sans);letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+.chapnav .next{text-align:right}
+
+/* 首页：系列卡片 */
+.cards{display:grid;gap:1rem;margin:1.4em 0}
+@media (min-width:720px){.cards{grid-template-columns:1fr 1fr}}
+.card{display:block;padding:1.1rem 1.15rem;border:1px solid var(--rule);border-radius:12px;
+  background:var(--panel);text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--accent);background:var(--accent-soft)}
+.card .kicker{font:700 .7rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);display:block;margin-bottom:.45rem}
+.card h3{margin:0 0 .4rem;font-size:1.12rem}
+.card p{margin:0;font-size:.94rem;color:var(--ink-soft)}
+.card .meta{display:block;margin-top:.7rem;font:13px/1.5 var(--sans);color:var(--muted)}
+
+footer{margin-top:3em;padding-top:1.2em;border-top:1px solid var(--rule);
+  font:13px/1.7 var(--sans);color:var(--muted)}
+
+@media (min-width:720px){body{font-size:18px}main{padding:34px 24px 120px}h1{font-size:2rem}h2{font-size:1.42rem}}
+@media (max-width:380px){
+  .tablewrap{max-width:100%}
+  .tablewrap table{font-size:.84rem}
+  .tablewrap th,.tablewrap td{padding:.42em .4em}
+  .tablewrap.tight th,.tablewrap.tight td{padding:.38em .28em}
+  .tablewrap td.num,.tablewrap th.num,.tablewrap .sym td:first-child,
+  .tablewrap .sym th:first-child{white-space:normal}
+  .katex-display{font-size:.94em}
+}
+@media print{
+  .topbar,.chapnav,.demo input,.crumb{display:none!important}
+  body{background:#fff;font-size:11pt}
+  main{padding:0;max-width:none}
+  pre{white-space:pre-wrap;word-break:break-word}
+  .katex-display{overflow:visible}
+  .key,.warn,.tablewrap,pre{break-inside:avoid}
+}
+
+/* ---- 数学伴读（bllmmath / barmmath / rlhfmath）共享组件 ----
+   三个系列从 musetask.github.io 并入，正文沿用其语义化类名，
+   这里只补样式，配色一律取本站变量、只有浅色。 */
+
+/* 定义框：紫，与 key(蓝)/warn(红)/prereq(橙) 区分 */
+.def{background:#f6f0ff;border:1px solid #d9c8f5;border-left:3px solid #6b3fc4;
+  border-radius:0 6px 6px 0;padding:.75rem .9rem;margin:1.1rem 0}
+.def .tag{font:700 .7rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;
+  color:#6b3fc4;display:block;margin-bottom:.3rem}
+.def p:last-child{margin-bottom:0}
+
+/* 推导框：面板 + 左侧强调线 */
+.derivation{background:var(--panel);border:1px solid var(--rule);border-left:3px solid var(--accent);
+  border-radius:0 6px 6px 0;padding:.75rem .9rem;margin:1.1rem 0}
+.derivation .tag{font:700 .7rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);display:block;margin-bottom:.3rem}
+.derivation p:last-child{margin-bottom:0}
+
+/* 预备知识：橙 */
+.prereq{background:#fdf4e8;border:1px solid #f0dcc0;border-left:3px solid #b26a00;
+  border-radius:0 6px 6px 0;padding:.75rem .9rem;margin:1.1rem 0}
+.prereq .tag{font:700 .7rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;
+  color:#b26a00;display:block;margin-bottom:.3rem}
+.prereq p:last-child{margin-bottom:0}
+
+/* 延伸阅读：虚线框 */
+.further{border:1px dashed var(--rule);border-radius:10px;padding:.75rem .9rem;
+  margin:1.2rem 0;font-size:.95rem}
+.further .tag{font:700 .7rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);display:block;margin-bottom:.3rem}
+.further p:last-child{margin-bottom:0}
+
+/* rlhfmath 的公式块：展示式用 HTML 排（不是 KaTeX），样式对齐 .katex-display */
+.math{display:block;margin:1.1em 0;padding:.75rem .85rem;background:var(--accent-soft);
+  border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:6px;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  font-size:.95rem;line-height:2;text-align:center}
+.eqtag{display:inline-block;font:700 .68rem/1.4 var(--sans);color:var(--accent);
+  border:1px solid var(--rule);border-radius:999px;padding:.1rem .55rem;margin-bottom:.35rem;
+  background:var(--panel)}
+
+/* 带小标签的提示块：callout / recall / warnbox */
+.callout,.recall,.warnbox{border-radius:0 6px 6px 0;padding:.75rem .9rem;margin:1.1rem 0;
+  font-size:.95rem}
+.callout{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.recall{background:#f1f6fa;border-left:3px solid #4a7fa5}
+.warnbox{background:#fdf1ef;border-left:3px solid var(--warm)}
+.callout .lab,.recall .lab,.warnbox .lab{font:700 .7rem/1.4 var(--sans);letter-spacing:.08em;
+  text-transform:uppercase;display:block;margin-bottom:.35rem}
+.callout .lab{color:var(--accent)}
+.recall .lab{color:#4a7fa5}
+.warnbox .lab{color:var(--warm)}
+.callout ul{margin:0;padding-left:1.15rem}
+.callout li{margin:.2rem 0}
+.callout p:last-child,.recall p:last-child,.warnbox p:last-child{margin-bottom:0}
+ol.lst,ul.lst{margin:.3rem 0 1.05rem}
+
+/* 符号小卡 */
+.kv{display:grid;grid-template-columns:auto 1fr;gap:.3rem .7rem;font-size:.92rem;margin:0 0 1rem}
+.kv dt{color:var(--accent);font-weight:600;white-space:nowrap}
+.kv dd{margin:0}
+.pill{display:inline-block;font:600 .75rem/1.6 var(--sans);background:var(--accent-soft);
+  color:var(--accent);border-radius:999px;padding:0 .6em;margin:0 .15em}
+
+/* 互动演示 */
+.big-num{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}
+.demo-grid{display:grid;gap:.8rem;min-width:0}
+
+/* 可折叠答案：summary 本身就是触控目标，高度补到 44px */
+details>summary{min-height:44px;padding:.45rem 0;cursor:pointer}
+
+/* ---- 从零构建大语言模型（bllm）----
+   正文来自原书 PDF 转 HTML：代码块带 token 着色，图注与页边注是独立元素。 */
+
+.orig{margin:-.2rem 0 1.4rem;font:14px/1.5 var(--sans);color:var(--muted)}
+
+/* 代码块：token 着色沿用原书配色，整块允许横滑 */
+.codeblock{margin:1.1em 0;border:1px solid var(--code-border);border-radius:10px;
+  background:var(--code-bg);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.codeblock pre{margin:0;border:0;border-radius:0;background:none;padding:12px 13px}
+.t-kw{color:#a626a4}
+.t-str{color:#2f8a3e}
+.t-com{color:#7d8590}
+.t-num{color:#9a6700}
+.t-fn{color:#2f6feb}
+.t-bi{color:#7c4dbd}
+.t-op{color:#5a6472}
+.t-dec{color:#a35b00}
+
+/* 代码清单标题 */
+p.listing-title{margin:1.3em 0 .35em;padding:.4rem .65rem;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 6px 6px 0;
+  font:600 .85rem/1.45 var(--sans);color:var(--ink-soft)}
+p.listing-title .no{color:var(--accent);margin-right:.55em}
+
+/* 图注（PDF 转换后脱离 figure 的那部分） */
+p.caption{margin:.35em 0 1.1em;font:13.5px/1.65 var(--sans);color:var(--ink-soft)}
+
+/* 页边注：转换时被切成碎片，合并后按卡片显示 */
+aside.sidenote{display:block;margin:.8em 0;padding:.55rem .75rem;border-left:3px solid var(--rule);
+  background:var(--panel);border-radius:0 6px 6px 0;
+  font:13.5px/1.65 var(--sans);color:var(--ink-soft)}
+aside.sidenote-multi ul{margin:0;padding-left:1.1em}
+aside.sidenote-multi li{margin:.15em 0}
+aside.sidenote>.tag{display:block;font:700 .7rem/1 var(--sans);letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:.2rem}
+
+/* 指向数学详解的提示条 */
+aside.detail-link{display:block;margin:1.1em 0;padding:.7rem .85rem;background:var(--accent-soft);
+  border-left:3px solid var(--accent);border-radius:0 6px 6px 0;font-size:.94rem}
+aside.detail-link .tag{display:block;font:700 .7rem/1 var(--sans);letter-spacing:.1em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:.3rem}
+
+/* 数学详解索引页的卡片列表 */
+div.deriv-nav{display:grid;gap:.6rem;margin:1.2em 0}
+div.deriv-nav>a{display:block;padding:.75rem .85rem;border:1px solid var(--rule);border-radius:10px;
+  background:var(--panel);color:var(--ink);text-decoration:none;line-height:1.55;font-size:.92rem}
+div.deriv-nav>a:active{background:var(--accent-soft)}
+div.deriv-nav>a .dir{display:block;font:600 .68rem/1 var(--sans);letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+
+/* 推导页里公式旁的注解 */
+.eq-note{margin:.1rem 0 1.1rem;font-size:.94rem;color:var(--muted)}
+.eq-note b{color:var(--ink)}
+
+/* ---- 推理模型：从零构建（barm）----
+   正文按章合并自逐页镜像；代码 token 类名与 bllm 不同（tok-*）。 */
+
+p.summary{font-weight:700;margin:1.4em 0 .4em}
+h2>span.num,h3>span.num{margin-right:.5em;color:var(--accent)}
+figure.fig figcaption .lbl{font-weight:700;margin-right:.4em}
+
+.tok-kw{color:#a626a4}
+.tok-st{color:#2f8a3e}
+.tok-cm{color:#7d8590}
+.tok-nu{color:#9a6700}
+.tok-fn{color:#2f6feb}
+.tok-bi{color:#7c4dbd}
+.tok-op{color:#5a6472}
+
+pre.listing{font-size:12.4px}
+
+details.fold,details.mtoc{margin:1.1em 0;padding:.15rem .75rem .5rem;
+  border:1px solid var(--rule);border-radius:10px;background:var(--panel)}
+details.fold>summary,details.mtoc>summary{font:600 .9rem/1.4 var(--sans);
+  color:var(--accent);cursor:pointer;padding:.35rem 0}
+details.fold[open]>summary,details.mtoc[open]>summary{border-bottom:1px solid var(--rule);
+  margin-bottom:.6rem}
+
+dl.gloss{display:grid;grid-template-columns:max-content 1fr;gap:.35rem .8rem;
+  margin:1.1em 0;font-size:.95rem}
+dl.gloss dt{font-weight:600;color:var(--accent)}
+dl.gloss dd{margin:0}
+
+pre.inline-note{font-size:12px}
+.swipe-hint{font:12.5px/1.5 var(--sans);color:var(--muted)}
+

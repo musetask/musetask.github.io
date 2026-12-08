@@ -26,7 +26,7 @@
 
 <h2 id="overview">本页公式一览</h2>
 <table class="sym">
-<tr><th>编号</th><th>一句话</th><th>核心数学工具</th></tr>
+<tr><th scope="col">编号</th><th scope="col">一句话</th><th scope="col">核心数学工具</th></tr>
 <tr><td><a href="#eq-7-1">7.1</a></td><td>全参数微调写法 \(W=W_0+\Delta W\)</td><td>梯度下降一步的展开</td></tr>
 <tr><td><a href="#eq-7-1b">（无编号）</a></td><td>LoRA 的低秩分解 \(\Delta W=AB^{\top}\)</td><td>奇异值分解 + Eckart–Young 定理</td></tr>
 <tr><td><a href="#eq-7-2">7.2</a></td><td>前向传播 \(h=W_0x+AB^{\top}x\)</td><td>矩阵乘法结合律、零初始化</td></tr>
@@ -37,7 +37,7 @@
 
 <h2 id="setup">先约定记号</h2>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(H\)</td><td>隐藏维数（hidden size），一个 token 的表示长度</td><td>标量，LLaMA-7B 中 \(H=4096\)</td></tr>
 <tr><td>\(R\)（或 \(r\)）</td><td>低秩分解的<b>秩</b>（rank），即"瓶颈"宽度</td><td>标量，典型取 4/8/16/64</td></tr>
 <tr><td>\(x\)</td><td>某个线性层的输入向量（一个 token 的表示）</td><td>\(\mathbb{R}^{H}\)（列向量）</td></tr>
@@ -55,7 +55,7 @@
 <section class="fml" id="eq-7-1">
 <h2><span class="num">(7.1)</span>全参数微调的标准写法：\(W=W_0+\Delta W\)<a class="anchor" href="#eq-7-1">#</a></h2>
 <p class="where"><b>出处</b>第 7 章 7.3.1 节 Low-Rank Adaptation (LoRA)　<a href="../thellm/14-7-instruction-tuning.html#7-3-1-low-rank-adaptation-lora">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0157.png" alt="原书公式 7.1"><span class="cap">原书公式 7.1</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0157.png" width="710" height="50" alt="原书公式 7.1"><span class="cap">原书公式 7.1</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -64,7 +64,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(W\)</td><td>微调后的权重（真正参与前向计算的矩阵）</td><td>\(\mathbb{R}^{H\times H}\)</td></tr>
 <tr><td>\(W_0\)</td><td>预训练权重，微调期间<b>冻结</b></td><td>\(\mathbb{R}^{H\times H}\)</td></tr>
 <tr><td>\(\Delta W\)</td><td>权重增量。书里称 "gradient matrix for updates"，即梯度给出的更新量</td><td>\(\mathbb{R}^{H\times H}\)，矩阵</td></tr>
@@ -150,7 +150,7 @@
 <section class="fml" id="eq-7-1b">
 <h2><span class="num">(7.1′)</span>LoRA 的低秩分解：\(\Delta W=AB^{\top}\)<a class="anchor" href="#eq-7-1b">#</a></h2>
 <p class="where"><b>出处</b>第 7 章 7.3.1 节（紧接公式 7.1 之后的行内公式，书中未编号）　<a href="../thellm/14-7-instruction-tuning.html#7-3-1-low-rank-adaptation-lora">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0158.png" alt="原书行内公式：低秩分解 ΔW = A·Bᵀ"><span class="cap">原书行内公式：\(\Delta W=A\cdot B^{\top}\)（无编号）</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0158.png" width="1177" height="52" alt="原书行内公式：低秩分解 ΔW = A·Bᵀ"><span class="cap">原书行内公式：\(\Delta W=A\cdot B^{\top}\)（无编号）</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -159,7 +159,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(A\)</td><td>低秩矩阵之一，作用是"压到 \(R\) 维瓶颈"（down-projection）</td><td>\(\mathbb{R}^{H\times R}\)，\(R\ll H\)</td></tr>
 <tr><td>\(B\)</td><td>低秩矩阵之二，作用是"从 \(R\) 维瓶颈还原回 \(H\) 维"（up-projection）</td><td>\(\mathbb{R}^{H\times R}\)</td></tr>
 <tr><td>\(B^{\top}\)</td><td>\(B\) 的转置，因为对列向量要从右边乘</td><td>\(\mathbb{R}^{R\times H}\)</td></tr>
@@ -190,7 +190,7 @@
 <section class="fml" id="eq-7-2">
 <h2><span class="num">(7.2)</span>LoRA 前向传播：\(h=W_0x+AB^{\top}x\)<a class="anchor" href="#eq-7-2">#</a></h2>
 <p class="where"><b>出处</b>第 7 章 7.3.1 节 Low-Rank Adaptation (LoRA)　<a href="../thellm/14-7-instruction-tuning.html#7-3-1-low-rank-adaptation-lora">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0159.png" alt="原书公式 7.2"><span class="cap">原书公式 7.2</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0159.png" width="764" height="51" alt="原书公式 7.2"><span class="cap">原书公式 7.2</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -199,7 +199,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(x\)</td><td>该层的输入向量</td><td>\(\mathbb{R}^{H}\)（列向量）</td></tr>
 <tr><td>\(h\)</td><td>该层的输出向量，\(W_0x\) 是原模型输出，\(AB^{\top}x\) 是微调引入的修正</td><td>\(\mathbb{R}^{H}\)</td></tr>
 <tr><td>\(W_0\cdot x\)</td><td>冻结权重的原始计算，形状 \(\mathbb{R}^{H\times H}\cdot\mathbb{R}^{H}\)</td><td>\(\mathbb{R}^{H}\)</td></tr>
@@ -247,7 +247,7 @@
 <section class="fml" id="eq-7-3">
 <h2><span class="num">(7.3)</span>Adapter 模块：压缩–激活–还原的瓶颈结构<a class="anchor" href="#eq-7-3">#</a></h2>
 <p class="where"><b>出处</b>第 7 章 7.3.2 节 Other Parameter-Efficient Fine-Tuning Methods　<a href="../thellm/14-7-instruction-tuning.html#7-3-2-other-parameter-efficient-fine-tuning-me">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0161.png" alt="原书公式 7.3"><span class="cap">原书公式 7.3</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0161.png" width="769" height="53" alt="原书公式 7.3"><span class="cap">原书公式 7.3</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -256,7 +256,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(h\)</td><td>子层（MHA 或 FFN）的输出向量，Adapter 的输入；等号左边是被更新后的 \(h\)</td><td>\(\mathbb{R}^{H}\)（原书按行向量写）</td></tr>
 <tr><td>\(W_d\)</td><td>down-projection，压缩矩阵。列向量约定下 \(W_d\in\mathbb{R}^{R\times H}\)（原书写 \(\mathbb{R}^{H\times R}\)，按行向量）</td><td>\(\mathbb{R}^{H\times R}\) / \(\mathbb{R}^{R\times H}\)（两种约定）</td></tr>
 <tr><td>\(W_u\)</td><td>up-projection，还原矩阵。列向量约定下 \(W_u\in\mathbb{R}^{H\times R}\)</td><td>\(\mathbb{R}^{R\times H}\) / \(\mathbb{R}^{H\times R}\)</td></tr>
@@ -296,7 +296,7 @@ Adapter 就是插在 Transformer 每个"零件"后面的一个<span>转接头</s
 <section class="fml" id="eq-7-4">
 <h2><span class="num">(7.4)</span>Prefix tuning：注意力里的可训练前缀<a class="anchor" href="#eq-7-4">#</a></h2>
 <p class="where"><b>出处</b>第 7 章 7.3.2 节（扩展第 5 章公式 5.7 的多头注意力）　<a href="../thellm/14-7-instruction-tuning.html#7-3-2-other-parameter-efficient-fine-tuning-me">对照原文</a>　基式见 <a href="../thellm/11-5-model-architecture.html#5-1-2-multi-head-attention-layer">第 5 章 5.1.2 节</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0163.png" alt="原书公式 7.4"><span class="cap">原书公式 7.4</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0163.png" width="934" height="61" alt="原书公式 7.4"><span class="cap">原书公式 7.4</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -306,7 +306,7 @@ Adapter 就是插在 Transformer 每个"零件"后面的一个<span>转接头</s
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathrm{head}\)</td><td>某个注意力头的输出</td><td>\(\mathbb{R}^{T\times H}\)</td></tr>
 <tr><td>\(X\)</td><td>输入序列的隐状态矩阵（\(T\) 个 token，每个 \(H\) 维）</td><td>\(\mathbb{R}^{T\times H}\)</td></tr>
 <tr><td>\(W^Q,W^K,W^V\)</td><td>该头的查询/键/值投影，冻结不训</td><td>各 \(\mathbb{R}^{H\times H}\)</td></tr>
@@ -363,7 +363,7 @@ Prefix tuning 不改权重，改的是<b>注意力往哪儿看</b>。想象注�
 \[ h = W_0x + \frac{\alpha}{r}\,A\,B^{\top}x, \qquad\text{即}\qquad \Delta W = \frac{\alpha}{r}\,AB^{\top} \]
 </div>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(r\)</td><td>低秩秩，也是缩放系数的分母</td><td>标量正整数</td></tr>
 <tr><td>\(\alpha\)</td><td>缩放系数超参数（\(R_{\text{scaling}}:=2\alpha\) 是 LoRA 论文里的说法）</td><td>标量，与 \(r\) 同量纲</td></tr>
 <tr><td>\(\alpha/r\)</td><td>更新量的整体倍率；\(=1\) 时不改变原式</td><td>无量纲标量</td></tr>
@@ -381,7 +381,7 @@ Prefix tuning 不改权重，改的是<b>注意力往哪儿看</b>。想象注�
 <!-- ============================== 对比表 ============================== -->
 <h2 id="cmp">三种 PEFT 方法：插在哪里？</h2>
 <table class="sym">
-<tr><th></th><th>LoRA (7.1 / 7.2)</th><th>Adapter (7.3)</th><th>Prefix tuning (7.4)</th></tr>
+<tr><th scope="col"></th><th scope="col">LoRA (7.1 / 7.2)</th><th scope="col">Adapter (7.3)</th><th scope="col">Prefix tuning (7.4)</th></tr>
 <tr><td>改什么</td><td>权重矩阵 \(W\)（\(W_0\) 冻结，另加低秩支路）</td><td>激活（子层与 LN 之间插入新模块）</td><td>激活 / KV 缓存（改注意力分布）</td></tr>
 <tr><td>插入位置</td><td>与 \(W_Q,W_K,W_V,W_O\) 并联</td><td>MHA 与 FFN 子层<b>之后</b>、LN <b>之前</b>，串行</td><td>注意力 K/V 之前（前缀行）</td></tr>
 <tr><td>可训参数量（每层量级）</td><td>\(2HR\)</td><td>\(2HR+H+R\)（含偏置）</td><td>\(2LH\)</td></tr>
@@ -408,8 +408,8 @@ LoRA 赌"权重增量低秩"，用数学上最优的截断（Eckart–Young）�
 <nav class="chapnav" aria-label="上下页导航"><div class="chapnav-inner">
 <a class="" href="07-ch06-pt-b.html"><span class="lbl">上一章</span><span class="nm">Chapter 6 · 2/2　第 6 章 · 预训练（2/2）</span></a><a class="next" href="09-ch08-align-a.html"><span class="lbl">下一章</span><span class="nm">Chapter 8 · 1/3　第 8 章 · 人类对齐（1/3）</span></a>
 </div></nav>
-<script src="../assets/katex/katex.min.js"></script>
-<script src="../assets/katex/auto-render.min.js"></script>
-<script src="app.js"></script>
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>

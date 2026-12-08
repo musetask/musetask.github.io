@@ -26,7 +26,7 @@
 
 <h2 id="map">知识地图：公式用到了什么</h2>
 <table class="sym">
-<tr><th>数学分支</th><th>会用到的具体工具</th><th>典型用在</th></tr>
+<tr><th scope="col">数学分支</th><th scope="col">会用到的具体工具</th><th scope="col">典型用在</th></tr>
 <tr><td>信息论</td><td>信息量、熵、交叉熵、KL 散度、困惑度</td><td>损失函数、评测指标</td></tr>
 <tr><td>概率</td><td>期望、方差、大数定律、条件概率、全概率公式、贝叶斯</td><td>奖励建模、采样、统计检验</td></tr>
 <tr><td>微积分</td><td>偏导数、方向导数、梯度、链式法则（标量/向量/Jacobian）</td><td>反向传播、梯度推导</td></tr>
@@ -120,7 +120,7 @@ softmax 输出 \(s_i\in(0,1)\)，\(\ln s_i=z_i-\ln\sum e^{z_k}\)。因为 \(-\ln
 <h3 id="c-2">2.2 链式法则的三种形态</h3>
 <p>这是全书用得最多的工具，三种形态必须分清。</p>
 <table class="sym">
-<tr><th>形态</th><th>公式</th><th>用在哪</th></tr>
+<tr><th scope="col">形态</th><th scope="col">公式</th><th scope="col">用在哪</th></tr>
 <tr><td>标量–标量</td><td>\(\dfrac{dz}{dx}=\dfrac{dz}{dy}\dfrac{dy}{dx}\)，\(z=f(y),y=g(x)\)</td><td>单个变量的求导</td></tr>
 <tr><td>向量–向量</td><td>\(\dfrac{\partial\mathbf{z}}{\partial\mathbf{x}}=\dfrac{\partial\mathbf{z}}{\partial\mathbf{y}}\dfrac{\partial\mathbf{y}}{\partial\mathbf{x}}\)（Jacobian 乘积）</td><td>反向传播</td></tr>
 <tr><td>标量–向量</td><td>\(\nabla_{\mathbf{x}}\!\big(f(Wx)\big)\)、\(\frac{\partial L}{\partial \mathbf{x}}=\frac{\partial L}{\partial\mathbf{y}}\frac{\partial\mathbf{y}}{\partial\mathbf{x}}\)</td><td>层间梯度传递</td></tr>
@@ -134,7 +134,7 @@ softmax 输出 \(s_i\in(0,1)\)，\(\ln s_i=z_i-\ln\sum e^{z_k}\)。因为 \(-\ln
 矩阵求导有两种布局约定，混用会得到转置的答案。本手册统一用<strong>分母布局（denominator layout / "梯度记号"）</strong>：\(\frac{\partial L}{\partial \mathbf{y}}\) 是与 \(\mathbf{y}\) <strong>同形</strong>的向量，且 \(\frac{\partial L}{\partial y_i}\) 表示"标量 \(L\) 对 \(y_i\) 的偏导"。这与 PyTorch 的 autograd 和 \(\nabla_{\mathbf y}L\) 的惯例一致。</div>
 <p>在这一约定下，最常用的三条（务必会用）：</p>
 <table class="sym">
-<tr><th>关系</th><th>结果</th><th>形状</th></tr>
+<tr><th scope="col">关系</th><th scope="col">结果</th><th scope="col">形状</th></tr>
 <tr><td>\(\mathbf{y}=W\mathbf{x}\)</td><td>\(\dfrac{\partial L}{\partial\mathbf{x}}=W^\top\dfrac{\partial L}{\partial\mathbf{y}}\)</td><td>\(n\times1\)</td></tr>
 <tr><td>\(\mathbf{y}=W\mathbf{x}\)</td><td>\(\dfrac{\partial L}{\partial W}=\dfrac{\partial L}{\partial\mathbf{y}}\mathbf{x}^\top\)</td><td>\(m\times n\)</td></tr>
 <tr><td>\(\mathbf{y}=\mathbf{A}\mathbf{x}\)，\(L=\mathbf{r}^\top\mathbf{y}\)</td><td>\(\dfrac{\partial L}{\partial\mathbf{A}}=\mathbf{r}\mathbf{x}^\top\)</td><td>\(m\times n\)</td></tr>
@@ -153,7 +153,7 @@ softmax 输出 \(s_i\in(0,1)\)，\(\ln s_i=z_i-\ln\sum e^{z_k}\)。因为 \(-\ln
 
 <h3 id="l-1">3.1 范数与距离</h3>
 <table class="sym">
-<tr><th>名称</th><th>定义</th><th>说明</th></tr>
+<tr><th scope="col">名称</th><th scope="col">定义</th><th scope="col">说明</th></tr>
 <tr><td>\(L_2\)（欧氏）</td><td>\(\|\mathbf{x}\|_2=\sqrt{\sum_i x_i^2}\)</td><td>欧氏几何里的长度</td></tr>
 <tr><td>\(L_1\)（曼哈顿）</td><td>\(\|\mathbf{x}\|_1=\sum_i|x_i|\)</td><td>稀疏惩罚常用</td></tr>
 <tr><td>Frobenius</td><td>\(\|\mathbf{A}\|_F=\sqrt{\sum_{ij}A_{ij}^2}\)</td><td>矩阵的"长度"，可当作向量化的 \(L_2\)</td></tr>
@@ -239,7 +239,7 @@ softmax 输出 \(s_i\in(0,1)\)，\(\ln s_i=z_i-\ln\sum e^{z_k}\)。因为 \(-\ln
 
 <h3 id="o-1">5.1 凸性：什么时候有唯一解</h3>
 <table class="sym">
-<tr><th>概念</th><th>定义</th><th>后果</th></tr>
+<tr><th scope="col">概念</th><th scope="col">定义</th><th scope="col">后果</th></tr>
 <tr><td>凸集</td><td>任意两点连线仍在集合内</td><td>可行域形状</td></tr>
 <tr><td>凸函数</td><td>\(f(\theta a+(1-\theta)b)\le\theta f(a)+(1-\theta)f(b)\)</td><td>Hessian \(\succeq0\)；一阶条件<strong>充分</strong></td></tr>
 <tr><td>强凸</td><td>再加上 \(\mu\|\mathbf{a}-\mathbf{b}\|^2/2\)</td><td>存在唯一最优，梯度下降线性收敛</td></tr>
@@ -305,7 +305,7 @@ softmax 输出 \(s_i\in(0,1)\)，\(\ln s_i=z_i-\ln\sum e^{z_k}\)。因为 \(-\ln
 
 <h3 id="s-3">6.3 数值稳定性 checklist</h3>
 <table class="sym">
-<tr><th>风险</th><th>症状</th><th>标准解法</th></tr>
+<tr><th scope="col">风险</th><th scope="col">症状</th><th scope="col">标准解法</th></tr>
 <tr><td>exp 溢出</td><td>\(e^{800}=\infty\)</td><td>softmax 前减最大值；log-sum-exp 技巧</td></tr>
 <tr><td>log 下溢</td><td>\(\ln 0.0000...= -\infty\)</td><td>\(\log\sigma(z)=-\text{softplus}(-z)\)，不先算 \(\sigma\)</td></tr>
 <tr><td>大数连乘</td><td>概率乘积归零</td><td>取对数，把乘积变求和</td></tr>
@@ -348,8 +348,8 @@ softmax 输出 \(s_i\in(0,1)\)，\(\ln s_i=z_i-\ln\sum e^{z_k}\)。因为 \(-\ln
 <nav class="chapnav" aria-label="上下页导航"><div class="chapnav-inner">
 <span class="none"></span><a class="next" href="01-ch02-scaling.html"><span class="lbl">下一章</span><span class="nm">Chapter 2　第 2 章 · 缩放定律</span></a>
 </div></nav>
-<script src="../assets/katex/katex.min.js"></script>
-<script src="../assets/katex/auto-render.min.js"></script>
-<script src="app.js"></script>
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>

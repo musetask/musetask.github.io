@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <title>数学推导详解 · 4.2–4.6 LayerNorm、GELU、残差与参数量 · Build a Large Language Model (From Scratch)</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f8f'/%3E%3Cpath d='M9 8h9a4.5 4.5 0 0 1 0 9H9zm0 9h9a4.5 4.5 0 0 1 0 9H9z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -84,7 +85,7 @@
 
 <div class="tablewrap">
 <table>
-<thead><tr><th>\(a_i\)</th><th>\(a_i - \mu\)</th><th>\(\dfrac{a_i-\mu}{\sigma}\)</th><th>ReLU 前的值</th></tr></thead>
+<thead><tr><th scope="col">\(a_i\)</th><th scope="col">\(a_i - \mu\)</th><th scope="col">\(\dfrac{a_i-\mu}{\sigma}\)</th><th scope="col">ReLU 前的值</th></tr></thead>
 <tbody>
 <tr><td>0.2260</td><td>0.0936</td><td><b>0.6748</b></td><td>0.05</td></tr>
 <tr><td>0.3470</td><td>0.2146</td><td><b>1.5474</b></td><td>0.27</td></tr>
@@ -131,7 +132,7 @@
 
 <div class="tablewrap">
 <table>
-<thead><tr><th>维度 \(d\)</th><th>有偏 \(1/d\)</th><th>无偏 \(1/(d-1)\)</th><th>绝对差</th><th>相对差</th></tr></thead>
+<thead><tr><th scope="col">维度 \(d\)</th><th scope="col">有偏 \(1/d\)</th><th scope="col">无偏 \(1/(d-1)\)</th><th scope="col">绝对差</th><th scope="col">相对差</th></tr></thead>
 <tbody>
 <tr><td>6（原书例子）</td><td>0.019227</td><td>0.023072</td><td>0.003845</td><td>20%</td></tr>
 <tr><td>768（GPT-2）</td><td>0.001302</td><td>0.001304</td><td>0.0000017</td><td>0.13%</td></tr>
@@ -152,7 +153,7 @@
 
 <div class="tablewrap">
 <table>
-<thead><tr><th></th><th>BatchNorm</th><th>LayerNorm</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">BatchNorm</th><th scope="col">LayerNorm</th></tr></thead>
 <tbody>
 <tr><td>沿哪个维度统计</td><td>batch 维（跨样本）</td><td>特征维（跨维度）</td></tr>
 <tr><td>每个样本的统计量</td><td>需要整个 batch</td><td>自己就够了</td></tr>
@@ -231,7 +232,7 @@
 
 <div class="tablewrap">
 <table>
-<thead><tr><th>项</th><th>值</th><th>来源</th></tr></thead>
+<thead><tr><th scope="col">项</th><th scope="col">值</th><th scope="col">来源</th></tr></thead>
 <tbody>
 <tr><td>\(\sqrt{2/\pi}\)</td><td>0.797885</td><td>高斯积分 \(\int e^{-t^2/2}dt = \sqrt{2\pi}\) 的倒数形式，保证 tanh 近似与 erf 近似的斜率匹配</td></tr>
 <tr><td>\(0.044715\)</td><td>—</td><td><b>纯经验值</b>，最小化全定义域上最大绝对误差的曲线拟合结果，没有任何理论推导</td></tr>
@@ -245,7 +246,7 @@
 
 <div class="tablewrap">
 <table>
-<thead><tr><th>\(x\)</th><th>精确 \(x\Phi(x)\)</th><th>tanh 近似</th><th>绝对误差</th></tr></thead>
+<thead><tr><th scope="col">\(x\)</th><th scope="col">精确 \(x\Phi(x)\)</th><th scope="col">tanh 近似</th><th scope="col">绝对误差</th></tr></thead>
 <tbody>
 <tr><td>−2</td><td>−0.0455</td><td>−0.0454</td><td>0.0001</td></tr>
 <tr><td>−1</td><td>−0.1587</td><td>−0.1588</td><td>0.0001</td></tr>
@@ -301,7 +302,7 @@
 
 <div class="tablewrap">
 <table>
-<thead><tr><th>层</th><th>无残差：梯度均值</th><th>有残差：梯度均值</th><th>放大倍数</th></tr></thead>
+<thead><tr><th scope="col">层</th><th scope="col">无残差：梯度均值</th><th scope="col">有残差：梯度均值</th><th scope="col">放大倍数</th></tr></thead>
 <tbody>
 <tr><td>layers.4（最靠近 loss）</td><td>0.005050</td><td>1.325854</td><td>263×</td></tr>
 <tr><td>layers.3</td><td>0.001399</td><td>0.266573</td><td>191×</td></tr>
@@ -331,7 +332,7 @@
 
 <div class="tablewrap">
 <table>
-<thead><tr><th>模块</th><th>计算</th><th>参数量</th></tr></thead>
+<thead><tr><th scope="col">模块</th><th scope="col">计算</th><th scope="col">参数量</th></tr></thead>
 <tbody>
 <tr><td><code>tok_emb</code></td><td>\(50257 \times 768\)</td><td>38,597,376</td></tr>
 <tr><td><code>pos_emb</code></td><td>\(1024 \times 768\)</td><td>786,432</td></tr>
@@ -381,7 +382,7 @@ Output layer shape:         torch.Size([<span class="t-num">50257</span>, <span 
 
 <div class="tablewrap">
 <table>
-<thead><tr><th>组成</th><th>参数量</th><th>占比</th></tr></thead>
+<thead><tr><th scope="col">组成</th><th scope="col">参数量</th><th scope="col">占比</th></tr></thead>
 <tbody>
 <tr><td><code>out_head</code></td><td>38,597,376</td><td>23.7%</td></tr>
 <tr><td><code>tok_emb</code></td><td>38,597,376</td><td>23.7%</td></tr>
@@ -421,7 +422,7 @@ Output layer shape:         torch.Size([<span class="t-num">50257</span>, <span 
 
 <div class="tablewrap">
 <table>
-<thead><tr><th>精度</th><th>字节/参数</th><th>124M（weight tying 后）</th><th>备注</th></tr></thead>
+<thead><tr><th scope="col">精度</th><th scope="col">字节/参数</th><th scope="col">124M（weight tying 后）</th><th scope="col">备注</th></tr></thead>
 <tbody>
 <tr><td>fp32</td><td>4</td><td>474.59 MB</td><td>默认，训练用</td></tr>
 <tr><td>fp16 / bf16</td><td>2</td><td>237.30 MB</td><td>推理常用</td></tr>

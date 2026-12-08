@@ -562,7 +562,7 @@ $$
 </div><span class="tag">(17.25)</span></div>
 <p>（逐步：$\nabla_\beta\sum_i(y_i-z_i^\top\beta)^2=2Z^\top(Z\beta-y)$，乘 $1/N$ 再令 $\nabla\|\beta\|_1+\lambda\,\mathrm{Sign}(\beta)$ 抵消它，最后整体乘 $N$ 把 $\lambda$ 吸收进系数。）</p>
 <p><strong>第 3b 步：逐项对照，说明这不是「凑巧」。</strong></p>
-<div class="tscroll-x"><table class="fx"><thead><tr><th>(17.23)（图模型）</th><th>(17.25)（lasso）</th><th>角色</th></tr></thead><tbody><tr><td>$W_{11}$</td><td>$Z^\top Z$</td><td>预测子交叉乘积（用<strong>模型的</strong> $W$ 替换观测的）</td></tr><tr><td>$s_{12}$</td><td>$Z^\top y$</td><td>观测交叉乘积（保持观测的）</td></tr><tr><td>$\beta$</td><td>$\beta$</td><td>回归系数（与 $\theta_{12}$ 反号）</td></tr><tr><td>$\lambda$</td><td>$\lambda$</td><td>同一罚参数（差一个正因子 $N$）</td></tr></tbody></table></div>
+<div class="tscroll-x"><table class="fx"><thead><tr><th scope="col">(17.23)（图模型）</th><th scope="col">(17.25)（lasso）</th><th scope="col">角色</th></tr></thead><tbody><tr><td>$W_{11}$</td><td>$Z^\top Z$</td><td>预测子交叉乘积（用<strong>模型的</strong> $W$ 替换观测的）</td></tr><tr><td>$s_{12}$</td><td>$Z^\top y$</td><td>观测交叉乘积（保持观测的）</td></tr><tr><td>$\beta$</td><td>$\beta$</td><td>回归系数（与 $\theta_{12}$ 反号）</td></tr><tr><td>$\lambda$</td><td>$\lambda$</td><td>同一罚参数（差一个正因子 $N$）</td></tr></tbody></table></div>
 <p>两式形式完全一样。所以「用 lasso 解 (17.21)」与「对每个结点跑一次 lasso，但把 $Z^\top Z$ 换成 $W_{-j,-j}$」是<strong>同一件事</strong>：这就是算法 17.2。</p>
 <p><strong>第 4 步：坐标下降的一步更新。</strong> 记 $V=W_{11}$，$s=s_{12}$。把 (17.25) 沿 $\beta_j$ 分离：</p>
 <div class="eq"><div class="escroll">

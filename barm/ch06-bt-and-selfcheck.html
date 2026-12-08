@@ -202,7 +202,7 @@ details.mtoc li.l2{padding-left:.9rem; font-size:.85rem; color:var(--mute)}
 <p>这一页有点长。如果你有明确目的，可以只走一条：</p>
 <div class="tw">
 <table>
-<thead><tr><th>你的目标</th><th>只读这些</th><th>大概需要</th></tr></thead>
+<thead><tr><th scope="col">你的目标</th><th scope="col">只读这些</th><th scope="col">大概需要</th></tr></thead>
 <tbody>
 <tr><td><b>只想搞懂概念</b>，不想看推导</td><td>第一部分的 1.1、1.6、1.7、1.9；第二部分的「自查题 1 · 步骤 4」和「自查题 3 · 步骤 3」</td><td>20 分钟</td></tr>
 <tr><td><b>想自己能推出来</b></td><td>全文，但重点是 1.3、1.7、自查题 1 的步骤 1–4、自查题 2 的步骤 1–5</td><td>1.5 小时</td></tr>
@@ -230,7 +230,7 @@ details.mtoc li.l2{padding-left:.9rem; font-size:.85rem; color:var(--mute)}
 
 <div class="tw">
 <table>
-<thead><tr><th>原因</th><th>说明</th></tr></thead>
+<thead><tr><th scope="col">原因</th><th scope="col">说明</th></tr></thead>
 <tbody>
 <tr><td><b>数值会下溢</b></td><td>float64 能表示的最小正规数约 \(10^{-308}\)。一条 300 token的回答，即使每步概率高达 0.9，整体概率也是 \(0.9^{300} \approx 10^{-13.7}\)。再长一点就直接变成 0，之后你<b>无法区分「几乎不可能」和「真的不可能」</b>，梯度信息彻底丢失</td></tr>
 <tr><td><b>连乘变连加</b></td><td>\(\log(ab) = \log a + \log b\)。乘积的和不好算，加法的和好算</td></tr>
@@ -306,7 +306,7 @@ details.mtoc li.l2{padding-left:.9rem; font-size:.85rem; color:var(--mute)}
 
 <div class="tw">
 <table class="sym">
-<thead><tr><th>符号</th><th>含义</th></tr></thead>
+<thead><tr><th scope="col">符号</th><th scope="col">含义</th></tr></thead>
 <tbody>
 <tr><td>\(r_i\)</td><td>候选输出 \(i\) 的<b>强度分数</b>。RLHF 阶段由奖励模型 \(\phi\) 给出：\(r_i = r_\phi(x, y_i)\)。第 6 章 GRPO 阶段则是验证器给的 0/1</td></tr>
 <tr><td>\(\succ\)</td><td>偏好关系，读作「胜过」。\(y_w \succ y_l\) = \(y_w\) 比 \(y_l\) 好</td></tr>
@@ -339,7 +339,7 @@ details.mtoc li.l2{padding-left:.9rem; font-size:.85rem; color:var(--mute)}
 
 <div class="tw">
 <table>
-<thead><tr><th>Prompt</th><th>标注员的判断</th></tr></thead>
+<thead><tr><th scope="col">Prompt</th><th scope="col">标注员的判断</th></tr></thead>
 <tbody>
 <tr><td>“我要买一台编程和日常用的笔记本，该考虑什么？”</td><td>Response B 比 Response A 好</td></tr>
 </tbody>
@@ -372,7 +372,7 @@ details.mtoc li.l2{padding-left:.9rem; font-size:.85rem; color:var(--mute)}
 
 <div class="tw">
 <table>
-<thead><tr><th>问题</th><th>说明</th></tr></thead>
+<thead><tr><th scope="col">问题</th><th scope="col">说明</th></tr></thead>
 <tbody>
 <tr><td><b>不同 prompt 之间不可比</b></td><td>prompt 甲的「第 2 名」和 prompt 乙的「第 2 名」难度完全不同。标 2 和标 1 抹平了这个差异，而模型需要知道「这道题整体很难」</td></tr>
 <tr><td><b>名次不是「好多少」</b></td><td>「第 1 名比第 2 名好 2 倍」和「第 1 名比第 2 名只好 0.001」在名次上完全一样，但后者模型几乎不用改，前者需要大力调整</td></tr>
@@ -469,7 +469,7 @@ details.mtoc li.l2{padding-left:.9rem; font-size:.85rem; color:var(--mute)}
 
 <div class="tw">
 <table>
-<thead><tr><th>项</th><th>代入后</th></tr></thead>
+<thead><tr><th scope="col">项</th><th scope="col">代入后</th></tr></thead>
 <tbody>
 <tr><td>\(P(y_a\succ y_b)\)</td><td>\(\dfrac{G(d_1)}{1 + G(d_1)}\)</td></tr>
 <tr><td>\(P(y_b\succ y_c)\)</td><td>\(\dfrac{G(d_2)}{1 + G(d_2)}\)</td></tr>
@@ -541,7 +541,7 @@ details.mtoc li.l2{padding-left:.9rem; font-size:.85rem; color:var(--mute)}
 
 <div class="tw">
 <table>
-<thead><tr><th>\(d_1 = r_a - r_b\)</th><th>\(d_2 = r_b - r_c\)</th><th>假设 2 搭接出的 \(P(a\succ c)\)</th><th>\(\sigma(d_1+d_2)\)</th><th>一致？</th></tr></thead>
+<thead><tr><th scope="col">\(d_1 = r_a - r_b\)</th><th scope="col">\(d_2 = r_b - r_c\)</th><th scope="col">假设 2 搭接出的 \(P(a\succ c)\)</th><th scope="col">\(\sigma(d_1+d_2)\)</th><th scope="col">一致？</th></tr></thead>
 <tbody>
 <tr><td>1.5</td><td>1.5</td><td>0.952574</td><td>\(\sigma(3) = 0.952574\)</td><td>✓</td></tr>
 <tr><td>0.5</td><td>3.0</td><td>0.970688</td><td>\(\sigma(3.5) = 0.970688\)</td><td>✓</td></tr>
@@ -595,7 +595,7 @@ details.mtoc li.l2{padding-left:.9rem; font-size:.85rem; color:var(--mute)}
 
 <div class="tw">
 <table>
-<thead><tr><th>\(d\)</th><th>\(\sigma(d)\)</th><th>\(-\log\sigma(d)\)<br>（损失）</th><th>\(\nabla_d\big(-\log\sigma(d)\big)=\sigma(d)-1\)<br>（梯度）</th></tr></thead>
+<thead><tr><th scope="col">\(d\)</th><th scope="col">\(\sigma(d)\)</th><th scope="col">\(-\log\sigma(d)\)<br>（损失）</th><th scope="col">\(\nabla_d\big(-\log\sigma(d)\big)=\sigma(d)-1\)<br>（梯度）</th></tr></thead>
 <tbody>
 <tr><td>0</td><td>0.5000</td><td>0.6931</td><td>-0.5000</td></tr>
 <tr><td>0.5</td><td>0.6225</td><td>0.4741</td><td>-0.3775</td></tr>
@@ -666,7 +666,7 @@ details.mtoc li.l2{padding-left:.9rem; font-size:.85rem; color:var(--mute)}
 
 <div class="tw">
 <table>
-<thead><tr><th>步骤</th><th>模型的策略</th><th>结果</th></tr></thead>
+<thead><tr><th scope="col">步骤</th><th scope="col">模型的策略</th><th scope="col">结果</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>把回答写得无限长</td><td>\(\log\pi(y)\) 越来越负</td></tr>
 <tr><td>2</td><td>在 reward 里找对应的空隙</td><td>因为平移不变，<b>reward 的绝对值可以被整体抬高</b>而不损失任何东西</td></tr>
@@ -724,7 +724,7 @@ details.mtoc li.l2{padding-left:.9rem; font-size:.85rem; color:var(--mute)}
 
 <div class="tw">
 <table>
-<thead><tr><th>step</th><th>\(\theta\)</th><th>\(\log\pi(X)\)<br>（正确，应↑）</th><th>\(\log\pi(Y)\)<br>（错误，应↓）</th><th>\(\mathcal{L}\)</th></tr></thead>
+<thead><tr><th scope="col">step</th><th scope="col">\(\theta\)</th><th scope="col">\(\log\pi(X)\)<br>（正确，应↑）</th><th scope="col">\(\log\pi(Y)\)<br>（错误，应↓）</th><th scope="col">\(\mathcal{L}\)</th></tr></thead>
 <tbody>
 <tr><td>0</td><td>0.0000</td><td>-0.6931</td><td>-0.6931</td><td>-0.0000</td></tr>
 <tr><td>1</td><td>0.2165</td><td>-0.5908</td><td>-0.8072</td><td>-0.0937</td></tr>
@@ -743,7 +743,7 @@ details.mtoc li.l2{padding-left:.9rem; font-size:.85rem; color:var(--mute)}
 
 <div class="tw">
 <table>
-<thead><tr><th>step</th><th>无 KL：\(\theta\)</th><th>无 KL：\(\log\pi(X)\)</th><th>有 KL(\(\beta=4\))：\(\theta\)</th><th>有 KL：\(\log\pi(X)\)</th></tr></thead>
+<thead><tr><th scope="col">step</th><th scope="col">无 KL：\(\theta\)</th><th scope="col">无 KL：\(\log\pi(X)\)</th><th scope="col">有 KL(\(\beta=4\))：\(\theta\)</th><th scope="col">有 KL：\(\log\pi(X)\)</th></tr></thead>
 <tbody>
 <tr><td>0</td><td>0.022</td><td>-0.6824</td><td>0.022</td><td>-0.6824</td></tr>
 <tr><td>60</td><td>1.320</td><td>-0.2367</td><td>0.428</td><td>-0.5020</td></tr>
@@ -789,7 +789,7 @@ details.mtoc li.l2{padding-left:.9rem; font-size:.85rem; color:var(--mute)}
 
 <div class="tw">
 <table>
-<thead><tr><th>模型</th><th>胜率公式</th><th>底数</th><th>尺度常数</th></tr></thead>
+<thead><tr><th scope="col">模型</th><th scope="col">胜率公式</th><th scope="col">底数</th><th scope="col">尺度常数</th></tr></thead>
 <tbody>
 <tr><td>Elo</td><td>\(\dfrac{1}{1 + 10^{(R_l - R_w)/400}}\)</td><td>10</td><td>\(400\)</td></tr>
 <tr><td>Bradley–Terry</td><td>\(\sigma\big(\lambda (r_w - r_l)\big)\)</td><td>\(e\)</td><td>\(\lambda\)</td></tr>
@@ -808,7 +808,7 @@ details.mtoc li.l2{padding-left:.9rem; font-size:.85rem; color:var(--mute)}
 
 <div class="tw">
 <table>
-<thead><tr><th>算法</th><th>计算</th><th>结果</th></tr></thead>
+<thead><tr><th scope="col">算法</th><th scope="col">计算</th><th scope="col">结果</th></tr></thead>
 <tbody>
 <tr><td>Elo</td><td>\(1/(1 + 10^{-2/400})\)</td><td>0.502878</td></tr>
 <tr><td>BT</td><td>\(\sigma(0.0057565 \times 2)\)</td><td>0.502878</td></tr>
@@ -830,7 +830,7 @@ details.mtoc li.l2{padding-left:.9rem; font-size:.85rem; color:var(--mute)}
 
 <div class="tw">
 <table>
-<thead><tr><th></th><th>RLHF + PPO</th><th>RLVR + GRPO</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">RLHF + PPO</th><th scope="col">RLVR + GRPO</th></tr></thead>
 <tbody>
 <tr><td>打分从哪来</td><td>训好的 \(r_\phi\)，本节这个 BT 模型</td><td>第 3 章的数学验证器，给 0/1</td></tr>
 <tr><td>打分形态</td><td>连续标量（\(\sigma(r_w-r_l)\)，或映射到 ±2）</td><td>二值</td></tr>
@@ -870,7 +870,7 @@ details.mtoc li.l2{padding-left:.9rem; font-size:.85rem; color:var(--mute)}
 
 <div class="tw">
 <table>
-<thead><tr><th>DeepSeek-R1 的对策</th><th>细节</th></tr></thead>
+<thead><tr><th scope="col">DeepSeek-R1 的对策</th><th scope="col">细节</th></tr></thead>
 <tbody>
 <tr><td><b>正反各问 4 次</b></td><td>同一对回答，4 次独立查询，每次<b>随机</b>把两个回答分配到 A / B 位置</td></tr>
 <tr><td>取平均</td><td>4 个判断求平均得到最终偏好分数</td></tr>
@@ -887,7 +887,7 @@ details.mtoc li.l2{padding-left:.9rem; font-size:.85rem; color:var(--mute)}
 
 <div class="tw">
 <table>
-<thead><tr><th>DeepSeek-R1 的对策</th><th>细节</th></tr></thead>
+<thead><tr><th scope="col">DeepSeek-R1 的对策</th><th scope="col">细节</th></tr></thead>
 <tbody>
 <tr><td><b>数据构造阶段配平</b></td><td>「we ensure that the chosen and rejected responses of the whole dataset have <b>comparable lengths</b>」</td></tr>
 </tbody>
@@ -961,7 +961,7 @@ for d in [0, 1, 2, 3, 5, 6]:
 
 <div class="tw">
 <table>
-<thead><tr><th>rollout</th><th>reward</th><th>序列 logprob</th></tr></thead>
+<thead><tr><th scope="col">rollout</th><th scope="col">reward</th><th scope="col">序列 logprob</th></tr></thead>
 <tbody>
 <tr><td><code>\boxed{83}</code></td><td>1.0</td><td>-7.9243</td></tr>
 <tr><td><code>The correct answer is \boxed{83}</code></td><td>1.0</td><td>-20.1546</td></tr>
@@ -987,7 +987,7 @@ for d in [0, 1, 2, 3, 5, 6]:
 
 <div class="tw">
 <table>
-<thead><tr><th>写法</th><th>分母</th><th>本例结果</th></tr></thead>
+<thead><tr><th scope="col">写法</th><th scope="col">分母</th><th scope="col">本例结果</th></tr></thead>
 <tbody>
 <tr><td><code>torch.std()</code> 默认（无偏）</td><td>\(n - 1 = 3\)</td><td><b>0.5774</b> ← 书上的值</td></tr>
 <tr><td><code>torch.std(unbiased=False)</code></td><td>\(n = 4\)</td><td>0.5</td></tr>
@@ -1009,7 +1009,7 @@ for d in [0, 1, 2, 3, 5, 6]:
 
 <div class="tw">
 <table>
-<thead><tr><th>rollout</th><th>\(\hat{A}_i\)</th><th>\(\log\pi_\theta\)</th><th>乘积 \(\hat{A}_i \log\pi_\theta\)</th></tr></thead>
+<thead><tr><th scope="col">rollout</th><th scope="col">\(\hat{A}_i\)</th><th scope="col">\(\log\pi_\theta\)</th><th scope="col">乘积 \(\hat{A}_i \log\pi_\theta\)</th></tr></thead>
 <tbody>
 <tr><td><code>\boxed{83}</code></td><td>+0.8659</td><td>-7.9243</td><td><b>-6.8615</b></td></tr>
 <tr><td><code>The correct answer is \boxed{83}</code></td><td>+0.8659</td><td>-20.1546</td><td><b>-17.4514</b></td></tr>
@@ -1037,7 +1037,7 @@ for d in [0, 1, 2, 3, 5, 6]:
 
 <div class="tw">
 <table>
-<thead><tr><th>rollout</th><th>对</th><th>乘积符号</th><th>最小化 loss 的效果</th><th>对概率的影响</th></tr></thead>
+<thead><tr><th scope="col">rollout</th><th scope="col">对</th><th scope="col">乘积符号</th><th scope="col">最小化 loss 的效果</th><th scope="col">对概率的影响</th></tr></thead>
 <tbody>
 <tr><td><code>\boxed{83}</code></td><td>✅ 正确</td><td>负 (-6.86)</td><td>往<b>更负</b>推</td><td><b style="color:#3f7a52">概率 ↑</b></td></tr>
 <tr><td><code>The correct answer is \boxed{83}</code></td><td>✅ 正确</td><td>负 (-17.45)</td><td>往<b>更负</b>推</td><td><b style="color:#3f7a52">概率 ↑</b>（更猛）</td></tr>
@@ -1089,7 +1089,7 @@ for d in [0, 1, 2, 3, 5, 6]:
 <p><b>梯度是常数，和 \(\theta\) 无关。</b>梯度下降就是 \(\theta \leftarrow \theta + 0.5\times 0.433\)，单调上升。跑 12 步：</p>
 <div class="tw">
 <table>
-<thead><tr><th>step</th><th>\(\theta\)</th><th>\(\log\pi(X)\)</th><th>\(\log\pi(Y)\)</th><th>\(\mathcal{L}\)</th></tr></thead>
+<thead><tr><th scope="col">step</th><th scope="col">\(\theta\)</th><th scope="col">\(\log\pi(X)\)</th><th scope="col">\(\log\pi(Y)\)</th><th scope="col">\(\mathcal{L}\)</th></tr></thead>
 <tbody>
 <tr><td>0</td><td>0.0000</td><td>-0.6931</td><td>-0.6931</td><td>-0.0000</td></tr>
 <tr><td>3</td><td>0.6494</td><td>-0.4203</td><td>-1.0697</td><td>-0.2812</td></tr>
@@ -1141,7 +1141,7 @@ for d in [0, 1, 2, 3, 5, 6]:
 
 <div class="tw">
 <table>
-<thead><tr><th>rollout</th><th>长度（量级）</th><th>梯度权重</th></tr></thead>
+<thead><tr><th scope="col">rollout</th><th scope="col">长度（量级）</th><th scope="col">梯度权重</th></tr></thead>
 <tbody>
 <tr><td><code>\boxed{83}</code></td><td>几个 token</td><td>-6.86</td></tr>
 <tr><td><code>The correct answer is \boxed{83}</code></td><td>长得多</td><td><b>-17.45（2.5 倍）</b></td></tr>
@@ -1224,7 +1224,7 @@ print("pg_loss", f"{pg.item():.4f}")   # -2.5764
 
 <div class="tw">
 <table>
-<thead><tr><th>我们要的</th><th>token 位置</th><th>对应 <code>selected</code> 下标</th><th>切片写法</th></tr></thead>
+<thead><tr><th scope="col">我们要的</th><th scope="col">token 位置</th><th scope="col">对应 <code>selected</code> 下标</th><th scope="col">切片写法</th></tr></thead>
 <tbody>
 <tr><td>prompt 部分（<b>不要</b>）</td><td>\(1, 2, \dots, P-1\)</td><td>\(0, 1, \dots, P-2\)</td><td><code>selected[:P-1]</code></td></tr>
 <tr><td><b>生成部分（要）</b></td><td>\(P, P+1, \dots, L-1\)</td><td><b>\(P-1, P, \dots, L-2\)</b></td><td><b><code>selected[P-1:]</code></b></td></tr>
@@ -1248,7 +1248,7 @@ print("pg_loss", f"{pg.item():.4f}")   # -2.5764
 
 <div class="tw matrix">
 <table>
-<thead><tr><th></th><th>tok0</th><th>tok1</th><th>tok2</th><th>tok3</th><th>tok4</th><th>tok5</th><th>tok6</th><th>tok7</th><th>tok8</th><th>tok9</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">tok0</th><th scope="col">tok1</th><th scope="col">tok2</th><th scope="col">tok3</th><th scope="col">tok4</th><th scope="col">tok5</th><th scope="col">tok6</th><th scope="col">tok7</th><th scope="col">tok8</th><th scope="col">tok9</th></tr></thead>
 <tbody>
 <tr><td><b>行0</b></td><td>·</td><td><b>−1</b></td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td></tr>
 <tr><td><b>行1</b></td><td>·</td><td>·</td><td>·</td><td>·</td><td><b>−2</b></td><td>·</td><td>·</td><td>·</td><td>·</td><td>·</td></tr>
@@ -1269,7 +1269,7 @@ print("pg_loss", f"{pg.item():.4f}")   # -2.5764
 
 <div class="tw">
 <table>
-<thead><tr><th><code>selected</code> 下标</th><th>来自哪一行</th><th>该行的 token</th><th>取到的值</th><th>实际是<b>哪个位置</b>的 token</th></tr></thead>
+<thead><tr><th scope="col"><code>selected</code> 下标</th><th scope="col">来自哪一行</th><th scope="col">该行的 token</th><th scope="col">取到的值</th><th scope="col">实际是<b>哪个位置</b>的 token</th></tr></thead>
 <tbody>
 <tr><td><code>selected[0]</code></td><td>行 0</td><td>tok1</td><td>−1</td><td>位置 <b>1</b></td></tr>
 <tr><td><code>selected[1]</code></td><td>行 1</td><td>tok4</td><td>−2</td><td>位置 <b>2</b></td></tr>
@@ -1287,7 +1287,7 @@ print("pg_loss", f"{pg.item():.4f}")   # -2.5764
 
 <div class="tw">
 <table>
-<thead><tr><th>slice</th><th>下标</th><th>取值</th><th>长度</th><th>对应 token 位置</th><th>对不对</th></tr></thead>
+<thead><tr><th scope="col">slice</th><th scope="col">下标</th><th scope="col">取值</th><th scope="col">长度</th><th scope="col">对应 token 位置</th><th scope="col">对不对</th></tr></thead>
 <tbody>
 <tr><td><b><code>selected[P-1:]</code></b></td><td>2,3,4,5</td><td><b>[−3, −4, −5, −6]</b></td><td><b>4 = T</b></td><td><b>3, 4, 5, 6</b> —— 全是生成部分</td><td><b style="color:#3f7a52">✓</b></td></tr>
 <tr><td><code>selected[P:]</code></td><td>3,4,5</td><td>[−4, −5, −6]</td><td>3 ≠ T</td><td>4, 5, 6 —— 漏了 3</td><td><b style="color:#b4553f">✗</b></td></tr>
@@ -1311,7 +1311,7 @@ print("pg_loss", f"{pg.item():.4f}")   # -2.5764
 
 <div class="tw">
 <table>
-<thead><tr><th></th><th>位置 3（第一个生成 token）</th><th>位置 2（prompt 末 token）</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">位置 3（第一个生成 token）</th><th scope="col">位置 2（prompt 末 token）</th></tr></thead>
 <tbody>
 <tr><td>logprob 在问什么</td><td>「读完整个问题之后，模型有多确定自己该从这里<b>开始回答</b>」</td><td>「在已有 prompt 的条件下，<b>prompt 的下一个字</b>应该是什么」</td></tr>
 <tr><td>编码了什么</td><td>对 prompt 的<b>理解</b>——它已经把题目读进去了</td><td>只是<b>语言模型的续写惯性</b>：prompt 写到一半，下一个词多半是什么</td></tr>
@@ -1353,7 +1353,7 @@ print("pg_loss", f"{pg.item():.4f}")   # -2.5764
 
 <div class="tw">
 <table>
-<thead><tr><th>方式</th><th>问的问题</th><th>本例结果</th></tr></thead>
+<thead><tr><th scope="col">方式</th><th scope="col">问的问题</th><th scope="col">本例结果</th></tr></thead>
 <tbody>
 <tr><td><code>argmax</code></td><td>「模型当时<b>最想</b>说什么？」</td><td>tok1，值 −0.5</td></tr>
 <tr><td><b><code>gather</code></b></td><td>「模型<b>实际说</b>了那个 token，事后看有多意外？」</td><td>tok2，值 <b>−9.0</b></td></tr>
@@ -1454,7 +1454,7 @@ print("gather:", 2, row[2].item())                         # 2, -9.0
 
 <div class="tw">
 <table>
-<thead><tr><th>reward 向量</th><th>情形</th><th>\(\sigma_r\)</th><th>\(\hat{A}\)</th><th>loss</th></tr></thead>
+<thead><tr><th scope="col">reward 向量</th><th scope="col">情形</th><th scope="col">\(\sigma_r\)</th><th scope="col">\(\hat{A}\)</th><th scope="col">loss</th></tr></thead>
 <tbody>
 <tr><td><code>[0,0,0,0]</code></td><td><b>全错</b></td><td>0.0000</td><td><code>[0, 0, 0, 0]</code></td><td><b>-0.0000</b></td></tr>
 <tr><td><code>[1,1,1,1]</code></td><td><b>全对</b></td><td>0.0000</td><td><code>[0, 0, 0, 0]</code></td><td><b>-0.0000</b></td></tr>
@@ -1482,7 +1482,7 @@ print("gather:", 2, row[2].item())                         # 2, -9.0
 
 <div class="tw">
 <table>
-<thead><tr><th>组内情形</th><th>含义</th><th>如果继续硬更新会怎样</th></tr></thead>
+<thead><tr><th scope="col">组内情形</th><th scope="col">含义</th><th scope="col">如果继续硬更新会怎样</th></tr></thead>
 <tbody>
 <tr><td>\(r = [1,1,1,1]\)<br>全对</td><td>模型<b>已经会做这道题了</b></td><td>过拟合到这批具体答案上；把已经学会的东西推坏（学过的东西最容易被新信号带偏）</td></tr>
 <tr><td>\(r = [0,0,0,0]\)<br>全错</td><td>模型<b>完全不知道往哪走</b></td><td>既然没有一个方向能走，梯度只能是个随机方向的噪声，纯属破坏</td></tr>
@@ -1504,7 +1504,7 @@ print("gather:", 2, row[2].item())                         # 2, -9.0
 
 <div class="tw">
 <table>
-<thead><tr><th>情形</th><th>不减均值时 <code>max logπ</code> 的实际含义</th><th>后果</th></tr></thead>
+<thead><tr><th scope="col">情形</th><th scope="col">不减均值时 <code>max logπ</code> 的实际含义</th><th scope="col">后果</th></tr></thead>
 <tbody>
 <tr><td>\(r = [1,1,1,1]\)（全对）</td><td>「无条件抬高这批序列的概率」，<b>不管好不好</b></td><td>净效果：模型在「全抬高」和「全压低」两个极端之间来回震荡</td></tr>
 <tr><td>\(r = [0,0,0,0]\)（全错）</td><td>无条件压低</td><td>同上</td></tr>
@@ -1531,7 +1531,7 @@ print("gather:", 2, row[2].item())                         # 2, -9.0
 
 <div class="tw">
 <table>
-<thead><tr><th>改进</th><th>做法</th><th>针对</th></tr></thead>
+<thead><tr><th scope="col">改进</th><th scope="col">做法</th><th scope="col">针对</th></tr></thead>
 <tbody>
 <tr><td><b>dynamic sampling</b></td><td>丢弃零梯度的组，<b>继续采样</b>直到攒够 \(G\) 个有效组</td><td>算力浪费在无信息样本上</td></tr>
 <tr><td><b>filter out 退化 rollout</b></td><td>丢掉没头没尾直接吐答案、或撞满 token 上限的 rollout</td><td>listing 6.15 里 <code>gen_len=4</code> 和 <code>gen_len=256</code> 那两个极端</td></tr>
@@ -1604,7 +1604,7 @@ print("std([1.,1.]) =", torch.tensor([1., 1.]).std().item()) # 0.0  安全
 
 <div class="tw">
 <table>
-<thead><tr><th>题号</th><th>在链路上的位置</th><th>唯一要记住的点</th></tr></thead>
+<thead><tr><th scope="col">题号</th><th scope="col">在链路上的位置</th><th scope="col">唯一要记住的点</th></tr></thead>
 <tbody>
 <tr><td><b>1</b></td><td>信号 → 梯度的<b>方向</b></td><td>由 \(\hat{A}_i\) 的<b>符号</b>决定；负号把最大化翻成最小化</td></tr>
 <tr><td><b>2</b></td><td>数据结构的<b>索引对齐</b></td><td>因果掩码让输出层错位一格，所以是 <code>P-1</code>；校验切片长度 == \(T\)</td></tr>
@@ -1636,7 +1636,7 @@ print("std([1.,1.]) =", torch.tensor([1., 1.]).std().item()) # 0.0  安全
 
 <div class="tw">
 <table>
-<thead><tr><th>错误</th><th>后果</th><th>正确做法</th></tr></thead>
+<thead><tr><th scope="col">错误</th><th scope="col">后果</th><th scope="col">正确做法</th></tr></thead>
 <tbody>
 <tr><td>用 <code>torch.std(unbiased=False)</code></td><td>advantage 偏大 15%（0.8659 vs 1.0）</td><td>用默认的无偏版本，与原文一致</td></tr>
 <tr><td>切片写 <code>[P:]</code></td><td><b>静默算错</b>，梯度被稀释</td><td><code>[P-1:]</code>，并校验长度 == \(T\)</td></tr>

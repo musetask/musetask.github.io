@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <title>数学推导详解 · 3.3–3.5 自注意力与因果掩码 · Build a Large Language Model (From Scratch)</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f8f'/%3E%3Cpath d='M9 8h9a4.5 4.5 0 0 1 0 9H9zm0 9h9a4.5 4.5 0 0 1 0 9H9z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -39,7 +40,7 @@
 
 <div class="tablewrap">
 <table class="sym">
-<thead><tr><th>词</th><th>\(\mathbf{x}^{(j)}\)</th><th>逐项乘积</th><th>\(\omega_{2j}\)</th></tr></thead>
+<thead><tr><th scope="col">词</th><th scope="col">\(\mathbf{x}^{(j)}\)</th><th scope="col">逐项乘积</th><th scope="col">\(\omega_{2j}\)</th></tr></thead>
 <tbody>
 <tr><td>Your</td><td>[0.43, 0.15, 0.89]</td><td>0.2365, 0.1305, 0.5874</td><td><b>0.9544</b></td></tr>
 <tr><td>journey</td><td>[0.55, 0.87, 0.66]</td><td>0.3025, 0.7569, 0.4356</td><td><b>1.4950</b></td></tr>
@@ -195,7 +196,7 @@ attn_weights_2 = torch.softmax(attn_scores_2 / d_k**<span class="t-num">0.5</spa
 
 <div class="tablewrap">
 <table>
-<thead><tr><th>\(d_k\)</th><th>\(\sqrt{d_k}\)</th><th>分数标准差（缩放前）</th><th>典型分数差（缩放后）</th></tr></thead>
+<thead><tr><th scope="col">\(d_k\)</th><th scope="col">\(\sqrt{d_k}\)</th><th scope="col">分数标准差（缩放前）</th><th scope="col">典型分数差（缩放后）</th></tr></thead>
 <tbody>
 <tr><td>2</td><td>1.414</td><td>1.41</td><td>~1.4</td></tr>
 <tr><td>64</td><td>8.000</td><td>8.17</td><td>~8</td></tr>
@@ -230,7 +231,7 @@ attn_weights_2 = torch.softmax(attn_scores_2 / d_k**<span class="t-num">0.5</spa
 
 <div class="tablewrap">
 <table>
-<thead><tr><th>最高两项 logit 差</th><th>\(\alpha_{\max}\)</th><th>\(\alpha_{\max}(1-\alpha_{\max})\)</th><th>相对梯度</th></tr></thead>
+<thead><tr><th scope="col">最高两项 logit 差</th><th scope="col">\(\alpha_{\max}\)</th><th scope="col">\(\alpha_{\max}(1-\alpha_{\max})\)</th><th scope="col">相对梯度</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>0.7311</td><td>0.1966</td><td>79%</td></tr>
 <tr><td>2</td><td>0.8808</td><td>0.1050</td><td>42%</td></tr>
@@ -314,7 +315,7 @@ u_j = \frac{e^{\omega_{ij}}}{\sum_{k=1}^{T} e^{\omega_{ik}}}
 
 <div class="tablewrap">
 <table>
-<thead><tr><th>位置 \(j\)</th><th>\(u_j\)</th><th>掩码后</th><th>归一化 \(\hat\alpha_{2j}\)</th><th>只在 {1,2} 上做 softmax</th></tr></thead>
+<thead><tr><th scope="col">位置 \(j\)</th><th scope="col">\(u_j\)</th><th scope="col">掩码后</th><th scope="col">归一化 \(\hat\alpha_{2j}\)</th><th scope="col">只在 {1,2} 上做 softmax</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>0.2041</td><td>0.2041</td><td><b>0.5517</b></td><td>0.5516</td></tr>
 <tr><td>2</td><td>0.1659</td><td>0.1659</td><td><b>0.4483</b></td><td>0.4484</td></tr>
@@ -366,7 +367,7 @@ attn_weights = torch.softmax(masked / keys.shape[-1]**<span class="t-num">0.5</s
 
 <div class="tablewrap">
 <table>
-<thead><tr><th></th><th><code>tril</code>（3.5.1 早期写法）</th><th><code>triu(diagonal=1)</code>（最终写法）</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col"><code>tril</code>（3.5.1 早期写法）</th><th scope="col"><code>triu(diagonal=1)</code>（最终写法）</th></tr></thead>
 <tbody>
 <tr><td>保留什么</td><td>下三角（含对角线）= 1</td><td>上三角（不含对角线）= True</td></tr>
 <tr><td>作用对象</td><td>乘到<b>已归一化</b>的权重上</td><td>填进<b>未归一化</b>的分数里</td></tr>

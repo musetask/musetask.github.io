@@ -26,7 +26,7 @@
 
 <h2 id="toc-a">本页公式一览</h2>
 <table class="sym">
-<tr><th>编号</th><th>一句话</th><th>核心数学工具</th></tr>
+<tr><th scope="col">编号</th><th scope="col">一句话</th><th scope="col">核心数学工具</th></tr>
 <tr><td><a href="#eq-8-1">8.1</a></td><td>打分式奖励模型：均方误差（把偏好当带噪标注做回归）</td><td>极大似然、高斯噪声似然</td></tr>
 <tr><td><a href="#eq-8-2">8.2</a></td><td>对比式奖励模型：Bradley–Terry 负对数似然</td><td>logistic 似然、链式法则、饱和梯度</td></tr>
 <tr><td><a href="#eq-8-3">8.3</a></td><td>排序式：对同一输入下所有有序对求平均</td><td>嵌套期望、\(O(K^2)\) 枚举与采样</td></tr>
@@ -135,7 +135,7 @@ logits = beta * (logp_pos - logp_ref_pos - logp_neg + logp_ref_neg)   # 这就�
 
 <h2 id="sym">本页符号约定</h2>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(x\)</td><td>用户输入 / 提示（prompt）</td><td>token 序列，长度不定</td></tr>
 <tr><td>\(y\)，\(y^+\)，\(y^-\)</td><td>模型输出；\(y^+\) 是人类偏好的正例，\(y^-\) 是负例</td><td>token 序列</td></tr>
 <tr><td>\(\tilde r\)</td><td>标注者给出的<strong>绝对分数</strong>（有噪声）</td><td>标量，常取 \(\mathbb{R}\)</td></tr>
@@ -161,7 +161,7 @@ logits = beta * (logp_pos - logp_ref_pos - logp_neg + logp_ref_neg)   # 这就�
 <section class="fml" id="eq-8-1">
 <h2><span class="num">(8.1)</span>打分式训练：均方误差损失<a class="anchor" href="#eq-8-1">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.2.3 节 Reward Model Training · Scoring based method　<a href="../thellm/15-8-human-alignment.html#8-2-3-reward-model-training">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0169.png" alt="原书公式 8.1"><span class="cap">原书公式 8.1</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0169.png" width="806" height="56" alt="原书公式 8.1"><span class="cap">原书公式 8.1</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -170,7 +170,7 @@ logits = beta * (logp_pos - logp_ref_pos - logp_neg + logp_ref_neg)   # 这就�
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(r_\theta(x,y)\)</td><td>奖励模型的输出：\(r_\theta = \mathbf{w}^\top \mathrm{LM}_\theta(x,y)_{\text{last}} + b\)</td><td>标量 \(\in\mathbb{R}\)</td></tr>
 <tr><td>\(\tilde r\)</td><td>标注者给的分数（如 0.9 / 0.6）</td><td>标量，离散或连续</td></tr>
 <tr><td>\((x,y,\tilde r)\sim\mathcal{D}\)</td><td>三元组在数据集 \(\mathcal{D}\) 上独立同分布</td><td>—</td></tr>
@@ -203,7 +203,7 @@ logits = beta * (logp_pos - logp_ref_pos - logp_neg + logp_ref_neg)   # 这就�
 <section class="fml" id="eq-8-2">
 <h2><span class="num">(8.2)</span>对比式训练：Bradley–Terry 负对数似然<a class="anchor" href="#eq-8-2">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.2.3 节 Reward Model Training · Contrast based method　<a href="../thellm/15-8-human-alignment.html#8-2-3-reward-model-training">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0170.png" alt="原书公式 8.2"><span class="cap">原书公式 8.2</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0170.png" width="928" height="57" alt="原书公式 8.2"><span class="cap">原书公式 8.2</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -213,7 +213,7 @@ logits = beta * (logp_pos - logp_ref_pos - logp_neg + logp_ref_neg)   # 这就�
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(y^+\)，\(y^-\)</td><td>同一个输入下人类更喜欢 / 更不喜欢的两个输出</td><td>token 序列</td></tr>
 <tr><td>\(P(y^+\succ y^-\mid x)\)</td><td>随机挑一位标注者，他选 \(y^+\) 的概率</td><td>\([0,1]\)</td></tr>
 <tr><td>\(r_\theta(x,y)\)</td><td>奖励模型给"输入-输出"对的强度分</td><td>标量</td></tr>
@@ -297,7 +297,7 @@ loss = F.relu(margin - z).mean()
 <section class="fml" id="eq-8-3">
 <h2><span class="num">(8.3)</span>排序式训练：对所有有序对取期望<a class="anchor" href="#eq-8-3">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.2.3 节 Reward Model Training · Ranking based method　<a href="../thellm/15-8-human-alignment.html#8-2-3-reward-model-training">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0171.png" alt="原书公式 8.3"><span class="cap">原书公式 8.3</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0171.png" width="1091" height="60" alt="原书公式 8.3"><span class="cap">原书公式 8.3</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -306,7 +306,7 @@ loss = F.relu(margin - z).mean()
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(K\)</td><td>同一输入下被标注排序的候选回答数</td><td>正整数，常取 \(4\sim9\)</td></tr>
 <tr><td>\((y^+,y^-)\subset\{y_1,\dots,y_K\}\)</td><td>从候选集中<strong>按序</strong>抽一对，\(y^+\) 排在 \(y^-\) 之前</td><td>共 \(\frac{K(K-1)}{2}\) 种取法</td></tr>
 <tr><td>内层 \(\mathbb{E}\)</td><td>对所有满足偏序的有序对求平均</td><td>标量</td></tr>
@@ -332,7 +332,7 @@ loss = F.relu(margin - z).mean()
 <section class="fml" id="eq-8-4">
 <h2><span class="num">(8.4)</span>对比损失 + 正例语言建模正则项<a class="anchor" href="#eq-8-4">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.2.3 节 Reward Model Training · Objective function optimization　<a href="../thellm/15-8-human-alignment.html#8-2-3-reward-model-training">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0172.png" alt="原书公式 8.4"><span class="cap">原书公式 8.4</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0172.png" width="1146" height="148" alt="原书公式 8.4"><span class="cap">原书公式 8.4</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -341,7 +341,7 @@ loss = F.relu(margin - z).mean()
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(y^+_t\)</td><td>正例的第 \(t\) 个 token</td><td>词表中的一个 id</td></tr>
 <tr><td>\(y^+_{&lt;t}=(y^+_1,\dots,y^+_{t-1})\)</td><td>teacher forcing 用的前缀（真值，不是模型采样）</td><td>长度 \(t-1\)</td></tr>
 <tr><td>\(\log p_\theta(y^+_t\mid x,y^+_{&lt;t})\)</td><td>自回归交叉熵的单项，\(\le0\)</td><td>标量，单位 nat</td></tr>
@@ -379,7 +379,7 @@ loss = F.relu(margin - z).mean()
 <section class="fml" id="eq-8-5">
 <h2><span class="num">(8.5)</span>多奖励模型的加权合并<a class="anchor" href="#eq-8-5">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.2.3 节 Reward Model Training · Reward calculation method　<a href="../thellm/15-8-human-alignment.html#8-2-3-reward-model-training">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0174.png" alt="原书公式 8.5"><span class="cap">原书公式 8.5</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0174.png" width="771" height="118" alt="原书公式 8.5"><span class="cap">原书公式 8.5</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -388,7 +388,7 @@ loss = F.relu(margin - z).mean()
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(n\)</td><td>专项奖励模型个数（=对齐标准个数）</td><td>正整数，LLaMA-2 取 2（helpfulness / harmlessness）</td></tr>
 <tr><td>\(r_i(x,y)\)</td><td>第 \(i\) 个标准下的奖励</td><td>标量，量纲随 \(i\) 而异</td></tr>
 <tr><td>\(\lambda_i\)</td><td>第 \(i\) 个标准的权重（重要程度）</td><td>标量，常取 \(\lambda_i&gt;0\)，可归一化使 \(\sum\lambda_i=1\)</td></tr>
@@ -417,7 +417,7 @@ loss = F.relu(margin - z).mean()
 <section class="fml" id="eq-8-6">
 <h2><span class="num">(8.6)</span>强化学习目标：最大化期望累积回报<a class="anchor" href="#eq-8-6">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.2.4 节 Reinforcement Learning for Alignment　<a href="../thellm/15-8-human-alignment.html#8-2-4-reinforcement-learning-for-alignment">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0176.png" alt="原书公式 8.6"><span class="cap">原书公式 8.6</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0176.png" width="969" height="82" alt="原书公式 8.6"><span class="cap">原书公式 8.6</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -426,7 +426,7 @@ loss = F.relu(margin - z).mean()
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\tau=\{a_1,\dots,a_T\}\)</td><td>轨迹（一整段生成）</td><td>长度 \(T\) 的动作序列</td></tr>
 <tr><td>\(R(\tau)=\sum_{t=1}^{T}r_t\)</td><td>累积回报（cumulative reward）</td><td>标量，单位"奖励"</td></tr>
 <tr><td>\(P_\theta(\tau)\)</td><td>策略 \(\pi_\theta\) 走出 \(\tau\) 的概率</td><td>\([0,1]\)</td></tr>
@@ -455,7 +455,7 @@ loss = F.relu(margin - z).mean()
 <section class="fml" id="eq-8-7">
 <h2><span class="num">(8.7)</span>对参数求梯度：策略梯度定理的第一步<a class="anchor" href="#eq-8-7">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.2.4 节 · Policy gradient　<a href="../thellm/15-8-human-alignment.html#8-2-4-reinforcement-learning-for-alignment">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0177.png" alt="原书公式 8.7"><span class="cap">原书公式 8.7</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0177.png" width="776" height="81" alt="原书公式 8.7"><span class="cap">原书公式 8.7</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -464,7 +464,7 @@ loss = F.relu(margin - z).mean()
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\nabla P_\theta(\tau)\)</td><td>概率对参数的梯度，第 \(j\) 分量是 \(\frac{\partial P_\theta(\tau)}{\partial\theta_j}\)</td><td>向量 \(\in\mathbb{R}^{|\theta|}\)（\(\theta\in\mathbb{R}^d\) 时）</td></tr>
 <tr><td>\(R(\tau)\)</td><td>外部环境给的、与 \(\theta\) <strong>无关</strong>的常数</td><td>标量</td></tr>
 <tr><td>\(\nabla\mathcal{J}(\theta)\)</td><td>目标对参数的梯度</td><td>向量 \(\in\mathbb{R}^{d}\)</td></tr>
@@ -486,7 +486,7 @@ loss = F.relu(margin - z).mean()
 <section class="fml" id="eq-8-8">
 <h2><span class="num">(8.8)</span>梯度上升更新规则<a class="anchor" href="#eq-8-8">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.2.4 节 · Policy gradient　<a href="../thellm/15-8-human-alignment.html#8-2-4-reinforcement-learning-for-alignment">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0178.png" alt="原书公式 8.8"><span class="cap">原书公式 8.8</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0178.png" width="720" height="47" alt="原书公式 8.8"><span class="cap">原书公式 8.8</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -495,7 +495,7 @@ loss = F.relu(margin - z).mean()
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\eta\)</td><td>学习率（步长）</td><td>标量超参</td></tr>
 <tr><td>\(\theta\leftarrow\cdot\)</td><td>参数原地更新（in-place update）</td><td>\(\mathbb{R}^{d}\)</td></tr>
 <tr><td>\(+\)</td><td><strong>梯度上升</strong>；若把目标改写成损失 \(\mathcal{L}=-\mathcal{J}\) 再下降，则等价于 \(\theta\leftarrow\theta-\eta\nabla_\theta\mathcal{L}\)</td><td>—</td></tr>
@@ -516,7 +516,7 @@ loss = F.relu(margin - z).mean()
 <section class="fml" id="eq-8-9">
 <h2><span class="num">(8.9)</span>采样设定下的目标重述<a class="anchor" href="#eq-8-9">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.2.4 节 · Policy gradient（当在决策空间 \(\mathcal{T}\) 内采样时目标的重述）　<a href="../thellm/15-8-human-alignment.html#8-2-4-reinforcement-learning-for-alignment">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0179.png" alt="原书公式 8.9"><span class="cap">原书公式 8.9</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0179.png" width="845" height="82" alt="原书公式 8.9"><span class="cap">原书公式 8.9</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -526,7 +526,7 @@ loss = F.relu(margin - z).mean()
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathcal{T}\)</td><td>本次迭代采样出的 \(N\) 条轨迹的集合</td><td>有限集，\(|\mathcal{T}|=N\)</td></tr>
 <tr><td>\(\mathcal{T}_{\text{all}}\)</td><td>所有可能轨迹的集合（\(|\mathcal{V}|^{T}\) 条）</td><td>不可枚举</td></tr>
 </table>
@@ -546,7 +546,7 @@ loss = F.relu(margin - z).mean()
 <section class="fml" id="eq-8-10">
 <h2><span class="num">(8.10)</span>乘上 \(\frac{P_\theta(\tau)}{P_\theta(\tau)}\)，为 score 铺路<a class="anchor" href="#eq-8-10">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.2.4 节 · Policy gradient（第 2 步）　<a href="../thellm/15-8-human-alignment.html#8-2-4-reinforcement-learning-for-alignment">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0180.png" alt="原书公式 8.10"><span class="cap">原书公式 8.10</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0180.png" width="742" height="104" alt="原书公式 8.10"><span class="cap">原书公式 8.10</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -555,7 +555,7 @@ loss = F.relu(margin - z).mean()
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\frac{P_\theta(\tau)}{P_\theta(\tau)}\)</td><td>恒等于 1 的哑因子（dummy factor）</td><td>无量纲</td></tr>
 <tr><td>其作用</td><td>把 \(P_\theta\) 从"求导对象"变成"被求导对象的因子"，从而造出 \(\log\) 的机会</td><td>—</td></tr>
 </table>
@@ -576,7 +576,7 @@ loss = F.relu(margin - z).mean()
 <section class="fml" id="eq-8-11">
 <h2><span class="num">(8.11)</span>换成 score 形式：策略梯度定理<a class="anchor" href="#eq-8-11">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.2.4 节 · Policy gradient（第 3 步）　<a href="../thellm/15-8-human-alignment.html#8-2-4-reinforcement-learning-for-alignment">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0181.png" alt="原书公式 8.11"><span class="cap">原书公式 8.11</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0181.png" width="742" height="82" alt="原书公式 8.11"><span class="cap">原书公式 8.11</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -589,7 +589,7 @@ loss = F.relu(margin - z).mean()
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\nabla_\theta\log P_\theta(\tau)\)</td><td>对数概率的梯度（<strong>score</strong>）</td><td>向量 \(\in\mathbb{R}^{d}\)</td></tr>
 <tr><td>\(\nabla_\theta\log\pi_\theta(a_t\mid s_t)\)</td><td>由链式法则拆出的逐步 score</td><td>向量</td></tr>
 <tr><td>\(P_\theta(\tau)R(\tau)\nabla\log P_\theta(\tau)\)</td><td>每条轨迹对总梯度的贡献</td><td>向量</td></tr>
@@ -614,7 +614,7 @@ loss = F.relu(margin - z).mean()
 <section class="fml" id="eq-8-12">
 <h2><span class="num">(8.12)</span>蒙特卡洛采样近似<a class="anchor" href="#eq-8-12">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.2.4 节 · Policy gradient（第 4 步，采样近似）　<a href="../thellm/15-8-human-alignment.html#8-2-4-reinforcement-learning-for-alignment">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0182.png" alt="原书公式 8.12"><span class="cap">原书公式 8.12</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0182.png" width="742" height="106" alt="原书公式 8.12"><span class="cap">原书公式 8.12</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -623,7 +623,7 @@ loss = F.relu(margin - z).mean()
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\tau_1,\dots,\tau_N\overset{\text{i.i.d.}}{\sim}P_{\theta_{\text{old}}}\)</td><td>从（冻结的）旧策略独立同分布采样的 \(N\) 条轨迹</td><td>\(N\) 常取 \(512\sim4096\)</td></tr>
 <tr><td>\(\mathcal{T}=\{\tau_1,\dots,\tau_N\}\)</td><td>采样轨迹集合</td><td>有限集</td></tr>
 <tr><td>\(\approx\)</td><td>采样近似（不是恒等式）</td><td>—</td></tr>
@@ -658,7 +658,7 @@ loss.backward()</code></pre></div>
 <section class="fml" id="eq-8-13">
 <h2><span class="num">(8.13)</span>优势函数：减基线降方差<a class="anchor" href="#eq-8-13">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.2.4 节 · PPO · Advantage estimation　<a href="../thellm/15-8-human-alignment.html#8-2-4-reinforcement-learning-for-alignment">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0183.png" alt="原书公式 8.13"><span class="cap">原书公式 8.13</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0183.png" width="749" height="56" alt="原书公式 8.13"><span class="cap">原书公式 8.13</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -667,7 +667,7 @@ loss.backward()</code></pre></div>
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(Q(s_t,a_t)\)</td><td>动作价值：在 \(s_t\) 采取 \(a_t\) 后的期望累积回报</td><td>标量，单位"奖励"</td></tr>
 <tr><td>\(V(s_t)=\mathbb{E}_{a\sim\pi_\theta(\cdot\mid s_t)}[Q(s_t,a)]\)</td><td>状态价值：\(s_t\) 下<strong>所有</strong>动作的平均水平（基线 baseline）</td><td>标量</td></tr>
 <tr><td>\(\hat A_t\)</td><td>优势：这个动作比"平均水平"好多少</td><td>标量，可正可负</td></tr>
@@ -704,7 +704,7 @@ ret = adv + v_old                          # 回报估计（GAE(1) 时精确）<
 <section class="fml" id="eq-8-14">
 <h2><span class="num">(8.14)</span>示例环境：三个动作的 \(Q\) 值递增<a class="anchor" href="#eq-8-14">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.2.4 节 · Example 8.2　<a href="../thellm/15-8-human-alignment.html#8-2-4-reinforcement-learning-for-alignment">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0184.png" alt="原书公式 8.14"><span class="cap">原书公式 8.14</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0184.png" width="788" height="46" alt="原书公式 8.14"><span class="cap">原书公式 8.14</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -713,7 +713,7 @@ ret = adv + v_old                          # 回报估计（GAE(1) 时精确）<
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(a_{t,1},a_{t,2},a_{t,3}\)</td><td>状态 \(s_t\) 下的三个候选动作</td><td>三个不同 token</td></tr>
 <tr><td>\(0&lt;\cdot\)</td><td>关键：<strong>所有</strong> \(Q\) 都在正半轴上，最差的那个也是正的</td><td>—</td></tr>
 <tr><td>\(V(s_t)=\sum_i\pi_\theta(a_{t,i}\mid s_t)Q(s_t,a_{t,i})\)</td><td>三者的加权平均，必落在 \(Q_1\) 与 \(Q_3\) 之间</td><td>标量</td></tr>
@@ -736,7 +736,7 @@ ret = adv + v_old                          # 回报估计（GAE(1) 时精确）<
 <section class="fml" id="eq-8-15">
 <h2><span class="num">(8.15)</span>期望写成积分<a class="anchor" href="#eq-8-15">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.2.4 节 · Importance sampling（第 1 步）　<a href="../thellm/15-8-human-alignment.html#8-2-4-reinforcement-learning-for-alignment">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0186.png" alt="原书公式 8.15"><span class="cap">原书公式 8.15</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0186.png" width="1064" height="95" alt="原书公式 8.15"><span class="cap">原书公式 8.15</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -745,7 +745,7 @@ ret = adv + v_old                          # 回报估计（GAE(1) 时精确）<
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(q(x)\)</td><td>目标分布（target distribution）</td><td>概率密度，\(\int q\,\mathrm{d}x=1\)，\(q\ge0\)</td></tr>
 <tr><td>\(f(x)\)</td><td>被取期望的函数，要求 \(\int q|f|&lt;\infty\)（可积）</td><td>任意</td></tr>
 <tr><td>\(\mathrm{d}x\)</td><td>勒贝格积分的微分记号（离散情形下换成 \(\sum\)）</td><td>—</td></tr>
@@ -765,7 +765,7 @@ ret = adv + v_old                          # 回报估计（GAE(1) 时精确）<
 <section class="fml" id="eq-8-16">
 <h2><span class="num">(8.16)</span>插入 \(\frac{p(x)}{p(x)}=1\)，造出重要性权<a class="anchor" href="#eq-8-16">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.2.4 节 · Importance sampling（第 2 步）　<a href="../thellm/15-8-human-alignment.html#8-2-4-reinforcement-learning-for-alignment">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0187.png" alt="原书公式 8.16"><span class="cap">原书公式 8.16</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0187.png" width="898" height="136" alt="原书公式 8.16"><span class="cap">原书公式 8.16</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -775,7 +775,7 @@ ret = adv + v_old                          # 回报估计（GAE(1) 时精确）<
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(p(x)\)</td><td>提议分布（proposal / sampling distribution），<strong>可采样</strong></td><td>概率密度，\(\int p\,\mathrm{d}x=1\)</td></tr>
 <tr><td>\(\frac{q(x)}{p(x)}\)</td><td>重要性权（importance weight）</td><td>无量纲，\(\ge0\)，期望为 1</td></tr>
 <tr><td>\(\frac{p(x)}{p(x)}\)</td><td>恒为 1 的哑因子（要求 \(p(x)&gt;0\)）</td><td>无量纲</td></tr>
@@ -854,8 +854,8 @@ print(w.mean(), (w*f(xs)).mean(), w.std())
 <nav class="chapnav" aria-label="上下页导航"><div class="chapnav-inner">
 <a class="" href="08-ch07-sft.html"><span class="lbl">上一章</span><span class="nm">Chapter 7　第 7 章 · 指令微调</span></a><a class="next" href="10-ch08-align-b.html"><span class="lbl">下一章</span><span class="nm">Chapter 8 · 2/3　第 8 章 · 人类对齐（2/3）</span></a>
 </div></nav>
-<script src="../assets/katex/katex.min.js"></script>
-<script src="../assets/katex/auto-render.min.js"></script>
-<script src="app.js"></script>
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>

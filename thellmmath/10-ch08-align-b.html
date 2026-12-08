@@ -26,7 +26,7 @@
 
 <h2 id="toc-b">本页公式一览</h2>
 <table class="sym">
-<tr><th>编号</th><th>一句话</th><th>核心数学工具</th></tr>
+<tr><th scope="col">编号</th><th scope="col">一句话</th><th scope="col">核心数学工具</th></tr>
 <tr><td><a href="#eq-8-17">8.17</a></td><td>重要性采样：把 \(q\) 下的期望写成 \(p\) 下的期望</td><td>积分改写 + 期望定义</td></tr>
 <tr><td><a href="#eq-8-18">8.18</a></td><td>优势函数的换分布估计（乘上概率比）</td><td>重要性采样 + 无偏估计</td></tr>
 <tr><td><a href="#eq-8-19">8.19</a></td><td>PPO 目标：\(\mathbb{E}[\rho_t\hat A_t]\) 与概率比 \(\rho_t(\theta)\)</td><td>策略梯度定理（score function）</td></tr>
@@ -47,7 +47,7 @@
 
 <h2 id="sym-b">本页符号约定</h2>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>说明</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">说明</th></tr>
 <tr><td>\(s_t,\;a_t,\;r_t\)</td><td>第 \(t\) 步的状态、动作、即时奖励</td><td>RLHF 里：\(s_t\)=已生成的前缀，\(a_t\)=下一个 token，\(r_t\)=奖励模型的打分</td></tr>
 <tr><td>\(\pi_\theta(a\mid s)\)</td><td>策略模型（policy model）</td><td>\(\mathbb{R}\to[0,1]\)，归一化概率分布</td></tr>
 <tr><td>\(\pi_{\theta_{old}}\)</td><td>参考模型 / 冻结的旧策略</td><td>与 \(\pi_\theta\) 同结构，参数在采样期间不动</td></tr>
@@ -71,7 +71,7 @@
 <section class="fml" id="eq-8-17">
 <h2><span class="num">(8.17)</span>重要性采样：把目标分布的期望搬到采样分布下<a class="anchor" href="#eq-8-17">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.2.4 节 Reinforcement Learning for Alignment　<a href="../thellm/15-8-human-alignment.html#8-2-4-reinforcement-learning-for-alignment">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0188.png" alt="原书公式 8.17"><span class="cap">原书公式 8.17</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0188.png" width="889" height="91" alt="原书公式 8.17"><span class="cap">原书公式 8.17</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -92,7 +92,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(p(x)\)</td><td>采样分布（proposal distribution），实际能采样的那个</td><td>\(\ge 0\)，\(\int p=1\)</td></tr>
 <tr><td>\(q(x)\)</td><td>目标分布（target distribution），我们真正想算期望的那个</td><td>\(\ge 0\)，\(\int q=1\)</td></tr>
 <tr><td>\(f(x)\)</td><td>被取期望的函数</td><td>任意可积函数，标量值</td></tr>
@@ -120,7 +120,7 @@
 <section class="fml" id="eq-8-18">
 <h2><span class="num">(8.18)</span>优势函数的重要性采样形式<a class="anchor" href="#eq-8-18">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.2.4 节 Reinforcement Learning for Alignment　<a href="../thellm/15-8-human-alignment.html#8-2-4-reinforcement-learning-for-alignment">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0190.png" alt="原书公式 8.18"><span class="cap">原书公式 8.18</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0190.png" width="877" height="97" alt="原书公式 8.18"><span class="cap">原书公式 8.18</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -133,7 +133,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(a_t,s_t\)</td><td>第 \(t\) 步的动作与状态</td><td>动作空间元素，LLM 里就是一个 token</td></tr>
 <tr><td>\(\pi_\theta(a_t\mid s_t)\)</td><td>当前策略在该状态给出该动作的概率</td><td>标量，\((0,1]\)</td></tr>
 <tr><td>\(\pi_{\theta_{old}}(a_t\mid s_t)\)</td><td>采样所用的旧策略的同一概率</td><td>标量，\((0,1]\)</td></tr>
@@ -158,7 +158,7 @@
 <section class="fml" id="eq-8-19">
 <h2><span class="num">(8.19)</span>PPO 目标函数与概率比 \(\rho_t(\theta)\)<a class="anchor" href="#eq-8-19">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.2.4 节 Reinforcement Learning for Alignment　<a href="../thellm/15-8-human-alignment.html#8-2-4-reinforcement-learning-for-alignment">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0191.png" alt="原书公式 8.19"><span class="cap">原书公式 8.19</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0191.png" width="924" height="97" alt="原书公式 8.19"><span class="cap">原书公式 8.19</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -179,7 +179,7 @@ r_t(\theta)=\frac{\pi_\theta(a_t\mid s_t)}{\pi_{\theta_{old}}(a_t\mid s_t)}.
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(J(\theta)\)</td><td>PPO 的（截断/代理）目标，要被<strong>最大化</strong></td><td>标量，期望回报量级</td></tr>
 <tr><td>\(r_t(\theta)\)</td><td>概率比；原书用 \(r_t\) 记，注意<strong>不要和即时奖励 \(r_t\) 混淆</strong></td><td>标量，\(&gt;0\)</td></tr>
 <tr><td>\(\hat A_t\)</td><td>优势估计，训练时当<strong>常数</strong>（不参与求导）</td><td>标量</td></tr>
@@ -222,7 +222,7 @@ r_t(\theta)=\frac{\pi_\theta(a_t\mid s_t)}{\pi_{\theta_{old}}(a_t\mid s_t)}.
 <section class="fml" id="eq-8-20">
 <h2><span class="num">(8.20)</span>PPO-Clip：带裁剪的目标函数<a class="anchor" href="#eq-8-20">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.2.4 节 Reinforcement Learning for Alignment　<a href="../thellm/15-8-human-alignment.html#8-2-4-reinforcement-learning-for-alignment">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0193.png" alt="原书公式 8.20"><span class="cap">原书公式 8.20</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0193.png" width="984" height="59" alt="原书公式 8.20"><span class="cap">原书公式 8.20</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -244,7 +244,7 @@ u, &amp; 1-\epsilon\le u\le 1+\epsilon,\\
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>说明</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">说明</th></tr>
 <tr><td>\(r_t(\theta)\)</td><td>概率比</td><td>\(&gt;0\)，\(\theta=\theta_{old}\) 时 \(=1\)</td></tr>
 <tr><td>\(\epsilon\)</td><td>裁剪半径</td><td>典型 0.2，即概率最多涨/降到原来的 1.2 / 0.8 倍</td></tr>
 <tr><td>\(\mathrm{clip}(\cdot,1-\epsilon,1+\epsilon)\)</td><td>把 \(\rho\) 投影回 \([1-\epsilon,1+\epsilon]\)</td><td>分段常数函数，在边界处不可导</td></tr>
@@ -296,7 +296,7 @@ r_t\hat A_t, &amp; \big(\hat A_t&gt;0\ \text{且}\ r_t\le1+\epsilon\big)\ \text{
 <section class="fml" id="eq-8-21">
 <h2><span class="num">(8.21)</span>基于 KL 散度的目标函数（KL 惩罚）<a class="anchor" href="#eq-8-21">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.2.4 节 Reinforcement Learning for Alignment　<a href="../thellm/15-8-human-alignment.html#8-2-4-reinforcement-learning-for-alignment">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0197.png" alt="原书公式 8.21"><span class="cap">原书公式 8.21</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0197.png" width="954" height="59" alt="原书公式 8.21"><span class="cap">原书公式 8.21</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -315,7 +315,7 @@ J_{\mathrm{KLPEN}}(\theta)=\hat{\mathbb{E}}_t\Big[r_t(\theta)\hat A_t-\beta\,\ma
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>说明</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">说明</th></tr>
 <tr><td>\(\beta\)</td><td>KL 惩罚权重（逆温度）</td><td>典型 0.1；<strong>经验超参</strong></td></tr>
 <tr><td>\(\mathrm{KL}[\pi_{\theta_{old}},\pi_\theta]\)</td><td>旧策略到新策略的相对熵（按 token 求和）</td><td>nats，\(\ge0\)，当两策略相同时为 0</td></tr>
 <tr><td>\(\pi_\theta(\cdot\mid s_t)\)</td><td>在新状态上的整张词表分布</td><td>\(\mathbb{R}^{|\mathcal{V}|}\)</td></tr>
@@ -352,7 +352,7 @@ J_{\mathrm{KLPEN}}(\theta)=\hat{\mathbb{E}}_t\Big[r_t(\theta)\hat A_t-\beta\,\ma
 <section class="fml" id="eq-8-22">
 <h2><span class="num">(8.22)</span>LLaMA-2 的排序损失（带 margin 的成对偏好）<a class="anchor" href="#eq-8-22">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.2.5 节 Representative Work on RLHF　<a href="../thellm/15-8-human-alignment.html#8-2-5-representative-work-on-rlhf">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0199.png" alt="原书公式 8.22"><span class="cap">原书公式 8.22</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0199.png" width="964" height="57" alt="原书公式 8.22"><span class="cap">原书公式 8.22</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -363,7 +363,7 @@ J_{\mathrm{KLPEN}}(\theta)=\hat{\mathbb{E}}_t\Big[r_t(\theta)\hat A_t-\beta\,\ma
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>说明</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">说明</th></tr>
 <tr><td>\(r_\theta(x,y)\)</td><td>奖励模型对 (提示, 回复) 的打分</td><td>标量，训练中被求导</td></tr>
 <tr><td>\(y^+,y^-\)</td><td>被偏好的 / 被拒绝的回复</td><td>token 序列</td></tr>
 <tr><td>\(m(y^+,y^-)\)</td><td>margin，衡量正负样本的"对齐差距"</td><td>离散函数，<strong>人工设定的经验量</strong></td></tr>
@@ -394,7 +394,7 @@ MLE 的做法是<strong>最大化对数似然</strong>；深度学习里为了�
 <section class="fml" id="eq-8-23">
 <h2><span class="num">(8.23)</span>RLHF 的正则化目标：奖励期望 − KL 惩罚<a class="anchor" href="#eq-8-23">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.3.1 节 DPO　<a href="../thellm/15-8-human-alignment.html#8-3-1-representative-supervised-alignment-meth">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0201.png" alt="原书公式 8.23"><span class="cap">原书公式 8.23</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0201.png" width="999" height="70" alt="原书公式 8.23"><span class="cap">原书公式 8.23</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -405,7 +405,7 @@ L(\theta)=\max_{\pi_\theta}\ \mathbb{E}_{x\sim\mathcal{D},\ y\sim\pi_\theta}\big
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>说明</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">说明</th></tr>
 <tr><td>\(L(\theta)\)</td><td>要<strong>最大化</strong>的目标</td><td>标量</td></tr>
 <tr><td>\(x\sim\mathcal{D}\)</td><td>从偏好数据集取提示</td><td>与 \(\theta\) 无关</td></tr>
 <tr><td>\(y\sim\pi_\theta\)</td><td>从<strong>当前策略</strong>采回复</td><td>需要 RL 采样（DPO 的动机就是去掉这一步）</td></tr>
@@ -433,7 +433,7 @@ L(\theta)=\max_{\pi_\theta}\ \mathbb{E}_{x\sim\mathcal{D},\ y\sim\pi_\theta}\big
 <section class="fml" id="eq-8-24">
 <h2><span class="num">(8.24)</span>把 KL 展开成对数概率比<a class="anchor" href="#eq-8-24">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.3.1 节 DPO　<a href="../thellm/15-8-human-alignment.html#8-3-1-representative-supervised-alignment-meth">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0202.png" alt="原书公式 8.24"><span class="cap">原书公式 8.24</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0202.png" width="1130" height="97" alt="原书公式 8.24"><span class="cap">原书公式 8.24</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -445,7 +445,7 @@ L(\theta)=\max_{\pi_\theta}\ \mathbb{E}_{x\sim\mathcal{D}}\ \mathbb{E}_{y\sim\pi
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>说明</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">说明</th></tr>
 <tr><td>\(\log\frac{\pi_\theta}{\pi_{\theta_{old}}}\)</td><td>对数似然比（log-likelihood ratio）</td><td>标量；\(&gt;0\) 表示新策略更偏爱这个 \(y\)</td></tr>
 <tr><td>\(\mathbb{E}_{y\sim\pi_\theta(\cdot\mid x)}\)</td><td>在<strong>新策略</strong>下对回复取期望</td><td>此处是"逐样本采出来"的那个 \(y\)</td></tr>
 </table>
@@ -469,7 +469,7 @@ L(\theta)=\max_{\pi_\theta}\ \mathbb{E}_{x\sim\mathcal{D}}\ \mathbb{E}_{y\sim\pi
 <section class="fml" id="eq-8-25">
 <h2><span class="num">(8.25)</span>反号：目标从 \(\max\) 变成 \(\min\)<a class="anchor" href="#eq-8-25">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.3.1 节 DPO　<a href="../thellm/15-8-human-alignment.html#8-3-1-representative-supervised-alignment-meth">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0203.png" alt="原书公式 8.25"><span class="cap">原书公式 8.25</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0203.png" width="1059" height="249" alt="原书公式 8.25"><span class="cap">原书公式 8.25</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -481,7 +481,7 @@ L(\theta)=\min_{\pi_\theta}\ \mathbb{E}_{x\sim\mathcal{D}}\ \mathbb{E}_{y\sim\pi
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>说明</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">说明</th></tr>
 <tr><td>\(\tfrac{1}{\beta}\)</td><td>奖励的倒数权重</td><td>\(\beta&gt;0\)；\(\beta\to0\) 相当于奖励被无限放大</td></tr>
 <tr><td>\(\min_{\pi_\theta}\)</td><td>对策略分布取极小</td><td>与 \(\max\) 等价，符号不同而已</td></tr>
 </table>
@@ -506,7 +506,7 @@ L(\theta)=\min_{\pi_\theta}\ \mathbb{E}_{x\sim\mathcal{D}}\ \mathbb{E}_{y\sim\pi
 <section class="fml" id="eq-8-26">
 <h2><span class="num">(8.26)</span>把对数拆成"分子 / 分母 + 常数"<a class="anchor" href="#eq-8-26">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.3.1 节 DPO　<a href="../thellm/15-8-human-alignment.html#8-3-1-representative-supervised-alignment-meth">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0204.png" alt="原书公式 8.26"><span class="cap">原书公式 8.26</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0204.png" width="1059" height="115" alt="原书公式 8.26"><span class="cap">原书公式 8.26</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -518,7 +518,7 @@ L(\theta)=\min_{\pi_\theta}\ \mathbb{E}_{x\sim\mathcal{D}}\ \mathbb{E}_{y\sim\pi
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>说明</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">说明</th></tr>
 <tr><td>\(Z(x)\)</td><td>配分函数（partition function）</td><td>标量，<strong>待定义</strong>，下一式给出</td></tr>
 <tr><td>\(\exp(\tfrac1\beta r)\)</td><td>奖励的指数化（玻尔兹曼因子）</td><td>&gt;0</td></tr>
 <tr><td>\(\tfrac{1}{Z}\pi_{\theta_{old}}\exp(\tfrac1\beta r)\)</td><td>把"参考模型 + 奖励"归一化后的候选分布</td><td>归一化后总和才是 1</td></tr>
@@ -547,7 +547,7 @@ L(\theta)=\min_{\pi_\theta}\ \mathbb{E}_{x\sim\mathcal{D}}\ \mathbb{E}_{y\sim\pi
 <section class="fml" id="eq-8-27">
 <h2><span class="num">(8.27)</span>配分函数 \(Z(x)\)<a class="anchor" href="#eq-8-27">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.3.1 节 DPO　<a href="../thellm/15-8-human-alignment.html#8-3-1-representative-supervised-alignment-meth">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0205.png" alt="原书公式 8.27"><span class="cap">原书公式 8.27</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0205.png" width="836" height="102" alt="原书公式 8.27"><span class="cap">原书公式 8.27</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -558,7 +558,7 @@ Z(x)=\sum_y \pi_{\theta_{old}}(y\mid x)\,\exp\Big(\frac{1}{\beta}r(x,y)\Big).
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>说明</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">说明</th></tr>
 <tr><td>\(\sum_y\)</td><td>对所有可能的回复（所有 token 序列）求和</td><td>LLM 里是指数级大，实际用采样/近似估计</td></tr>
 <tr><td>\(Z(x)\)</td><td>归一化常数</td><td>\(&gt;0\)，量纲同概率</td></tr>
 <tr><td>\(\pi_{\theta_{old}}(y\mid x)\)</td><td>参考模型生成 \(y\) 的概率</td><td>非负、总和 1</td></tr>
@@ -586,7 +586,7 @@ Z(x)=\sum_y \pi_{\theta_{old}}(y\mid x)\,\exp\Big(\frac{1}{\beta}r(x,y)\Big).
 <section class="fml" id="eq-8-28">
 <h2><span class="num">(8.28)</span>最优策略的闭式解 \(\pi^*(y\mid x)\)<a class="anchor" href="#eq-8-28">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.3.1 节 DPO　<a href="../thellm/15-8-human-alignment.html#8-3-1-representative-supervised-alignment-meth">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0206.png" alt="原书公式 8.28"><span class="cap">原书公式 8.28</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0206.png" width="874" height="90" alt="原书公式 8.28"><span class="cap">原书公式 8.28</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -597,7 +597,7 @@ Z(x)=\sum_y \pi_{\theta_{old}}(y\mid x)\,\exp\Big(\frac{1}{\beta}r(x,y)\Big).
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>说明</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">说明</th></tr>
 <tr><td>\(\pi^*(\cdot\mid x)\)</td><td>给定提示 \(x\) 时，(8.23) 的<strong>最优策略分布</strong></td><td>非负、总和 1；<strong>不含 \(\pi_\theta\)</strong></td></tr>
 <tr><td>\(\pi_{\theta_{old}}\)</td><td>参考模型（SFT 模型）</td><td>冻结</td></tr>
 <tr><td>\(Z(x)\)</td><td>(8.27) 的配分函数</td><td>归一化常数</td></tr>
@@ -633,7 +633,7 @@ Z(x)=\sum_y \pi_{\theta_{old}}(y\mid x)\,\exp\Big(\frac{1}{\beta}r(x,y)\Big).
 <section class="fml" id="eq-8-29">
 <h2><span class="num">(8.29)</span>把 \(\pi^*\) 代回目标（第一步）<a class="anchor" href="#eq-8-29">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.3.1 节 DPO　<a href="../thellm/15-8-human-alignment.html#8-3-1-representative-supervised-alignment-meth">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0207.png" alt="原书公式 8.29"><span class="cap">原书公式 8.29</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0207.png" width="1047" height="115" alt="原书公式 8.29"><span class="cap">原书公式 8.29</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -652,7 +652,7 @@ L(\theta)=\min_{\pi_\theta}\ \mathbb{E}_{x\sim\mathcal{D}}\ \mathbb{E}_{y\sim\pi
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>说明</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">说明</th></tr>
 <tr><td>\(\pi^*(y\mid x)\)</td><td>(8.28) 定义的最优分布</td><td>与 \(\theta\) 无关</td></tr>
 <tr><td>\(\log\frac{\pi_\theta}{\pi^*}\)</td><td>当前策略对最优策略的对数似然比</td><td>形状类似 (8.25) 里的对数比</td></tr>
 <tr><td>\(-\log Z(x)\)</td><td>与 \(\pi_\theta\) 无关的常数项</td><td>下一步丢弃</td></tr>
@@ -679,7 +679,7 @@ L(\theta)=\min_{\pi_\theta}\ \mathbb{E}_{x\sim\mathcal{D}}\ \mathbb{E}_{y\sim\pi
 <section class="fml" id="eq-8-30">
 <h2><span class="num">(8.30)</span>化简：分离常数项<a class="anchor" href="#eq-8-30">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.3.1 节 DPO　<a href="../thellm/15-8-human-alignment.html#8-3-1-representative-supervised-alignment-meth">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0208.png" alt="原书公式 8.30"><span class="cap">原书公式 8.30</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0208.png" width="1086" height="91" alt="原书公式 8.30"><span class="cap">原书公式 8.30</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -691,7 +691,7 @@ L(\theta)=\min_{\pi_\theta}\ \mathbb{E}_{x\sim\mathcal{D}}\ \mathbb{E}_{y\sim\pi
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>说明</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">说明</th></tr>
 <tr><td>\(\mathbb{E}_{x\sim\mathcal{D}}\)</td><td>对偏好数据集求平均（外层）</td><td>有限样本均值</td></tr>
 <tr><td>\(\mathbb{E}_{y\sim\pi_\theta(\cdot\mid x)}\)</td><td>对<strong>当前策略采出的回复</strong>求平均（内层）</td><td>DPO 里最终被替换成"给定样本对"的形式</td></tr>
 <tr><td>\(-\log Z(x)\)</td><td>常数项</td><td>不影响 argmin</td></tr>
@@ -716,7 +716,7 @@ L(\theta)=\min_{\pi_\theta}\ \mathbb{E}_{x\sim\mathcal{D}}\ \mathbb{E}_{y\sim\pi
 <section class="fml" id="eq-8-31">
 <h2><span class="num">(8.31)</span>把内层期望提到括号外<a class="anchor" href="#eq-8-31">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.3.1 节 DPO　<a href="../thellm/15-8-human-alignment.html#8-3-1-representative-supervised-alignment-meth">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0209.png" alt="原书公式 8.31"><span class="cap">原书公式 8.31</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0209.png" width="1086" height="91" alt="原书公式 8.31"><span class="cap">原书公式 8.31</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -728,7 +728,7 @@ L(\theta)=\min_{\pi_\theta}\ \mathbb{E}_{x\sim\mathcal{D}}
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>说明</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">说明</th></tr>
 <tr><td>\(\mathbb{E}_{x\sim\mathcal{D}}[\;\cdot\;]\)</td><td>外层：对数据集里的每条提示求平均</td><td>最外层只对 \(x\) 求期望</td></tr>
 <tr><td>\(\mathbb{E}_{y\sim\pi_\theta(\cdot\mid x)}[\;\cdot\;]\)</td><td>内层：给定 \(x\)，从当前策略采 \(y\) 并求平均</td><td>只对 \(y\) 求期望</td></tr>
 </table>
@@ -751,7 +751,7 @@ L(\theta)=\min_{\pi_\theta}\ \mathbb{E}_{x\sim\mathcal{D}}
 <section class="fml" id="eq-8-32">
 <h2><span class="num">(8.32)</span>最终形式：目标变成 KL 距离的最小化<a class="anchor" href="#eq-8-32">#</a></h2>
 <p class="where"><b>出处</b>第 8 章 8.3.1 节 DPO　<a href="../thellm/15-8-human-alignment.html#8-3-1-representative-supervised-alignment-meth">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0210.png" alt="原书公式 8.32"><span class="cap">原书公式 8.32</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0210.png" width="1086" height="72" alt="原书公式 8.32"><span class="cap">原书公式 8.32</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -763,7 +763,7 @@ L(\theta)=\min_{\pi_\theta}\ \mathbb{E}_{x\sim\mathcal{D}}
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>说明</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">说明</th></tr>
 <tr><td>\(\mathrm{KL}[\pi_\theta,\pi^*]\)</td><td>当前策略与最优策略的相对熵</td><td>\(\ge0\)，\(\pi_\theta=\pi^*\) 时为 0</td></tr>
 <tr><td>\(\log Z(x)\)</td><td>(8.27) 配分函数的对数</td><td>常数，不影响 argmin</td></tr>
 </table>
@@ -895,8 +895,8 @@ GAE 是"最近的事权重高、久远的事权重低"的一串后悔值的指�
 <nav class="chapnav" aria-label="上下页导航"><div class="chapnav-inner">
 <a class="" href="09-ch08-align-a.html"><span class="lbl">上一章</span><span class="nm">Chapter 8 · 1/3　第 8 章 · 人类对齐（1/3）</span></a><a class="next" href="11-ch08-align-c.html"><span class="lbl">下一章</span><span class="nm">Chapter 8 · 3/3　第 8 章 · 人类对齐（3/3）</span></a>
 </div></nav>
-<script src="../assets/katex/katex.min.js"></script>
-<script src="../assets/katex/auto-render.min.js"></script>
-<script src="app.js"></script>
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>

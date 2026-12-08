@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <title>数学推导详解 · 5. 交叉熵、困惑度与采样策略 · Build a Large Language Model (From Scratch)</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f8f'/%3E%3Cpath d='M9 8h9a4.5 4.5 0 0 1 0 9H9zm0 9h9a4.5 4.5 0 0 1 0 9H9z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -196,7 +197,7 @@ e^{10.7940} = 48{,}725.93
 
 <div class="tablewrap">
 <table>
-<thead><tr><th>模型状态</th><th>Loss</th><th>PPL</th><th>解读</th></tr></thead>
+<thead><tr><th scope="col">模型状态</th><th scope="col">Loss</th><th scope="col">PPL</th><th scope="col">解读</th></tr></thead>
 <tbody>
 <tr><td>随机初始化（原文）</td><td>10.7940</td><td>48,726</td><td>词表 50,257 的 97%——几乎完全随机</td></tr>
 <tr><td>均匀分布（理论）</td><td>10.8249</td><td>50,257</td><td>完全无信息</td></tr>
@@ -261,7 +262,7 @@ p_i(T) = \frac{\exp(z_i / T)}{\sum_{j=1}^{V} \exp(z_j / T)}
 
 <div class="tablewrap">
 <table>
-<thead><tr><th>温度</th><th>比值 \(\exp(\Delta/T)\)</th><th>效果</th><th>等效行为</th></tr></thead>
+<thead><tr><th scope="col">温度</th><th scope="col">比值 \(\exp(\Delta/T)\)</th><th scope="col">效果</th><th scope="col">等效行为</th></tr></thead>
 <tbody>
 <tr><td>\(T = 0.1\)</td><td>比值放大 <b>10 倍</b></td><td>分布极陡，只有 argmax</td><td>退化成 <code>argmax</code></td></tr>
 <tr><td>\(T = 1\)</td><td>原始比值</td><td>原始分布</td><td>不缩放</td></tr>
@@ -287,7 +288,7 @@ p_i(T) = \frac{\exp(z_i / T)}{\sum_{j=1}^{V} \exp(z_j / T)}
 
 <div class="tablewrap">
 <table>
-<thead><tr><th>词</th><th>logit</th><th>\(T=1\)</th><th>\(T=0.1\)</th><th>\(T=5\)</th></tr></thead>
+<thead><tr><th scope="col">词</th><th scope="col">logit</th><th scope="col">\(T=1\)</th><th scope="col">\(T=0.1\)</th><th scope="col">\(T=5\)</th></tr></thead>
 <tbody>
 <tr><td>closer</td><td>4.51</td><td>0.0609</td><td>0.0000</td><td>0.1546</td></tr>
 <tr><td>every</td><td>0.89</td><td>0.0016</td><td>0.0000</td><td>0.0750</td></tr>
@@ -324,7 +325,7 @@ p_i(T) = \frac{\exp(z_i / T)}{\sum_{j=1}^{V} \exp(z_j / T)}
 
 <div class="tablewrap">
 <table>
-<thead><tr><th>词</th><th>\(p\)</th><th>期望计数</th><th>标准差</th><th>实测</th><th>偏离</th></tr></thead>
+<thead><tr><th scope="col">词</th><th scope="col">\(p\)</th><th scope="col">期望计数</th><th scope="col">标准差</th><th scope="col">实测</th><th scope="col">偏离</th></tr></thead>
 <tbody>
 <tr><td>closer</td><td>0.0609</td><td>60.9</td><td>7.6</td><td>73</td><td>+1.6σ</td></tr>
 <tr><td>forward</td><td>0.5721</td><td>572.1</td><td>15.6</td><td>582</td><td>+0.6σ</td></tr>
@@ -369,7 +370,7 @@ top_k_filtered_logits = torch.where(
 
 <div class="tablewrap">
 <table>
-<thead><tr><th></th><th>temperature</th><th>top-k</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">temperature</th><th scope="col">top-k</th></tr></thead>
 <tbody>
 <tr><td>作用位置</td><td>softmax <b>之前</b>，缩放 logits</td><td>softmax <b>之前</b>，填 -inf</td></tr>
 <tr><td>控制什么</td><td>分布的<b>陡峭程度</b>（连续）</td><td>候选集合的<b>大小</b>（离散）</td></tr>

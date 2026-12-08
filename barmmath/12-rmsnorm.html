@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <title>第 12 章 · RMSNorm · barmmath</title>
 <link rel="stylesheet" href="../bllm/style.css">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
@@ -105,7 +106,7 @@ y_i = \gamma_i\cdot\frac{x_i}{\mathrm{RMS}(\mathbf{x})}
 <p>LayerNorm：\(\hat{x}_i=(x_i-\mu)/\sigma\)。均值：\(\frac{1}{d}\sum\hat{x}_i=\frac{1}{\sigma}\big(\frac{1}{d}\sum x_i-\mu\big)=\frac{\mu-\mu}{\sigma}=0\)。方差：\(\frac{1}{d}\sum\hat{x}_i^2=\frac{1}{\sigma^2}\cdot\frac{1}{d}\sum(x_i-\mu)^2=\sigma^2/\sigma^2=1\)。</p>
 <p>对比表（取 \(\gamma=1\)）：</p>
 <table>
-<thead><tr><th></th><th>LayerNorm</th><th>RMSNorm</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">LayerNorm</th><th scope="col">RMSNorm</th></tr></thead>
 <tbody>
 <tr><td>公式</td><td>\(\dfrac{x_i-\mu}{\sigma}\)</td><td>\(\dfrac{x_i}{\mathrm{RMS}}\)</td></tr>
 <tr><td>输出均值</td><td>\(0\)（恒成立）</td><td>\(\mu/\mathrm{RMS}\)（一般 \(\neq 0\)）</td></tr>

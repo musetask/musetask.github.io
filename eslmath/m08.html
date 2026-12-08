@@ -261,7 +261,7 @@ $$
 </div><span class="tag">(8.24)</span></div>
 <p><strong>与频率学派的关键差别</strong>：极大似然用 $\mathrm{Pr}(z_{\mathrm{new}}\mid\hat\theta)$ 预测，<strong>不反映 $\theta$ 估计本身的不确定性</strong>；(8.24) 则把它积分掉了。</p>
 <p><strong>三种「预测」的对照</strong>（这是本章最容易被忽略但最重要的一处差别）：</p>
-<div class="tscroll-x"><table class="fx"><thead><tr><th>做法</th><th>公式</th><th>反映参数不确定性？</th></tr></thead><tbody><tr><td>极大似然（plug-in）</td><td>$\mathrm{Pr}(z_{\mathrm{new}}\mid\hat\theta)$</td><td>否</td></tr><tr><td>贝叶斯后验均值（拟合）</td><td>$\int\theta\,\mathrm{Pr}(\theta\mid Z)d\theta$</td><td>是</td></tr><tr><td>贝叶斯预测分布</td><td>(8.24)</td><td>是，且含观测噪声</td></tr></tbody></table></div>
+<div class="tscroll-x"><table class="fx"><thead><tr><th scope="col">做法</th><th scope="col">公式</th><th scope="col">反映参数不确定性？</th></tr></thead><tbody><tr><td>极大似然（plug-in）</td><td>$\mathrm{Pr}(z_{\mathrm{new}}\mid\hat\theta)$</td><td>否</td></tr><tr><td>贝叶斯后验均值（拟合）</td><td>$\int\theta\,\mathrm{Pr}(\theta\mid Z)d\theta$</td><td>是</td></tr><tr><td>贝叶斯预测分布</td><td>(8.24)</td><td>是，且含观测噪声</td></tr></tbody></table></div>
 <p>用第 7 章的记号：$\mathrm{Err}_{\mathcal T}$ 估的是「$\theta$ 已知时」的新观测误差；把 $\theta$ 也积分掉，得到的是「$\theta$ 未知时」的总误差。后者必然更大，差额正是「参数不确定性贡献的那部分 MSE」。<strong>8.2 节的 (8.3) 与 8.3 节的 (8.27) 把这两种量分别算出来，读者可以自己相减核对。</strong></p>
 <h3 id="s-8-3-2" class="anchored"><span class="num">8.3.2</span> 高斯线性模型的后验（核心推导）</h3>
 <p>回到平滑例子。假定 $\sigma^2$ 已知，$x_1,\dots,x_N$ 固定（随机性只来自 $y$）。对函数空间的先验不好直接写，但<strong>因为 $\mu(x)=\sum_j\beta_jh_j(x)$，只需给系数 $\beta$ 一个先验</strong>，就隐式定义了函数的先验。取零中心高斯先验</p>
@@ -654,7 +654,7 @@ $$
 <div class="aside warn"><p class="hd">坑</p><p>先验不能是不当（improper）的。书里特别指出：若对 $\sigma_1^2,\sigma_2^2,\pi$ 用不恰当的先验，后验会退化，混合权重全落在一个分量上。要给它们设<strong>正常</strong>先验。</p></div>
 <p>其他后验抽样方法（如 Metropolis–Hastings）不需要条件结构，代价是混合更慢。相关应用见书末参考文献（Spiegelhalter 等 1996）。</p>
 <p><strong>EM 与 Gibbs 的对照表</strong>（读这两节时最好并排放）：</p>
-<div class="tscroll-x"><table class="fx"><thead><tr><th></th><th>EM</th><th>Gibbs</th></tr></thead><tbody><tr><td>对象</td><td>求 $\hat\theta=\arg\max_\theta\ell(\theta;Z)$</td><td>从 $\mathrm{Pr}(\theta,Z^m\mid Z)$ 抽样</td></tr><tr><td>潜在数据的用法</td><td>取条件期望 $E(Z^m\mid Z,\theta)$</td><td>从条件分布 $\mathrm{Pr}(Z^m\mid Z,\theta)$ <strong>抽一个样本</strong></td></tr><tr><td>单调性保证</td><td>(8.47) 似然单调上升</td><td>无（按构造平稳分布即 $p$）</td></tr><tr><td>输出</td><td>一个点（局部极大）</td><td>一串样本（可算任意泛函的后验）</td></tr><tr><td>代价</td><td>快，但只能给点估计</td><td>慢，但给完整后验</td></tr></tbody></table></div>
+<div class="tscroll-x"><table class="fx"><thead><tr><th scope="col"></th><th scope="col">EM</th><th scope="col">Gibbs</th></tr></thead><tbody><tr><td>对象</td><td>求 $\hat\theta=\arg\max_\theta\ell(\theta;Z)$</td><td>从 $\mathrm{Pr}(\theta,Z^m\mid Z)$ 抽样</td></tr><tr><td>潜在数据的用法</td><td>取条件期望 $E(Z^m\mid Z,\theta)$</td><td>从条件分布 $\mathrm{Pr}(Z^m\mid Z,\theta)$ <strong>抽一个样本</strong></td></tr><tr><td>单调性保证</td><td>(8.47) 似然单调上升</td><td>无（按构造平稳分布即 $p$）</td></tr><tr><td>输出</td><td>一个点（局部极大）</td><td>一串样本（可算任意泛函的后验）</td></tr><tr><td>代价</td><td>快，但只能给点估计</td><td>慢，但给完整后验</td></tr></tbody></table></div>
 <p><a class="src" href="../esl/ch08-model-inference-and-averaging.html#s-8-6">原文 §8.6</a></p>
 <hr>
 <h2 id="s-8-7" class="anchored"><span class="num">8.7</span> Bagging</h2>
@@ -834,7 +834,7 @@ $$
 <p><strong>两个注意点</strong>：</p>
 <ol><li><strong>bumping 用训练集比较不同模型，所以各模型的复杂度必须大致相同。</strong> 对树来说，意味着每个 bootstrap 样本上都长出<strong>同样多终端节点</strong>的树——因为训练误差天然偏爱更复杂的模型，不锁定复杂度就会选中最深的那棵。</li><li>bumping 也能用于「原始准则难优化」的问题：在一个<strong>更方便的</strong>代理准则上优化 bootstrap 样本，再用原始准则在训练集上挑模型。</li></ol>
 <p><strong>bumping 与 bagging 的对照</strong>：</p>
-<div class="tscroll-x"><table class="fx"><thead><tr><th></th><th>Bagging (8.51)</th><th>Bumping (8.60)</th></tr></thead><tbody><tr><td>bootstrap 样本的用法</td><td>全部用来平均</td><td>全部用来挑选，只取最好那个</td></tr><tr><td>输出</td><td>复合模型（不再是原来的模型类）</td><td>单个原模型</td></tr><tr><td>可解释性</td><td>差</td><td>好</td></tr><tr><td>方差</td><td>大幅下降</td><td>不一定下降（只取一个）</td></tr><tr><td>适用</td><td>拟合法不稳定（树）</td><td>拟合法容易卡在糟糕的局部解</td></tr></tbody></table></div>
+<div class="tscroll-x"><table class="fx"><thead><tr><th scope="col"></th><th scope="col">Bagging (8.51)</th><th scope="col">Bumping (8.60)</th></tr></thead><tbody><tr><td>bootstrap 样本的用法</td><td>全部用来平均</td><td>全部用来挑选，只取最好那个</td></tr><tr><td>输出</td><td>复合模型（不再是原来的模型类）</td><td>单个原模型</td></tr><tr><td>可解释性</td><td>差</td><td>好</td></tr><tr><td>方差</td><td>大幅下降</td><td>不一定下降（只取一个）</td></tr><tr><td>适用</td><td>拟合法不稳定（树）</td><td>拟合法容易卡在糟糕的局部解</td></tr></tbody></table></div>
 <p><strong>为什么 bumping 对 CART 在 XOR 上的问题有效而 bagging 无效</strong>：bagging 只能把「单次随机顶层切分」的期望学出来——而单次切分族里<strong>根本没有</strong>能分开对角边界的那一刀（无论沿 $x_1$ 还是 $x_2$ 切都只能切出一条轴平行线）。bumping 则只需要<strong>一次</strong>运气好的抽样，就直接拿到了接近最优的树。<strong>平均一个不含正确答案的模型族，永远得不到正确答案；挑选则可以碰运气碰对。</strong></p>
 <p><a class="src" href="../esl/ch08-model-inference-and-averaging.html#s-8-9">原文 §8.9</a></p>
 <hr>

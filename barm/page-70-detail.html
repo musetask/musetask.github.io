@@ -63,7 +63,7 @@ D_{\text{KL}}(P\|Q) = \sum_v P(v)\log\frac{P(v)}{Q(v)} = -\sum_v P(v)\log\frac{Q
 
 <div class="tw">
 <table>
-<thead><tr><th>性质</th><th>数学</th><th>含义</th></tr></thead>
+<thead><tr><th scope="col">性质</th><th scope="col">数学</th><th scope="col">含义</th></tr></thead>
 <tbody>
 <tr><td>非负</td><td>\(D_{\text{KL}}(P\|Q) \ge 0\)，等号当且仅当 \(P = Q\)</td><td>可以用来做惩罚项</td></tr>
 <tr><td><b>不对称</b></td><td>\(D_{\text{KL}}(P\|Q) \neq D_{\text{KL}}(Q\|P)\)</td><td><b>方向有讲究</b>，见第三节</td></tr>
@@ -154,7 +154,7 @@ pg_loss = -(advantages.detach() * logps).mean()
 
 <div class="tw">
 <table>
-<thead><tr><th>你想度量的</th><td></td><th>应该用的差</th></tr></thead>
+<thead><tr><th scope="col">你想度量的</th><td></td><th scope="col">应该用的差</th></tr></thead>
 <tbody>
 <tr><td>当前策略 vs 旧采样策略</td><td>→</td><td><code>old_logps - new_logps</code></td></tr>
 <tr><td>当前策略 vs 固定参考策略</td><td>→</td><td><code>new_logps - ref_logps</code> ✅ 本书用这个</td></tr>
@@ -194,7 +194,7 @@ because the rollouts are sampled from the old policy, this simple sampled surrog
 
 <div class="tw">
 <table>
-<thead><tr><th>阶段</th><th>reward</th><th>advantage</th><th>PG 梯度</th><th>KL 梯度</th></tr></thead>
+<thead><tr><th scope="col">阶段</th><th scope="col">reward</th><th scope="col">advantage</th><th scope="col">PG 梯度</th><th scope="col">KL 梯度</th></tr></thead>
 <tbody>
 <tr><td>step &lt; 200</td><td>&gt; 0</td><td>非零</td><td><b>提供梯度</b></td><td>辅助</td></tr>
 <tr><td>step &gt; 200</td><td>= 0</td><td><b>= 0</b></td><td><b>无梯度</b></td><td><b>独大</b></td></tr>
@@ -247,7 +247,7 @@ On those fixed sampled tokens, minimizing the loss mainly pushes down the curren
 
 <div class="tw">
 <table>
-<thead><tr><th></th><th>精确的 KL-to-reference</th><th>本书的 sampled surrogate</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">精确的 KL-to-reference</th><th scope="col">本书的 sampled surrogate</th></tr></thead>
 <tbody>
 <tr><td>优化对象</td><td>整个 next-token 分布</td><td>仅已采样的 token</td></tr>
 <tr><td>reward 崩塌后</td><td>把分布<b>拉回参考</b>（恢复能力）</td><td>压低已采样 token，<b>熵升</b>（更糟）</td></tr>
@@ -276,7 +276,7 @@ uv run 7_6_plus_format_reward.py --steps <span class="tok-nu">500</span> --max_n
 <div class="tw">
 <table>
 <caption class="lbl">Ch7.3 的 15 条改进中与 KL 相关的部分</caption>
-<thead><tr><th>#</th><th>改进</th><th>来源</th><th>方向</th></tr></thead>
+<thead><tr><th scope="col">#</th><th scope="col">改进</th><th scope="col">来源</th><th scope="col">方向</th></tr></thead>
 <tbody>
 <tr><td>4</td><td>Omit the KL loss term</td><td>DAPO, Dr. GRPO</td><td><b>直接关掉</b>（数学任务）</td></tr>
 <tr><td>8</td><td>Tune the KL strength by domain</td><td>DeepSeek-V3.2</td><td>不同数据类型用不同 \(\beta\)，<b>数学任务 \(\beta = 0\)</b></td></tr>
@@ -290,7 +290,7 @@ uv run 7_6_plus_format_reward.py --steps <span class="tok-nu">500</span> --max_n
 
 <div class="tw">
 <table>
-<thead><tr><th></th><th>裁剪比率</th><th>KL 项</th><th>advantage 归一化</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">裁剪比率</th><th scope="col">KL 项</th><th scope="col">advantage 归一化</th></tr></thead>
 <tbody>
 <tr><td>参照对象</td><td>\(\pi_{\theta_{\text{old}}}\)<br>每轮更新</td><td>\(\pi_{\text{ref}}\)<br>训练初期固定</td><td>同组 rollout 均值</td></tr>
 <tr><td>约束什么</td><td>单步更新幅度</td><td>长期漂移</td><td>跨状态无差别漂移</td></tr>

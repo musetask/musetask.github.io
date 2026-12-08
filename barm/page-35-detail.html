@@ -82,7 +82,7 @@ I_{\text{sample}} \sim \text{Categorical}(\mathbf{p}) \quad(\text{随机，} \Pr
 
 <div class="tw">
 <table>
-<thead><tr><th>token</th><th>概率</th><th>1,000 次抽样的期望次数</th><th>标准差</th></tr></thead>
+<thead><tr><th scope="col">token</th><th scope="col">概率</th><th scope="col">1,000 次抽样的期望次数</th><th scope="col">标准差</th></tr></thead>
 <tbody>
 <tr><td>"Berlin"</td><td>0.70</td><td>700</td><td>14.5</td></tr>
 <tr><td>"Munich"</td><td>0.20</td><td>200</td><td>12.6</td></tr>
@@ -185,7 +185,7 @@ I = \arg\max_i \left(\frac{z_i}{T} + g_i\right)
 
 <div class="tw">
 <table>
-<thead><tr><th>行为</th><th>说明</th></tr></thead>
+<thead><tr><th scope="col">行为</th><th scope="col">说明</th></tr></thead>
 <tbody>
 <tr><td>输入要求</td><td>非负、<b>不需要</b>归一化到 1（内部自己会归一化）</td></tr>
 <tr><td><code>num_samples</code> &gt; 1</td><td><b>有放回</b>（with replacement）：<code>k</code> 个样本相互独立，都服从同一个 \(\mathbf{p}\)</td></tr>

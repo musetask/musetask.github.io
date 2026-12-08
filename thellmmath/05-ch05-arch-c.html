@@ -26,7 +26,7 @@
 
 <h2 id="toc-c">本页公式一览</h2>
 <table class="sym">
-<tr><th>编号</th><th>一句话</th><th>核心数学工具</th></tr>
+<tr><th scope="col">编号</th><th scope="col">一句话</th><th scope="col">核心数学工具</th></tr>
 <tr><td><a href="#eq-5-33">5.33</a></td><td>RoPE 每个子空间的波长 \(\lambda_i\)</td><td>周期 = \(2\pi\) / 角频率</td></tr>
 <tr><td><a href="#eq-5-34">5.34</a></td><td>ALiBi：注意力分数减去与距离成正比的偏置</td><td>softmax 平移不变性 → 几何衰减</td></tr>
 <tr><td><a href="#eq-5-35">5.35</a></td><td>MoE 门控：top-k 选择 + softmax 归一化</td><td>softmax 定义、掩码的 \(-\infty\) 极限</td></tr>
@@ -50,7 +50,7 @@
 
 <h2 id="symconv-c">本页符号约定</h2>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(t,\, i,\, j\)</td><td>序列位置索引、子空间索引</td><td>整数，\(i,j\in\{1,\dots,T\}\)，子空间 \(i\in\{1,\dots,H/2\}\)</td></tr>
 <tr><td>\(T_{\max},\,T'_{\max}\)</td><td>原始上下文窗口长度、扩展后的窗口长度</td><td>整数，\(T_{\max}&lt;T'_{\max}\)</td></tr>
 <tr><td>\(b\)</td><td>RoPE 的旋转基（base），如 \(10^4\)、\(10^8\)</td><td>标量，&gt;1</td></tr>
@@ -71,7 +71,7 @@
 <section class="fml" id="eq-5-33">
 <h2><span class="num">(5.33)</span>RoPE 子空间的波长<a class="anchor" href="#eq-5-33">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.2.4 节 Rotary position embedding（RoPE）　<a href="../thellm/11-5-model-architecture.html#5-2-4-position-encoding">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0088.png" alt="原书公式 5.33"><span class="cap">原书公式 5.33</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0088.png" width="774" height="65" alt="原书公式 5.33"><span class="cap">原书公式 5.33</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -80,7 +80,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\lambda_i\)</td><td>第 \(i\) 个子空间的波长：在这个子空间里转满 \(2\pi\) 所需的相对距离</td><td>标量，单位 token</td></tr>
 <tr><td>\(b\)</td><td>RoPE 的旋转基（base），LLaMA 用 \(b=10^4\)</td><td>标量，&gt;1</td></tr>
 <tr><td>\(i\)</td><td>子空间编号，共 \(H/2\) 个</td><td>整数 \(1\le i\le H/2\)</td></tr>
@@ -110,7 +110,7 @@
 <section class="fml" id="eq-5-34">
 <h2><span class="num">(5.34)</span>ALiBi：与距离成正比的注意力偏置<a class="anchor" href="#eq-5-34">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.2.4 节 ALiBi position encoding　<a href="../thellm/11-5-model-architecture.html#5-2-4-position-encoding">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0089.png" alt="原书公式 5.34"><span class="cap">原书公式 5.34</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0089.png" width="812" height="70" alt="原书公式 5.34"><span class="cap">原书公式 5.34</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -122,7 +122,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(A_{ij}\)</td><td>加了 ALiBi 偏置<b>之后</b>、进 softmax <b>之前</b>的注意力分数</td><td>标量</td></tr>
 <tr><td>\(x_i,x_j\)</td><td>第 \(i\)、第 \(j\) 个 token 的输入表示（多头时省略 head 下标）</td><td>\(\mathbb{R}^{1\times H}\)</td></tr>
 <tr><td>\(W^Q,W^K\)</td><td>query / key 投影矩阵</td><td>\(\mathbb{R}^{H\times H}\)</td></tr>
@@ -154,7 +154,7 @@
 <section class="fml" id="eq-5-35">
 <h2><span class="num">(5.35)</span>MoE 门控：top-k 选择与 softmax 归一化<a class="anchor" href="#eq-5-35">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.2.6 节 Mixture of Experts Model　<a href="../thellm/11-5-model-architecture.html#5-2-6-mixture-of-experts-model">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0095.png" alt="原书公式 5.35"><span class="cap">原书公式 5.35</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0095.png" width="822" height="56" alt="原书公式 5.35"><span class="cap">原书公式 5.35</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -166,7 +166,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(G(\cdot)\)</td><td>门控/路由网络，输出长度为 \(N\) 的权重向量</td><td>\(\mathbb{R}^{N}\to[0,1]^N\)</td></tr>
 <tr><td>\(x_t\)</td><td>第 \(t\) 个 token 的输入表示</td><td>\(\mathbb{R}^{1\times H}\)</td></tr>
 <tr><td>\(W^G\)</td><td>门控线性层权重</td><td>\(\mathbb{R}^{H\times N}\)</td></tr>
@@ -202,7 +202,7 @@
 <section class="fml" id="eq-5-36">
 <h2><span class="num">(5.36)</span>MoE 输出：被选专家输出的凸组合<a class="anchor" href="#eq-5-36">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.2.6 节 Mixture of Experts Model　<a href="../thellm/11-5-model-architecture.html#5-2-6-mixture-of-experts-model">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0096.png" alt="原书公式 5.36"><span class="cap">原书公式 5.36</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0096.png" width="881" height="118" alt="原书公式 5.36"><span class="cap">原书公式 5.36</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -214,7 +214,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(o_t\)</td><td>MoE 层的输出</td><td>\(\mathbb{R}^{1\times H}\)</td></tr>
 <tr><td>\(E_i\)</td><td>第 \(i\) 个专家，一个 FFN 模块</td><td>\(\mathbb{R}^{H}\to\mathbb{R}^{H}\)，参数量 \(E\)</td></tr>
 <tr><td>\(\alpha\)</td><td>辅助损失权重（平衡损失 vs 主任务损失的权衡）</td><td>标量，无量纲，典型 0.01</td></tr>
@@ -288,7 +288,7 @@ E=3\times4096\times14336\approx1.76\times10^{8}\ (\text{每专家}),\quad \text{
 <section class="fml" id="eq-5-37">
 <h2><span class="num">(5.37)</span>RoPE 旋转角 = 相对距离 × 旋转基<a class="anchor" href="#eq-5-37">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.4.1 节 Scaling Positional Encodings　<a href="../thellm/11-5-model-architecture.html#5-4-1-scaling-positional-encodings">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0099.png" alt="原书公式 5.37"><span class="cap">原书公式 5.37</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0099.png" width="694" height="50" alt="原书公式 5.37"><span class="cap">原书公式 5.37</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -297,7 +297,7 @@ E=3\times4096\times14336\approx1.76\times10^{8}\ (\text{每专家}),\quad \text{
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(f(t,i)\)</td><td>第 \(i\) 个子空间上、相对位置为 \(t\) 时的旋转角（弧度）</td><td>标量，弧度</td></tr>
 <tr><td>\(t\)</td><td>相对位置（通常是 key 位置减 query 位置，\(t=j-i\)）</td><td>整数，单位 token</td></tr>
 <tr><td>\(i\)</td><td>子空间编号，\(1\le i\le H/2\)</td><td>整数</td></tr>
@@ -347,7 +347,7 @@ f(t,i)=\underbrace{t}_{\text{距离}}\cdot\underbrace{\theta_i}_{\text{步长}} 
 <section class="fml" id="eq-5-38">
 <h2><span class="num">(5.38)</span>外推方法的统一形式：\(f(t,i)=g(t)\,h(i)\)<a class="anchor" href="#eq-5-38">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.4.1 节 Scaling Positional Encodings　<a href="../thellm/11-5-model-architecture.html#5-4-1-scaling-positional-encodings">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0100.png" alt="原书公式 5.38"><span class="cap">原书公式 5.38</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0100.png" width="726" height="47" alt="原书公式 5.38"><span class="cap">原书公式 5.38</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -356,7 +356,7 @@ f(t,i)=\underbrace{t}_{\text{距离}}\cdot\underbrace{\theta_i}_{\text{步长}} 
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(g\)</td><td><b>距离修正函数</b>（distance modification）：改"走多远"</td><td>\(\mathbb{Z}_{\ge0}\to\mathbb{R}_{\ge0}\)，\(g(0)=0\)，要求<b>单调不减</b></td></tr>
 <tr><td>\(h\)</td><td><b>旋转基修正函数</b>（rotation base modification）：改"每步转多少"</td><td>\(\{1,\dots,H/2\}\to\mathbb{R}_{\ge0}\)</td></tr>
 <tr><td>\(t,i\)</td><td>相对距离、子空间编号</td><td>整数</td></tr>
@@ -390,7 +390,7 @@ f(t,i)=\underbrace{t}_{\text{距离}}\cdot\underbrace{\theta_i}_{\text{步长}} 
 <section class="fml" id="eq-5-39">
 <h2><span class="num">(5.39)</span>位置插值（Position Interpolation, PI）<a class="anchor" href="#eq-5-39">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.4.1 节 Scaling Positional Encodings · Position interpolation　<a href="../thellm/11-5-model-architecture.html#5-4-1-scaling-positional-encodings">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0101.png" alt="原书公式 5.39"><span class="cap">原书公式 5.39</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0101.png" width="702" height="68" alt="原书公式 5.39"><span class="cap">原书公式 5.39</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -399,7 +399,7 @@ f(t,i)=\underbrace{t}_{\text{距离}}\cdot\underbrace{\theta_i}_{\text{步长}} 
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(T_{\max}\)</td><td>原始（训练时）上下文窗口长度</td><td>整数 token</td></tr>
 <tr><td>\(T'_{\max}\)</td><td>目标（扩展后）上下文窗口长度，&gt;\(T_{\max}\)</td><td>整数 token</td></tr>
 <tr><td>\(g(t)\)</td><td>送进 RoPE 的"压缩后"位置索引</td><td>token，可为小数</td></tr>
@@ -433,7 +433,7 @@ c\,T'_{\max}=T_{\max}\;\Longrightarrow\;c=\frac{T_{\max}}{T'_{\max}}=\frac{1}{s}
 <section class="fml" id="eq-5-40">
 <h2><span class="num">(5.40)</span>位置截断：ReRoPE 与 LeakyReRoPE<a class="anchor" href="#eq-5-40">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.4.1 节 Scaling Positional Encodings · Position truncation　<a href="../thellm/11-5-model-architecture.html#5-4-1-scaling-positional-encodings">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0104.png" alt="原书公式 5.40"><span class="cap">原书公式 5.40（cases 环境，第一分支 \(t\) 与第二分支 \(w\)）</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0104.png" width="999" height="53" alt="原书公式 5.40"><span class="cap">原书公式 5.40（cases 环境，第一分支 \(t\) 与第二分支 \(w\)）</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -442,7 +442,7 @@ c\,T'_{\max}=T_{\max}\;\Longrightarrow\;c=\frac{T_{\max}}{T'_{\max}}=\frac{1}{s}
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(w\)</td><td>阈值（近端保真长度），\(w\le T_{\max}\)</td><td>整数 token</td></tr>
 <tr><td>\(t\)</td><td>相对距离</td><td>整数 token</td></tr>
 <tr><td>\(T_{\max},T'_{\max}\)</td><td>原窗口 / 扩展窗口长度</td><td>整数 token</td></tr>
@@ -471,7 +471,7 @@ w+\lambda_{\mathrm{leak}}(T'_{\max}-w)=T_{\max}\;\Longrightarrow\;\lambda_{\math
 <section class="fml" id="eq-5-41">
 <h2><span class="num">(5.41)</span>旋转基方法必须满足的约束不等式<a class="anchor" href="#eq-5-41">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.4.1 节 Scaling Positional Encodings · Rotation Base Modification　<a href="../thellm/11-5-model-architecture.html#5-4-1-scaling-positional-encodings">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0106.png" alt="原书公式 5.41"><span class="cap">原书公式 5.41</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0106.png" width="828" height="54" alt="原书公式 5.41"><span class="cap">原书公式 5.41</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -480,7 +480,7 @@ w+\lambda_{\mathrm{leak}}(T'_{\max}-w)=T_{\max}\;\Longrightarrow\;\lambda_{\math
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(T'_{\max}\)</td><td>扩展后的最长相对距离</td><td>整数 token</td></tr>
 <tr><td>\(T_{\max}\)</td><td>训练时的最长相对距离</td><td>整数 token</td></tr>
 <tr><td>\(h(i)\)</td><td>修正后的旋转基</td><td>标量，弧度/token</td></tr>
@@ -507,7 +507,7 @@ T'_{\max}h(i)\le T_{\max}\theta_i\;\Longleftrightarrow\;h(i)\le\frac{T_{\max}}{T
 <section class="fml" id="eq-5-42">
 <h2><span class="num">(5.42)</span>旋转基调整：\(h(i)=(\alpha b)^{-(i-1)/H}\)<a class="anchor" href="#eq-5-42">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.4.1 节 Scaling Positional Encodings · Base adjustment　<a href="../thellm/11-5-model-architecture.html#5-4-1-scaling-positional-encodings">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0107.png" alt="原书公式 5.42"><span class="cap">原书公式 5.42</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0107.png" width="742" height="54" alt="原书公式 5.42"><span class="cap">原书公式 5.42</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -516,7 +516,7 @@ T'_{\max}h(i)\le T_{\max}\theta_i\;\Longleftrightarrow\;h(i)\le\frac{T_{\max}}{T
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\alpha\)</td><td>基放大倍数，\(\alpha\ge1\)（NTK-RoPE 取 \(\alpha=s^{H/(H-2)}\)）</td><td>标量，≥1</td></tr>
 <tr><td>\(b\)</td><td>原始旋转基</td><td>标量，&gt;1</td></tr>
 <tr><td>\(i\)</td><td>子空间编号 \(1\le i\le H/2\)</td><td>整数</td></tr>
@@ -557,7 +557,7 @@ T'_{\max}h(i)\le T_{\max}\theta_i\;\Longleftrightarrow\;h(i)\le\frac{T_{\max}}{T
 <section class="fml" id="eq-5-43">
 <h2><span class="num">(5.43)</span>旋转基截断（Rotation base truncation）<a class="anchor" href="#eq-5-43">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.4.1 节 Scaling Positional Encodings · Rotation basis truncation　<a href="../thellm/11-5-model-architecture.html#5-4-1-scaling-positional-encodings">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0109.png" alt="原书公式 5.43（cases 环境，中间分支 \(\beta\)）"><span class="cap">原书公式 5.43</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0109.png" width="788" height="56" alt="原书公式 5.43（cases 环境，中间分支 \(\beta\)）"><span class="cap">原书公式 5.43</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -566,7 +566,7 @@ T'_{\max}h(i)\le T_{\max}\theta_i\;\Longleftrightarrow\;h(i)\le\frac{T_{\max}}{T
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\theta_i\)</td><td>原始旋转基（用来和两个阈值比大小）</td><td>标量，\(\theta_i=b^{-2(i-1)/H}\)</td></tr>
 <tr><td>\(c\)</td><td>上阈值：\(\theta_i\) <b>大于</b>它就<b>不动</b></td><td>标量，小正数</td></tr>
 <tr><td>\(a\)</td><td>下阈值：\(\theta_i\) <b>小于</b>它就<b>置零</b></td><td>标量，小正数，\(a&lt;c\)</td></tr>
@@ -596,7 +596,7 @@ T'_{\max}h(i)\le T_{\max}\theta_i\;\Longleftrightarrow\;h(i)\le\frac{T_{\max}}{T
 <section class="fml" id="eq-5-44">
 <h2><span class="num">(5.44)</span>离散状态空间模型的递推：状态更新与读出<a class="anchor" href="#eq-5-44">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.5.1 节 Parameterized State Space Model　<a href="../thellm/11-5-model-architecture.html#5-5-1-parameterized-state-space-model">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0114.png" alt="原书公式 5.44"><span class="cap">原书公式 5.44</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0114.png" width="762" height="77" alt="原书公式 5.44"><span class="cap">原书公式 5.44</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -608,7 +608,7 @@ T'_{\max}h(i)\le T_{\max}\theta_i\;\Longleftrightarrow\;h(i)\le\frac{T_{\max}}{T
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(S_t\)</td><td>第 \(t\) 步的隐状态；<b>每个 head 一份</b>（这就是 SSM 的"多通道"）</td><td>\(\mathbb{R}^{H\times n\times1}\)</td></tr>
 <tr><td>\(A\)</td><td>状态转移矩阵（state transition），可训练</td><td>\(\mathbb{R}^{H\times n\times n}\)</td></tr>
 <tr><td>\(B\)</td><td>输入投影矩阵（把 \(x_t\) 抬到状态空间）</td><td>\(\mathbb{R}^{H\times n\times1}\)</td></tr>
@@ -645,7 +645,7 @@ S_t=e^{\Delta A}S_{t-1}+\underbrace{A^{-1}(e^{\Delta A}-I)B}_{\textstyle \bar B}
 <section class="fml" id="eq-5-45">
 <h2><span class="num">(5.45)</span>把递推展开成因果卷积和<a class="anchor" href="#eq-5-45">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.5.1 节 Parameterized State Space Model　<a href="../thellm/11-5-model-architecture.html#5-5-1-parameterized-state-space-model">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0116.png" alt="原书公式 5.45"><span class="cap">原书公式 5.45</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0116.png" width="1069" height="171" alt="原书公式 5.45"><span class="cap">原书公式 5.45</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -654,7 +654,7 @@ S_t=e^{\Delta A}S_{t-1}+\underbrace{A^{-1}(e^{\Delta A}-I)B}_{\textstyle \bar B}
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(A^{t-i}\)</td><td>矩阵幂：\(A\) 连乘 \(t-i\) 次，\(A^0=I\)</td><td>\(\mathbb{R}^{H\times n\times n}\)</td></tr>
 <tr><td>\(C\otimes A^{t-i}\otimes B\)</td><td>从"第 \(i\) 个输入"到"第 \(t\) 个输出"的<b>传递函数</b></td><td>\(\mathbb{R}^{H\times1\times1}\)</td></tr>
 <tr><td>\(y_t\)</td><td>输出，<b>只依赖 \(x_1,\dots,x_t\)</b>（因果）</td><td>\(\mathbb{R}^{H\times1\times1}\)</td></tr>
@@ -696,7 +696,7 @@ y_t=C\otimes A\otimes y_{t-1}+C\otimes B\otimes x_t
 <section class="fml" id="eq-5-46">
 <h2><span class="num">(5.46)</span>SSM 视角下的卷积核与 \(y=x*K\)<a class="anchor" href="#eq-5-46">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.5.1 节 Parameterized State Space Model　<a href="../thellm/11-5-model-architecture.html#5-5-1-parameterized-state-space-model">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0117.png" alt="原书公式 5.46"><span class="cap">原书公式 5.46</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0117.png" width="924" height="91" alt="原书公式 5.46"><span class="cap">原书公式 5.46</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -708,7 +708,7 @@ y_t=C\otimes A\otimes y_{t-1}+C\otimes B\otimes x_t
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(K\)</td><td>SSM 的<b>等效卷积核</b>（冲激响应）</td><td>长度 \(L\) 的序列，每项 \(\in\mathbb{R}^{H\times1\times1}\)</td></tr>
 <tr><td>\(K_k\)</td><td>核的第 \(k\) 项（对应滞后 \(k-1\) 步）</td><td>标量（每 head 一个）</td></tr>
 <tr><td>\(*\)</td><td>卷积运算（causal convolution）</td><td>—</td></tr>
@@ -762,7 +762,7 @@ O\bigl(LH\log L+LHn^{2}+LH^{2}\bigr)
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{h}(t)\)</td><td>连续时间隐状态</td><td>\(\mathbb{R}^{n\times1}\)</td></tr>
 <tr><td>\(A,B,C\)</td><td>连续时间系统矩阵</td><td>\(A\in\mathbb{R}^{n\times n}\)，\(B\in\mathbb{R}^{n\times1}\)，\(C\in\mathbb{R}^{1\times n}\)</td></tr>
 <tr><td>\(x(t)\)</td><td>连续输入</td><td>标量或 \(\mathbb{R}^{d\times1}\)</td></tr>
@@ -820,7 +820,7 @@ e^{-At}\mathbf{h}(t)-\mathbf{h}(0)=\int_0^t e^{-A\tau}B\,x(\tau)\,\mathrm{d}\tau
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\Delta\)</td><td>离散化步长（= 相邻 token 的时间间隔），常设为可学习标量</td><td>标量，&gt;0</td></tr>
 <tr><td>\(\bar A,\bar B\)</td><td>离散化后的状态转移、输入矩阵</td><td>\(\mathbb{R}^{n\times n}\)，\(\mathbb{R}^{n\times1}\)</td></tr>
 <tr><td>\(\lambda_r\)</td><td>\(A\) 的第 \(r\) 个特征值</td><td>复数，实践取 \(\mathrm{Re}\lambda_r&lt;0\)</td></tr>
@@ -877,7 +877,7 @@ O\bigl(LH\log L+LHn^{2}+LH^{2}\bigr),
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(h_k\)</td><td>第 \(k\) 步的状态（离散化后的 \(S\)）</td><td>\(\mathbb{R}^{n\times1}\)</td></tr>
 <tr><td>\(\bar A,\bar B\)</td><td>离散化后的转移 / 输入矩阵</td><td>\(\mathbb{R}^{n\times n}\)，\(\mathbb{R}^{n\times1}\)</td></tr>
 <tr><td>\((\bar A_k,b_k)\)</td><td>第 \(k\) 步的<b>仿射变换</b> \(z\mapsto\bar A_kz+b_k\)</td><td>—</td></tr>
@@ -930,7 +930,7 @@ h_L=\bar A_{[1..L]}h_0+b_{[1..L]},
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\Delta_t\)</td><td>第 \(t\) 步的<b>步长</b>（数据相关）：控制"这一步要把状态冲掉多少"</td><td>正标量</td></tr>
 <tr><td>\(B_t\)</td><td>第 \(t\) 步的输入投影（数据相关）：决定"往状态里写什么"</td><td>\(\mathbb{R}^{n\times d}\)</td></tr>
 <tr><td>\(C_t\)</td><td>第 \(t\) 步的读出（数据相关）：决定"从状态里读什么"</td><td>\(\mathbb{R}^{d\times n}\)</td></tr>
@@ -984,7 +984,7 @@ y_t=\sum_{i\le t}C_t\,\bar A_t\bar A_{t-1}\cdots\bar A_{i+1}\,\Delta_iB_i\,x_i .
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{Q},\mathbf{K},\mathbf{V}\)</td><td>query / key / value 矩阵</td><td>\(\mathbb{R}^{T\times d}\)</td></tr>
 <tr><td>\(\mathbf{S}=\tfrac{QK^{\top}}{\sqrt d}\)</td><td>注意力分数矩阵</td><td>\(\mathbb{R}^{T\times T}\)</td></tr>
 <tr><td>\(m\)</td><td>已处理部分的<b>运行最大值</b>（running max），softmax 的数值稳定锚点</td><td>标量（逐行）</td></tr>
@@ -1049,8 +1049,8 @@ O=\frac{1}{\ell'}\tilde{O}'=\frac{e^{m-m'}\tilde{O}+\sum_je^{S_{2,j}-m'}V_{2,j}}
 <nav class="chapnav" aria-label="上下页导航"><div class="chapnav-inner">
 <a class="" href="04-ch05-arch-b.html"><span class="lbl">上一章</span><span class="nm">Chapter 5 · 2/3　第 5 章 · 模型架构（2/3）</span></a><a class="next" href="06-ch06-pt-a.html"><span class="lbl">下一章</span><span class="nm">Chapter 6 · 1/2　第 6 章 · 预训练（1/2）</span></a>
 </div></nav>
-<script src="../assets/katex/katex.min.js"></script>
-<script src="../assets/katex/auto-render.min.js"></script>
-<script src="app.js"></script>
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>

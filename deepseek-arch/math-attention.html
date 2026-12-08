@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <title>注意力机制的数学：MHA → MLA · DeepSeek 架构演进</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f8f'/%3E%3Cpath d='M9 8h9a4.5 4.5 0 0 1 0 9H9zm0 9h9a4.5 4.5 0 0 1 0 9H9z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -114,7 +115,7 @@ k_{t,i} = c_t^{KV} W_{UK,i},\;\; v_{t,i} = c_t^{KV} W_{UV,i}
 <h2 class="deriv" id="s-mhc">六、mHC：残差从单车道变四车道</h2>
 <p>经典残差 \(y = x + F(x)\) 只是朴素相加。mHC（Manifold-Constrained Hyper-Connections）给每个 token 维护 \(n_s=4\) 条并行残差流，<b>并且用两组不同的约束分别管"读入"和"写出"</b>——这是常被简化掉、但决定成败的细节。</p>
 <figure>
-<img src="assets/img/z-mhc-dataflow.png" alt="mHC 数据流细节：pre 输入混合、post 输出注入、comb 残差混合三组系数及其公式">
+<img src="assets/img/z-mhc-dataflow.png" width="1006" height="422" alt="mHC 数据流细节：pre 输入混合、post 输出注入、comb 残差混合三组系数及其公式">
 <figcaption>mHC 的完整数据流。把四条流展平后（\(z=\mathrm{vec}(X_l)\in\mathbb{R}^{20480}\)，即 \(4\times5120\)）投影出一个<b>逐 token 的标量</b> \(m=Wz/r\)（\(W\in\mathbb{R}^{24\times20480}\)，24 = 4+4+16），再分三路生成三组系数——<b>注意它们的约束方式完全不同</b>。出处：zartbot 1.2 节</figcaption>
 </figure>
 <div class="derivation">
@@ -146,7 +147,7 @@ X_{l+1}=C_l\,Y_l+B_l\,X_l
 </div>
 <p>而输入侧用 sigmoid 而非双随机，是因为它的职责不同：<code>pre</code> 系数决定"读入时四条流各占多少"，允许一定的放大以补偿子层输出的尺度；<code>post</code> 系数 \(C_l\in(0,2)\) 同理。<b>约束只加在真正会造成层间失稳的那一环</b>。</p>
 <figure>
-<img src="assets/img/z-mhc-single-pass-compare.png" alt="mHC 原始版与 Single-Pass 版的逐层数据流对比">
+<img src="assets/img/z-mhc-single-pass-compare.png" width="1392" height="1837" alt="mHC 原始版与 Single-Pass 版的逐层数据流对比">
 <figcaption>Single-Pass 的改造：<b>用上一个子层已经算好的 pre 系数 \(A_{2r-1}\) 来算本层的输入混合</b>，从而解除"本层系数依赖本层输入、又要把输入喂给下一个系数计算"的循环依赖（图中橙色标注的 "Wait for full reduction"）。代价是本层进入下一个 block 时要同时携带 \((X_{2r+2},A_{2r+1})\)。好处是能 kernel fusion、少一轮显存读写。出处：zartbot 1.2 节</figcaption>
 </figure>
 

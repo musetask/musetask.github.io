@@ -172,7 +172,7 @@ $$
 <p><strong>结果</strong> 只有对<strong>至少一个类</strong>满足 $d_{kj}^{\prime}\ne0$ 的基因参与分类，绝大多数基因被丢掉。SRBCT 数据里 2308 个基因只剩 43 个（图 18.3 的热图），$\Delta$ 在一段很宽的范围内都能给出 0 个测试错误（图 18.4 上图；不收缩时错 5/20）。注意 Fan and Fan (2008) 从理论上证明了：在 $p\gg N$ 的对角 LDA 里<strong>必须</strong>做某种形式的变量选择，否则误差会随 $p$ 发散。</p>
 <h2 id="s-18-3" class="anchored"><span class="num">18.3</span> 带二次正则化的线性分类器</h2>
 <p>这一节换成另一组数据：144 个病人、14 种癌症类型、16063 个基因，另有 54 个测试病人。每位病人的数据先标准化到均值 0、方差 1。下表是八种方法的比较（$\lambda$ 由交叉验证选）：</p>
-<div class="tscroll-x"><table class="fx"><thead><tr><th>方法</th><th>CV 错分（SE）</th><th>测试错分</th><th>用的基因数</th></tr></thead><tbody><tr><td>最近收缩质心</td><td>35 (5.0)</td><td>17</td><td>6 520</td></tr><tr><td>$L_2$ 惩罚判别分析</td><td>25 (4.1)</td><td>12</td><td>16 063</td></tr><tr><td>支持向量分类器</td><td>26 (4.2)</td><td>14</td><td>16 063</td></tr><tr><td>lasso 回归（one vs all）</td><td>30.7 (1.8)</td><td>12.5</td><td>1 429</td></tr><tr><td>$k$ 近邻</td><td>41 (4.6)</td><td>26</td><td>16 063</td></tr><tr><td>$L_2$ 惩罚多项逻辑回归</td><td>26 (4.2)</td><td>15</td><td>16 063</td></tr><tr><td>$L_1$ 惩罚多项逻辑回归</td><td>17 (2.8)</td><td>13</td><td>269</td></tr><tr><td>elastic net 惩罚多项回归</td><td>22 (3.7)</td><td>11.8</td><td>384</td></tr></tbody></table></div>
+<div class="tscroll-x"><table class="fx"><thead><tr><th scope="col">方法</th><th scope="col">CV 错分（SE）</th><th scope="col">测试错分</th><th scope="col">用的基因数</th></tr></thead><tbody><tr><td>最近收缩质心</td><td>35 (5.0)</td><td>17</td><td>6 520</td></tr><tr><td>$L_2$ 惩罚判别分析</td><td>25 (4.1)</td><td>12</td><td>16 063</td></tr><tr><td>支持向量分类器</td><td>26 (4.2)</td><td>14</td><td>16 063</td></tr><tr><td>lasso 回归（one vs all）</td><td>30.7 (1.8)</td><td>12.5</td><td>1 429</td></tr><tr><td>$k$ 近邻</td><td>41 (4.6)</td><td>26</td><td>16 063</td></tr><tr><td>$L_2$ 惩罚多项逻辑回归</td><td>26 (4.2)</td><td>15</td><td>16 063</td></tr><tr><td>$L_1$ 惩罚多项逻辑回归</td><td>17 (2.8)</td><td>13</td><td>269</td></tr><tr><td>elastic net 惩罚多项回归</td><td>22 (3.7)</td><td>11.8</td><td>384</td></tr></tbody></table></div>
 <p><a class="src" href="../esl/ch18-high-dimensional-problems-p-n.html#s-18-3">原文 §18.3</a></p>
 <p>表里最刺眼的一点：方法 2、3、6（三种二次正则化方法）<strong>用了全部 16063 个基因</strong>，而 $N=144$。这是 $L_2$ 惩罚的本质——它只缩小系数，不把任何系数压到 0。</p>
 <h3 id="s-18-3-1" class="anchored"><span class="num">18.3.1</span> 正则化判别分析 (RDA)</h3>
@@ -430,7 +430,7 @@ $$
 <p>蛋白质质谱用来分析血液里的蛋白质，可用于诊断疾病。样本 $i$ 观测到许多飞行时间 $t_j$ 上的强度 $x_{ij}$；飞行时间与蛋白质的质荷比 $m/z$ 有已知关系，所以谱图上某个 $t_j$ 处出现一个峰，就说明存在有对应质量与电荷的蛋白质。</p>
 <p><a class="src" href="../esl/ch18-high-dimensional-problems-p-n.html#s-18-4-1">原文 §18.4.1</a></p>
 <p>数据取自 Adam et al. (2003)：健康人与前列腺癌患者的平均谱（图 18.7）。总共 16898 个 $m/z$ 取值点，范围 2000 到 40000；完整数据集有 157 个健康人与 167 个癌症病人，目标是找出区分两组的 $m/z$ 点。这是一个<strong>函数型数据</strong>的例子：预测变量可以看作 $m/z$ 的函数。数据先标准化（基线扣除与归一化），并限制在 $m/z$ 2000–40000 之间，然后同时用 NSC 与 lasso 回归：</p>
-<div class="tscroll-x"><table class="fx"><thead><tr><th>方法</th><th>测试错分 / 108</th><th>用的点数</th></tr></thead><tbody><tr><td>最近收缩质心</td><td>34</td><td>459</td></tr><tr><td>lasso</td><td>22</td><td>113</td></tr><tr><td>lasso on peaks</td><td>28</td><td>35</td></tr></tbody></table></div>
+<div class="tscroll-x"><table class="fx"><thead><tr><th scope="col">方法</th><th scope="col">测试错分 / 108</th><th scope="col">用的点数</th></tr></thead><tbody><tr><td>最近收缩质心</td><td>34</td><td>459</td></tr><tr><td>lasso</td><td>22</td><td>113</td></tr><tr><td>lasso on peaks</td><td>28</td><td>35</td></tr></tbody></table></div>
 <p><strong>结果</strong> 拟合得更紧的 lasso 测试错分明显更低（22 对 34），但<strong>可能不给科学上有用的解</strong>：理想的质谱应把样本分解成其组成蛋白质，这些蛋白质应表现为谱图上的峰。lasso 不对峰做任何特殊处理，所以不难理解只有一部分非零权重落在峰附近。另外，同一蛋白质在不同谱图上的峰可能落在略有不同的 $m/z$ 值上，要识别公共峰就需要样本间的 $m/z$ <strong>扭曲对齐（warping）</strong>。</p>
 <p>原文的补救办法：先用标准峰提取算法对每条谱提峰，217 条训练谱共得 5178 个峰；把峰的<strong>位置</strong>沿 $\log(m/z)$ 轴做层次聚类，在高度 $\log(0.005)$ 处水平切树，对每个簇取峰位置平均，得到 728 个公共峰及其峰心。再判断每个公共峰在每条谱里是否存在、峰高多少（不存在则记 0），得到一个 $217\times728$ 的峰高矩阵，用它做 lasso 回归，测试谱同样按这 728 个峰打分。</p>
 <p><strong>结果</strong> 最后一行（lasso on peaks：28 个错分、35 个峰）不如直接对原始谱做 lasso，但对生物学家更有用：给出 35 个待研究的峰位置。反过来它也提示「峰与峰之间的位置差」可能含有判别信息，而第 2 行的 lasso 位置本身也值得进一步检查。</p>
@@ -563,7 +563,7 @@ $$
 $$
 </div><span class="tag">(18.28)</span></div>
 <div class="aside key"><p class="hd">结果</p><p>(18.28) 是本节的核心结论。逐项读它的三个加项：</p>
-<div class="tscroll-x"><table class="fx"><thead><tr><th>项</th><th>需要什么</th><th>出现次数</th></tr></thead><tbody><tr><td>$\langle x_0,x_0\rangle$</td><td>Gram 的 $(0,0)$ 元</td><td>1</td></tr><tr><td>$\langle x_0,x_i\rangle$</td><td>Gram 的第 0 行/列</td><td>$O(N)$</td></tr><tr><td>$\langle x_i,x_{i'}\rangle$</td><td>Gram 的方块</td><td>$O(N^2)$</td></tr></tbody></table></div>
+<div class="tscroll-x"><table class="fx"><thead><tr><th scope="col">项</th><th scope="col">需要什么</th><th scope="col">出现次数</th></tr></thead><tbody><tr><td>$\langle x_0,x_0\rangle$</td><td>Gram 的 $(0,0)$ 元</td><td>1</td></tr><tr><td>$\langle x_0,x_i\rangle$</td><td>Gram 的第 0 行/列</td><td>$O(N)$</td></tr><tr><td>$\langle x_i,x_{i'}\rangle$</td><td>Gram 的方块</td><td>$O(N^2)$</td></tr></tbody></table></div>
 <p><strong>没有一项含「第 $j$ 个变量」。</strong> 所以最近类中心分类、$K$-means（质心更新只需 Gram）、判别分析（§18.2 的对角 LDA 也可核化，见 Exercise 12.10）、带二次正则化的逻辑与多项式回归（§12.3.3）在 $p$ 任意大时都能算——总代价只是 $N\times N$ 的存储与 $O(N^2)$ 的运算。</p>
 <p>进一步，最近收缩质心（NSC，§18.2）<strong>不能</strong>这样算，因为它的阈值 $\hat\beta_j$ 是逐变量的量，必须访问 $x_{ij}$。</p></div>
 <div class="aside warn"><p class="hd">坑</p><p>(18.28) 印出的分组方式里，第一项 $\langle x_0,x_0\rangle$ 只出现一次，而后两项带系数 2（或等价地带上 $1/K$），这是把 $\sum_k$ 归一化成「类平均」时 $K$ 与 2 的归一化系数被吸收的结果。若要自己核对，只需检查上面的三行展开：三类项分别只依赖 Gram 的对角元、第 0 行、以及方块，任何归一化方式都不会引入新信息。</p>
@@ -617,7 +617,7 @@ $$
 <p><strong>问题：用配对方法能做词袋文本分类吗？效果差多少？</strong></p>
 <p>48 篇论文的摘要（Bradley Efron / Trevor Hastie 与 Rob Tibshirani / Jerome Friedman，各 16 篇），去掉引号、括号、特殊符号并全部转小写，删掉高频无信息词 <code>we</code>（否则会不公平地区分 HT 的摘要）。抽出全部 4492 个词，其中不重复词 $p=1310$，特征 $x_{ij}$ 是第 $j$ 个词在第 $i$ 篇摘要里出现的次数。这是标准的词袋表示——<strong>特征是存在的，而且就是词频向量</strong>，所以本例不涉及特征不可得，只涉及「用不用特征本身」。</p>
 <p>交叉验证结果（表 18.3，10 折）：</p>
-<div class="tscroll-x"><table class="fx"><thead><tr><th>方法</th><th>CV 误差 (SE)</th><th>是否需要原始 $X$</th></tr></thead><tbody><tr><td>最近收缩质心（NSC）</td><td>0.17 (0.05)</td><td>需要</td></tr><tr><td>SVM（线性核，无正则，ovo）</td><td>0.23 (0.06)</td><td>只需 Gram</td></tr><tr><td>最近 medoid</td><td>0.65 (0.07)</td><td>只需距离</td></tr><tr><td>1-NN</td><td>0.44 (0.07)</td><td>只需 Gram</td></tr><tr><td>最近类中心</td><td>0.29 (0.07)</td><td>只需 Gram</td></tr></tbody></table></div>
+<div class="tscroll-x"><table class="fx"><thead><tr><th scope="col">方法</th><th scope="col">CV 误差 (SE)</th><th scope="col">是否需要原始 $X$</th></tr></thead><tbody><tr><td>最近收缩质心（NSC）</td><td>0.17 (0.05)</td><td>需要</td></tr><tr><td>SVM（线性核，无正则，ovo）</td><td>0.23 (0.06)</td><td>只需 Gram</td></tr><tr><td>最近 medoid</td><td>0.65 (0.07)</td><td>只需距离</td></tr><tr><td>1-NN</td><td>0.44 (0.07)</td><td>只需 Gram</td></tr><tr><td>最近类中心</td><td>0.29 (0.07)</td><td>只需 Gram</td></tr></tbody></table></div>
 <div class="aside"><p class="hd">推导</p><p>NSC 与最近类中心的关系（这是本例的数学要点）。记 $s_j$ 为特征 $j$ 的类内合并标准差，$s_0$ 为 $s_1,\dots,s_p$ 的中位数。NSC 用</p>
 <div class="eq long"><div class="escroll">
 $$
@@ -659,7 +659,7 @@ $$
 <p>其中 $\mathcal{P}$ 是「通路」（真正相关的特征）集合，其余 $X_k\ (k\notin\mathcal{P})$ 与 $U$ 独立。误差 $\varepsilon$、$\varepsilon_j$ 均值为零且与各自模型中的其它随机变量独立。</p>
 <div class="aside key"><p class="hd">结果</p><p>(18.32)(18.33) 说的是：<strong>$Y$ 不直接依赖任何 $X_j$，它与所有 $X_j$（$j\in\mathcal P$）都是同一个潜在因子 $U$ 的函数</strong>。这是一个单成分因子模型（§14.7）的特例，$U$ 就是「细胞类型」的连续版本。</p>
 <p>这一步是整个方法的设计依据：既然目标是预测 $Y$，就先找出「能反映 $U$」的方向。算法 18.1 的三步因此各自有了一个明确的数学角色：</p>
-<div class="tscroll-x"><table class="fx"><thead><tr><th>算法步骤</th><th>对应的模型成分</th></tr></thead><tbody><tr><td>步骤 1：逐特征一元回归系数</td><td>估计集合 $\mathcal P$（平均而言只有 $\alpha_{1j}\ne0$ 时系数才非零）</td></tr><tr><td>步骤 2a：$X_{\mathcal P}$ 的第一主成分</td><td>估计潜在因子 $U$（$\varepsilon_j$ 等方差高斯时它是单因子模型的极大似然估计）</td></tr><tr><td>步骤 2b：回归</td><td>估计 (18.32) 中的 $\beta_1$</td></tr></tbody></table></div></div>
+<div class="tscroll-x"><table class="fx"><thead><tr><th scope="col">算法步骤</th><th scope="col">对应的模型成分</th></tr></thead><tbody><tr><td>步骤 1：逐特征一元回归系数</td><td>估计集合 $\mathcal P$（平均而言只有 $\alpha_{1j}\ne0$ 时系数才非零）</td></tr><tr><td>步骤 2a：$X_{\mathcal P}$ 的第一主成分</td><td>估计潜在因子 $U$（$\varepsilon_j$ 等方差高斯时它是单因子模型的极大似然估计）</td></tr><tr><td>步骤 2b：回归</td><td>估计 (18.32) 中的 $\beta_1$</td></tr></tbody></table></div></div>
 <h4 id="步骤-2-一元系数与监督投影-18-34-2" class="anchored">步骤 2：一元系数与监督投影 (18.34)</h4>
 <p>先把所有变量标准化（中心化、方差归一），记 $y\in\mathbb{R}^N$ 为中心化响应列，$x_j\in\mathbb{R}^N$ 为中心化的第 $j$ 个特征列。<strong>单个特征 $j$ 的 OLS 斜率</strong>可逐步算出：</p>
 <div class="eq long"><div class="escroll">
@@ -858,7 +858,7 @@ H_{0j}:\ \text{治疗对基因 }j\text{ 无作用}\qquad \text{对比}\qquad H_{
 $$
 </div><span class="tag">(18.42)</span></div>
 <p>逐个在水平 $\alpha$ 拒绝（$p_j&lt;\alpha$）时，第一类错误率就是 $\alpha$：$\Pr(A_j)=\alpha$，$A_j$ 是「$H_{0j}$ 被错误拒绝」的事件。</p>
-<div class="aside basis"><p class="hd">基础知识 · 两种总体误差率（表 18.5）</p><div class="tscroll-x"><table class="fx"><thead><tr><th></th><th>未显著</th><th>显著</th><th>合计</th></tr></thead><tbody><tr><td>$H_0$ 为真</td><td>$U$</td><td>$V$</td><td>$M_0$</td></tr><tr><td>$H_0$ 为假</td><td>$T$</td><td>$S$</td><td>$M_1$</td></tr><tr><td>合计</td><td>$M-R$</td><td>$R$</td><td>$M$</td></tr></tbody></table></div>
+<div class="aside basis"><p class="hd">基础知识 · 两种总体误差率（表 18.5）</p><div class="tscroll-x"><table class="fx"><thead><tr><th scope="col"></th><th scope="col">未显著</th><th scope="col">显著</th><th scope="col">合计</th></tr></thead><tbody><tr><td>$H_0$ 为真</td><td>$U$</td><td>$V$</td><td>$M_0$</td></tr><tr><td>$H_0$ 为假</td><td>$T$</td><td>$S$</td><td>$M_1$</td></tr><tr><td>合计</td><td>$M-R$</td><td>$R$</td><td>$M$</td></tr></tbody></table></div>
 <ul><li><strong>族系误差率</strong> $\mathrm{FWER}=\Pr(V\ge1)=\Pr\big(\cup_{j=1}^M A_j\big)$：至少犯一次错。</li><li>第一类错误率 $=\frac{E[V]}{M_0}$；第二类错误率 $=\frac{E[T]}{M_1}$；功效 $=1-\frac{E[T]}{M_1}$。</li></ul></div>
 <h4 id="fwer-在-m-大时为什么不可用-2" class="anchored">FWER 在 $M$ 大时为什么不可用</h4>
 <p>若 $M$ 个检验独立且各自水平 $\alpha$，由独立性（概率乘法）：</p>
@@ -1002,7 +1002,7 @@ $$
 \hat\pi_0(\lambda)=\frac{\#\{j:\ t_j&gt;q_\lambda\}}{M(1-\lambda)},\qquad \hat\pi_0=\min_{0\le\lambda&lt;1}\hat\pi_0(\lambda)
 $$
 </div></div><span>理由同上：$F(1-\lambda)\ge\pi_0\lambda$。检验的逻辑是<strong>若 $\hat\pi_0(\lambda)&gt;1$ 说明这个 $\lambda$ 太小（分母被低估），该 $\lambda$ 不可信</strong>；对 $t$ 这类对称统计量 $\lambda=0.5$ 附近最稳，所以 (18.19(c) 用四分位数。</span></li></ol></div>
-<div class="aside key"><p class="hd">结果 · 三条可操作的规则对照</p><div class="tscroll-x"><table class="fx"><thead><tr><th>规则</th><th>控制什么</th><th>阈值</th><th>$M=12625,\ \alpha=0.05$ 时</th></tr></thead><tbody><tr><td>Bonferroni</td><td>$\mathrm{FWER}\le\alpha$</td><td>$p&lt;\alpha/M$</td><td>阈值 $4\times10^{-6}$，零发现</td></tr><tr><td>BH</td><td>$\mathrm{FDR}\le\pi_0\alpha$</td><td>$p_{(j)}&lt;\alpha j/M$</td><td>沿斜线取交点</td></tr><tr><td>SAM</td><td>$\widehat{\mathrm{FDR}}$（可调）</td><td>$\lvert t_{(j)}-\tilde t_{(j)}\rvert&gt;\Delta$</td><td>$\Delta=0.71$ 时 11 个发现</td></tr></tbody></table></div></div>
+<div class="aside key"><p class="hd">结果 · 三条可操作的规则对照</p><div class="tscroll-x"><table class="fx"><thead><tr><th scope="col">规则</th><th scope="col">控制什么</th><th scope="col">阈值</th><th scope="col">$M=12625,\ \alpha=0.05$ 时</th></tr></thead><tbody><tr><td>Bonferroni</td><td>$\mathrm{FWER}\le\alpha$</td><td>$p&lt;\alpha/M$</td><td>阈值 $4\times10^{-6}$，零发现</td></tr><tr><td>BH</td><td>$\mathrm{FDR}\le\pi_0\alpha$</td><td>$p_{(j)}&lt;\alpha j/M$</td><td>沿斜线取交点</td></tr><tr><td>SAM</td><td>$\widehat{\mathrm{FDR}}$（可调）</td><td>$\lvert t_{(j)}-\tilde t_{(j)}\rvert&gt;\Delta$</td><td>$\Delta=0.71$ 时 11 个发现</td></tr></tbody></table></div></div>
 <h2 id="s-18-7-2" class="anchored"><span class="num">18.7.2</span> 非对称截断点与 SAM</h2>
 <p>BH 只用 $\lvert t_j\rvert$，即对 $t_j$ 与 $-t_j$ 用同一个阈值。但很多生物学实验里差异表达基因几乎全是单向的（上调），此时把阈值对称化会白白丢掉功效。原书的做法（SAM）是让阈值随位置变化，见 <a class="src" href="../esl/ch18-high-dimensional-problems-p-n.html#s-18-7-2">原文 §18.7.2</a>。</p>
 <h3 id="置换零分布与两条期望曲线-2" class="anchored">置换零分布与两条期望曲线</h3>

@@ -26,7 +26,7 @@
 
 <h2 id="toc-b">本页公式一览</h2>
 <table class="sym">
-<tr><th>编号</th><th>一句话</th><th>核心数学工具</th></tr>
+<tr><th scope="col">编号</th><th scope="col">一句话</th><th scope="col">核心数学工具</th></tr>
 <tr><td><a href="#eq-12-9">12.9</a></td><td>BLEU 的 n-gram 精确率（裁剪计数）</td><td>多重集计数、求和号交换</td></tr>
 <tr><td><a href="#eq-12-10">12.10</a></td><td>ROUGE-n：n-gram 召回率</td><td>多重集计数、\( |C|-n+1 \)</td></tr>
 <tr><td><a href="#eq-12-11">12.11</a></td><td>ROUGE-L：LCS 精确率 / 召回率 / 加权调和平均 F1</td><td>最长公共子序列、加权调和平均</td></tr>
@@ -38,7 +38,7 @@
 
 <h2 id="symconv">本页符号约定</h2>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>类型 / 取值</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">类型 / 取值</th></tr>
 <tr><td>\(C\)</td><td>候选文本（candidate，模型输出 / 机器翻译结果）</td><td>长度 \(|C|\) 个 token 的字符串</td></tr>
 <tr><td>\(R\)</td><td>参考文本（reference，人工标注的标准答案）</td><td>长度 \(|R|\) 个 token</td></tr>
 <tr><td>\(\mathcal R\)</td><td>参考文本的集合（机器翻译常有多条参考）</td><td>有限集合，\(|\mathcal R|\ge 1\)</td></tr>
@@ -101,7 +101,7 @@
 <section class="fml" id="eq-12-9">
 <h2><span class="num">(12.9)</span>BLEU 的 n-gram 精确率（裁剪计数）<a class="anchor" href="#eq-12-9">#</a></h2>
 <p class="where"><b>出处</b>第 12 章 12.1.1 节 Metrics for Conditional Text Generation → BLEU　<a href="../thellm/20-12-evaluation.html#12-1-1-common-evaluation-metrics">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0306.png" alt="原书公式 12.9"><span class="cap">原书公式 12.9</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0306.png" width="1069" height="108" alt="原书公式 12.9"><span class="cap">原书公式 12.9</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -111,7 +111,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>类型 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">类型 / 量纲</th></tr>
 <tr><td>\(p_n\)</td><td>\(n\)-gram 精确率（precision）</td><td>标量，\(\in[0,1]\)</td></tr>
 <tr><td>\(g\)</td><td>求和的哑变量，一个具体的 n-gram</td><td>长度 \(n\) 的 token 串</td></tr>
 <tr><td>\(\mathcal N_n(C)\)</td><td>\(C\) 中出现过的 n-gram 种类集合</td><td>集合，\(|\mathcal N_n(C)|\le |C|-n+1\)</td></tr>
@@ -138,7 +138,7 @@
 <section class="fml" id="eq-12-10">
 <h2><span class="num">(12.10)</span>ROUGE-n：n-gram 召回率<a class="anchor" href="#eq-12-10">#</a></h2>
 <p class="where"><b>出处</b>第 12 章 12.1.1 节 Metrics for Conditional Text Generation → ROUGE-n　<a href="../thellm/20-12-evaluation.html#12-1-1-common-evaluation-metrics">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0307.png" alt="原书公式 12.10"><span class="cap">原书公式 12.10</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0307.png" width="1072" height="109" alt="原书公式 12.10"><span class="cap">原书公式 12.10</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -147,7 +147,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>类型 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">类型 / 量纲</th></tr>
 <tr><td>\(\mathrm{ROUGE}\text{-}n\)</td><td>ROUGE-n 得分（= 该 n-gram 的召回率）</td><td>标量，\(\in[0,1]\)，越大越好</td></tr>
 <tr><td>\(\mathcal N_n(R)\)</td><td>参考文本中出现的 n-gram 种类集合</td><td>集合</td></tr>
 <tr><td>\(\mathrm{count}_C(g),\mathrm{count}_R(g)\)</td><td>\(g\) 在候选 / 参考中的出现次数</td><td>整数，\(\ge0\)</td></tr>
@@ -171,7 +171,7 @@
 <section class="fml" id="eq-12-11">
 <h2><span class="num">(12.11)</span>ROUGE-L：LCS 的精确率、召回率与加权调和平均 F1<a class="anchor" href="#eq-12-11">#</a></h2>
 <p class="where"><b>出处</b>第 12 章 12.1.1 节 Metrics for Conditional Text Generation → ROUGE-L　<a href="../thellm/20-12-evaluation.html#12-1-1-common-evaluation-metrics">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0308.png" alt="原书公式 12.11"><span class="cap">原书公式 12.11</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0308.png" width="867" height="272" alt="原书公式 12.11"><span class="cap">原书公式 12.11</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -184,7 +184,7 @@ F1&amp;=\frac{(1+\beta^{2})\cdot\mathrm{Precision}\cdot\mathrm{Recall}}{\beta^{2
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>类型 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">类型 / 量纲</th></tr>
 <tr><td>\(\mathrm{LCS}(C,R)\)</td><td>最长公共子序列的长度</td><td>整数，\(0\le \mathrm{LCS}\le\min(|C|,|R|)\)</td></tr>
 <tr><td>\(\mathrm{length}(X)\)</td><td>文本 \(X\) 的 token 数</td><td>整数 \(|X|\)，\(&gt;0\)</td></tr>
 <tr><td>\(\mathrm{Precision},\mathrm{Recall}\)</td><td>候选 / 参考侧的比例</td><td>标量，\(\in[0,1]\)</td></tr>
@@ -219,7 +219,7 @@ F1&amp;=\frac{(1+\beta^{2})\cdot\mathrm{Precision}\cdot\mathrm{Recall}}{\beta^{2
 <section class="fml" id="eq-12-12">
 <h2><span class="num">(12.12)</span>Pass@k 的组合计数无偏估计量<a class="anchor" href="#eq-12-12">#</a></h2>
 <p class="where"><b>出处</b>第 12 章 12.1.1 节 Metrics for Task Execution → Pass@k（HumanEval）　<a href="../thellm/20-12-evaluation.html#12-1-1-common-evaluation-metrics">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0309.png" alt="原书公式 12.12"><span class="cap">原书公式 12.12</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0309.png" width="774" height="114" alt="原书公式 12.12"><span class="cap">原书公式 12.12</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -228,7 +228,7 @@ F1&amp;=\frac{(1+\beta^{2})\cdot\mathrm{Precision}\cdot\mathrm{Recall}}{\beta^{2
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>类型 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">类型 / 量纲</th></tr>
 <tr><td>\(\mathrm{Pass}@k\)</td><td>从 \(k\) 个样本中<strong>至少一个</strong>通过测试的概率</td><td>\(\mathbb R\)，\(&gt;0\) 的概率值</td></tr>
 <tr><td>\(n\)</td><td>该题<strong>总共生成</strong>的样本数</td><td>整数，\(n\ge k\)</td></tr>
 <tr><td>\(c\)</td><td>其中<strong>通过测试</strong>的样本数</td><td>整数，\(0\le c\le n\)</td></tr>
@@ -260,7 +260,7 @@ F1&amp;=\frac{(1+\beta^{2})\cdot\mathrm{Precision}\cdot\mathrm{Recall}}{\beta^{2
 <section class="fml" id="eq-12-13">
 <h2><span class="num">(12.13)</span>Elo：模型 A 的期望胜率<a class="anchor" href="#eq-12-13">#</a></h2>
 <p class="where"><b>出处</b>第 12 章 12.1.1 节 Metrics for Preference Ranking → Elo rating　<a href="../thellm/20-12-evaluation.html#12-1-1-common-evaluation-metrics">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0311.png" alt="原书公式 12.13"><span class="cap">原书公式 12.13</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0311.png" width="730" height="100" alt="原书公式 12.13"><span class="cap">原书公式 12.13</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -269,7 +269,7 @@ F1&amp;=\frac{(1+\beta^{2})\cdot\mathrm{Precision}\cdot\mathrm{Recall}}{\beta^{2
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>类型 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">类型 / 量纲</th></tr>
 <tr><td>\(\mathbb{E}_A\)</td><td>本场对局中 A 的<strong>期望</strong>得分</td><td>概率，\(\in(0,1)\)</td></tr>
 <tr><td>\(r_A,r_B\)</td><td>A、B 的当前 Elo 分</td><td>实数；差值无量纲</td></tr>
 <tr><td>\(400\)</td><td>Elo 的<strong>尺度常数</strong>（scale）</td><td>分，<strong>经验约定</strong>非推导值</td></tr>
@@ -303,7 +303,7 @@ F1&amp;=\frac{(1+\beta^{2})\cdot\mathrm{Precision}\cdot\mathrm{Recall}}{\beta^{2
 <section class="fml" id="eq-12-14">
 <h2><span class="num">(12.14)</span>Elo：模型 B 的期望胜率<a class="anchor" href="#eq-12-14">#</a></h2>
 <p class="where"><b>出处</b>第 12 章 12.1.1 节 Metrics for Preference Ranking → Elo rating　<a href="../thellm/20-12-evaluation.html#12-1-1-common-evaluation-metrics">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0312.png" alt="原书公式 12.14"><span class="cap">原书公式 12.14</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0312.png" width="730" height="100" alt="原书公式 12.14"><span class="cap">原书公式 12.14</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -312,7 +312,7 @@ F1&amp;=\frac{(1+\beta^{2})\cdot\mathrm{Precision}\cdot\mathrm{Recall}}{\beta^{2
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>类型 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">类型 / 量纲</th></tr>
 <tr><td>\(\mathbb{E}_B\)</td><td>本场对局中 B 的期望得分</td><td>概率，\(\in(0,1)\)</td></tr>
 <tr><td>\(r_A,r_B\)</td><td>两方当前 Elo 分</td><td>实数</td></tr>
 <tr><td>\(400\)</td><td>Elo 尺度常数</td><td>经验约定</td></tr>
@@ -339,7 +339,7 @@ F1&amp;=\frac{(1+\beta^{2})\cdot\mathrm{Precision}\cdot\mathrm{Recall}}{\beta^{2
 <section class="fml" id="eq-12-15">
 <h2><span class="num">(12.15)</span>Elo 分数更新：一次对局后的分数修正<a class="anchor" href="#eq-12-15">#</a></h2>
 <p class="where"><b>出处</b>第 12 章 12.1.1 节 Metrics for Preference Ranking → Elo rating　<a href="../thellm/20-12-evaluation.html#12-1-1-common-evaluation-metrics">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0313.png" alt="原书公式 12.15"><span class="cap">原书公式 12.15</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0313.png" width="777" height="50" alt="原书公式 12.15"><span class="cap">原书公式 12.15</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -348,7 +348,7 @@ F1&amp;=\frac{(1+\beta^{2})\cdot\mathrm{Precision}\cdot\mathrm{Recall}}{\beta^{2
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>类型 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">类型 / 量纲</th></tr>
 <tr><td>\(r_A^{\prime}\)</td><td>本场之后的 A 的新 Elo 分</td><td>实数</td></tr>
 <tr><td>\(r_A\)</td><td>更新前的 Elo 分</td><td>实数</td></tr>
 <tr><td>\(S_A\)</td><td>本场 A 的<strong>实际</strong>得分</td><td>\(\{1,0.5,0\}\)：胜 / 平 / 负</td></tr>
@@ -399,8 +399,8 @@ F1&amp;=\frac{(1+\beta^{2})\cdot\mathrm{Precision}\cdot\mathrm{Recall}}{\beta^{2
 <nav class="chapnav" aria-label="上下页导航"><div class="chapnav-inner">
 <a class="" href="15-ch12-eval-a.html"><span class="lbl">上一章</span><span class="nm">Chapter 12 · 1/2　第 12 章 · 评测（1/2）</span></a><span class="none"></span>
 </div></nav>
-<script src="../assets/katex/katex.min.js"></script>
-<script src="../assets/katex/auto-render.min.js"></script>
-<script src="app.js"></script>
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>

@@ -26,7 +26,7 @@
 
 <h2 id="toc">本页公式一览</h2>
 <table class="sym">
-<tr><th>编号</th><th>一句话</th><th>核心数学工具</th></tr>
+<tr><th scope="col">编号</th><th scope="col">一句话</th><th scope="col">核心数学工具</th></tr>
 <tr><td><a href="#eq-10-1">10.1</a></td><td>ICL 的形式化定义：提示串 \(\to\) 输出</td><td>字符串拼接、条件概率</td></tr>
 <tr><td>（展开）</td><td><a href="#autoregressive">ICL 输出的自回归分解</a></td><td>概率链式法则</td></tr>
 <tr><td>（引申）</td><td><a href="#bayes">ICL 作为推断时条件化</a></td><td>贝叶斯公式、Bernoulli-Beta 共轭</td></tr>
@@ -37,7 +37,7 @@
 
 <h2 id="notation">本页符号约定</h2>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>类型 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">类型 / 量纲</th></tr>
 <tr><td>\(\mathcal I\)</td><td>任务描述（Instruction / Task Description），自然语言</td><td>字符串，随机与否取决于评测协议</td></tr>
 <tr><td>\(f(\cdot,\cdot)\)</td><td>格式化函数，把 \((x,y)\) 对渲染成自然语言片段</td><td>确定性映射 \(\mathbb{R}^d\times\mathcal Y\to\Sigma^*\)</td></tr>
 <tr><td>\(D_k\)</td><td>由 \(k\) 个示例组成的演示集（demonstrations）</td><td>\(\{f(x_i,y_i)\}_{i=1}^k\)</td></tr>
@@ -58,7 +58,7 @@
 <section class="fml" id="eq-10-1">
 <h2><span class="num">(10.1)</span>ICL 的形式化定义：演示 + 输入 \(\to\) 输出<a class="anchor" href="#eq-10-1">#</a></h2>
 <p class="where"><b>出处</b>第 10 章 10.2.1 节 Formulation of ICL　<a href="../thellm/18-10-prompt-engineering.html#10-2-1-formulation-of-icl">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0286.png" alt="原书公式 10.1"><span class="cap">原书公式 10.1</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0286.png" width="810" height="142" alt="原书公式 10.1"><span class="cap">原书公式 10.1</span></div>
 
 <h3>① 公式</h3>
 <p>原书的 10.1 是一张"流程示意式"的公式：四个被花括号标注的片段用逗号串起来，箭头指向答案。</p>
@@ -91,7 +91,7 @@ s &amp;\;=\; \mathcal I \oplus f(x_1,y_1) \oplus \cdots \oplus f(x_k,y_k) \oplus
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathcal I\)</td><td>任务描述。自然语言串，可以是一句 "Classify the sentiment of the review:"</td><td>\(\Sigma^*\)，\(O(10)\) token</td></tr>
 <tr><td>\(f(\cdot,\cdot)\)</td><td>格式化函数。GPT-3 论文里是 <code>"x1 -&gt; y1"</code> 之类的模板</td><td>\((\mathcal X\times\mathcal Y)\to\Sigma^*\)</td></tr>
 <tr><td>\(D_k=\{f(x_i,y_i)\}_{i=1}^k\}\)</td><td>演示集，\(k\) 个已标注样本</td><td>\(\subset\Sigma^*\)，\(|D_k|=k\)</td></tr>
@@ -314,8 +314,8 @@ s'=\mathcal I\oplus f(x_k,y_k)\oplus\cdots\oplus f(x_1,y_1)\oplus f(x_{k+1},\_)
 <nav class="chapnav" aria-label="上下页导航"><div class="chapnav-inner">
 <a class="" href="13-ch09-dec-b.html"><span class="lbl">上一章</span><span class="nm">Chapter 9 · 2/2　第 9 章 · 解码与部署（2/2）</span></a><a class="next" href="15-ch12-eval-a.html"><span class="lbl">下一章</span><span class="nm">Chapter 12 · 1/2　第 12 章 · 评测（1/2）</span></a>
 </div></nav>
-<script src="../assets/katex/katex.min.js"></script>
-<script src="../assets/katex/auto-render.min.js"></script>
-<script src="app.js"></script>
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>

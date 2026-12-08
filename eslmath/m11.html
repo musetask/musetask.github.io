@@ -484,7 +484,7 @@ $$
 <p>字符识别任务：手写数字分类。图像是 USPS 自动扫描的信封上的手写数字，已做过倾斜与尺寸归一化，得到 $16\times16$ 的灰度图（Le Cun et al., 1990）。这 256 个像素值作为神经网络分类器的输入。</p>
 <p>一个「黑箱」神经网络并不特别适合这种模式识别任务，部分原因是像素表示缺少某种不变性（例如图像的小旋转）。早期神经网络尝试的错误率在 4.5% 左右。这里展示的先驱工作通过<strong>手工设计</strong>网络克服这些缺陷（Le Cun, 1989），最终达到当时的最好水平。样本刻意取得不多：训练集 320 个，测试集 160 个（由手绘数字经随机水平平移生成）。</p>
 <p>拟合了五个网络：</p>
-<div class="tscroll-x"><table class="fx"><thead><tr><th>网络</th><th>结构</th><th>连接数</th><th>权重数</th><th>正确率</th></tr></thead><tbody><tr><td>Net-1</td><td>单层（无隐藏层）</td><td>2570</td><td>2570</td><td>80.0%</td></tr><tr><td>Net-2</td><td>两层，12 个全连接隐藏单元</td><td>3214</td><td>3214</td><td>87.0%</td></tr><tr><td>Net-3</td><td>两层，局部连接</td><td>1226</td><td>1226</td><td>88.5%</td></tr><tr><td>Net-4</td><td>两层，局部连接 + 权重共享</td><td>2266</td><td>1132</td><td>94.0%</td></tr><tr><td>Net-5</td><td>两层，局部连接 + 两级权重共享</td><td>5194</td><td>1060</td><td>98.4%</td></tr></tbody></table></div>
+<div class="tscroll-x"><table class="fx"><thead><tr><th scope="col">网络</th><th scope="col">结构</th><th scope="col">连接数</th><th scope="col">权重数</th><th scope="col">正确率</th></tr></thead><tbody><tr><td>Net-1</td><td>单层（无隐藏层）</td><td>2570</td><td>2570</td><td>80.0%</td></tr><tr><td>Net-2</td><td>两层，12 个全连接隐藏单元</td><td>3214</td><td>3214</td><td>87.0%</td></tr><tr><td>Net-3</td><td>两层，局部连接</td><td>1226</td><td>1226</td><td>88.5%</td></tr><tr><td>Net-4</td><td>两层，局部连接 + 权重共享</td><td>2266</td><td>1132</td><td>94.0%</td></tr><tr><td>Net-5</td><td>两层，局部连接 + 两级权重共享</td><td>5194</td><td>1060</td><td>98.4%</td></tr></tbody></table></div>
 <p>Net-1 有 256 个输入（每像素一个）与 10 个输出单元（数字 0–9），$\hat f_k(x)$ 是图像 $x$ 属于第 $k$ 类的估计概率。Net-2 是单个隐藏层、12 个隐藏单元的网络。所有网络的<strong>训练集误差都是 0%</strong>，因为每个情形下参数都多于训练观测。各网络测试误差随 epoch 的演化见图 11.11：线性网络（Net-1）很快开始过拟合，其余网络的测试表现依次收敛到明显更好的水平。</p>
 <p>后面三个网络引入对网络的<strong>约束</strong>，允许更复杂的连接结构但参数更少：</p>
 <ul><li><strong>Net-3 局部连接</strong>：每个隐藏单元只连到下面一层的一小块。第一隐藏层（$8\times8$ 阵列）中每个单元取输入层的一个 $3\times3$ 小块；相距一个单元的两个单元的感受野重叠一行或一列，故相距两个像素。第二隐藏层输入来自 $5\times5$ 小块，单元间距 2。其余连接的权重置零。局部连接让每个单元负责提取下面一层的<strong>局部特征</strong>，并大幅减少权重总数。Net-3 的隐藏单元比 Net-2 多得多，但连接数（1226 对 3214）与权重数都少，性能却相当。</li><li><strong>Net-4 权重共享</strong>：单个 $8\times8$ 特征图内所有单元<strong>共享同一组九个权重</strong>（但各自有自己的偏置参数）。这迫使图像不同位置的同类特征由同一个线性泛函计算，因此有时称为<strong>卷积网络</strong>。误差函数 $R$ 对共享权重的梯度是 $R$ 对该权值控制的每条连接梯度的<strong>和</strong>。</li><li><strong>Net-5</strong>：第二隐藏层有四个 $4\times4$ 特征图，每个单元连到下面一层的 $5\times5$ 局部小块，权重在每个特征图内共享。</li></ul>
@@ -532,13 +532,13 @@ $$
 $$
 </div><span class="tag">(11.21)</span></div>
 <p>其中 $\hat\theta_\ell$ 是一大堆模型参数。</p>
-<div class="tscroll-x"><table class="fx"><thead><tr><th>方法</th><th>$w_\ell$</th><th>$\hat\theta_\ell$</th></tr></thead><tbody><tr><td>贝叶斯网络</td><td>$1/L$</td><td>从后验 $\Pr(\theta\mid X_{tr},y_{tr})$ 采样</td></tr><tr><td>bagging</td><td>$1/L$</td><td>在自助重抽样的训练数据上重估</td></tr><tr><td>boosting</td><td>全为 1</td><td>非随机的顺序选择，不断改进拟合</td></tr></tbody></table></div>
+<div class="tscroll-x"><table class="fx"><thead><tr><th scope="col">方法</th><th scope="col">$w_\ell$</th><th scope="col">$\hat\theta_\ell$</th></tr></thead><tbody><tr><td>贝叶斯网络</td><td>$1/L$</td><td>从后验 $\Pr(\theta\mid X_{tr},y_{tr})$ 采样</td></tr><tr><td>bagging</td><td>$1/L$</td><td>在自助重抽样的训练数据上重估</td></tr><tr><td>boosting</td><td>全为 1</td><td>非随机的顺序选择，不断改进拟合</td></tr></tbody></table></div>
 <div class="aside warn"><p class="hd">坑</p><p>(11.21) 里对贝叶斯方法取 $w_\ell=1/L$ 只是<strong>近似</strong>——真正的后验均值是 (11.20) 的连续积分，$\frac1L\sum_\ell\Pr(Y_{new}\mid X_{new},\theta_\ell)$ 是它的蒙特卡洛估计（Nodal & Zhang 正是这么做的）。这个近似要求从后验抽出的 $\theta_\ell$ 之间近似独立同分布，而 MCMC 的样本是相关的（混合蒙特卡洛的作用之一就是降低相关性）。</p></div>
 <p><a class="src" href="../esl/ch11-neural-networks.html#s-11-9">原文 §11.9</a></p>
 <hr>
 <h2 id="s-11-9" class="anchored"><span class="num">11.9</span> 计算量</h2>
 <p>有 $N$ 个观测、$p$ 个预测变量、$M$ 个隐藏单元、$L$ 个训练 epoch，一次神经网络拟合通常需要 $O(NpML)$ 次运算。</p>
-<div class="tscroll-x"><table class="fx"><thead><tr><th>方法</th><th>一次迭代的代价</th><th>关键量</th></tr></thead><tbody><tr><td>后向传播（批量）</td><td>$O(N\,[M(p+1)+K(M+1)])$</td><td>一次前向 + 一次后向扫描</td></tr><tr><td>后向传播（在线/SGD）</td><td>$O(M(p+1)+K(M+1))$</td><td>只驻留梯度向量（预备知识 N3）</td></tr><tr><td>牛顿法</td><td>$O(q^3)$，$q=M(p+1)+K(M+1)$</td><td>海森的 $q\times q$ 分解</td></tr><tr><td>共轭梯度</td><td>$O(N\cdot q)$ 每步、$q$ 步</td><td>只需 $O(q)$ 额外存储</td></tr></tbody></table></div>
+<div class="tscroll-x"><table class="fx"><thead><tr><th scope="col">方法</th><th scope="col">一次迭代的代价</th><th scope="col">关键量</th></tr></thead><tbody><tr><td>后向传播（批量）</td><td>$O(N\,[M(p+1)+K(M+1)])$</td><td>一次前向 + 一次后向扫描</td></tr><tr><td>后向传播（在线/SGD）</td><td>$O(M(p+1)+K(M+1))$</td><td>只驻留梯度向量（预备知识 N3）</td></tr><tr><td>牛顿法</td><td>$O(q^3)$，$q=M(p+1)+K(M+1)$</td><td>海森的 $q\times q$ 分解</td></tr><tr><td>共轭梯度</td><td>$O(N\cdot q)$ 每步、$q$ 步</td><td>只需 $O(q)$ 额外存储</td></tr></tbody></table></div>
 <p>这解释了为什么 SGD 的优势主要在 $p$ 极大时的<strong>内存</strong>：它只需驻留权重与梯度两个 $q$ 维向量，而批学习要驻留 $N\times M$ 的激活矩阵 $Z$（§11.4.4 里它是海森 $\beta$-块 $=2ZZ^\top$ 的来源）。</p>
 <hr>
 <p><a class="src" href="index.html">返回封面</a></p>

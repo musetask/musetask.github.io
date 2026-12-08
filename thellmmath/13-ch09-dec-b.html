@@ -26,7 +26,7 @@
 
 <h2 id="toc-b">本页公式一览</h2>
 <table class="sym">
-<tr><th>编号</th><th>一句话</th><th>核心数学工具</th></tr>
+<tr><th scope="col">编号</th><th scope="col">一句话</th><th scope="col">核心数学工具</th></tr>
 <tr><td><a href="#eq-9-11">9.11</a></td><td>权重按列（absmax）量化成 INT8</td><td>对称量化、对角矩阵左乘 = 按列缩放</td></tr>
 <tr><td><a href="#eq-9-12">9.12</a></td><td>INT8 × INT8 → INT32 整数矩阵乘</td><td>矩阵乘法展开、累加器位宽上界</td></tr>
 <tr><td><a href="#eq-9-13">9.13</a></td><td>整数结果反量化回 FP16</td><td>Hadamard 积、外积分解</td></tr>
@@ -45,7 +45,7 @@
 
 <h2 id="sym-b">本页符号约定</h2>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{W}^{F_{16}},\mathbf{X}^{F_{16}}\)</td><td>FP16 的权重与激活（\(F_{16}\) = 16 位浮点）</td><td>\(\mathbb{R}^{d_{in}\times d_{out}}\) / \(\mathbb{R}^{T\times d_{in}}\)</td></tr>
 <tr><td>\(\mathbf{W}^{I_8},\mathbf{X}^{I_8},\mathbf{O}^{I_{32}}\)</td><td>INT8 / INT32 表示，上标表示存储格式</td><td>\(\mathbb{Z}^{d_{in}\times d_{out}}\) 等</td></tr>
 <tr><td>\(\mathbf{s}_{W},\mathbf{s}_{X}\)</td><td>逐列 / 逐行的最大绝对值（absmax）</td><td>\(\mathbb{R}^{d_{out}}\) / \(\mathbb{R}^{T}\)，FP16</td></tr>
@@ -70,7 +70,7 @@
 <section class="fml" id="eq-9-11">
 <h2><span class="num">(9.11)</span>权重量化到 INT8：逐列 absmax 对称量化<a class="anchor" href="#eq-9-11">#</a></h2>
 <p class="where"><b>出处</b>第 9 章 9.3.2 节 Post-Training Quantization Methods（混合精度分解，LLM.int8()）　<a href="../thellm/17-9-decoding-and-deployment.html#9-3-2-post-training-quantization-methods">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0272.png" alt="原书公式 9.11"><span class="cap">原书公式 9.11</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0272.png" width="808" height="56" alt="原书公式 9.11"><span class="cap">原书公式 9.11</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -82,7 +82,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{W}^{F_{16}}\)</td><td>原始 FP16 权重矩阵</td><td>\(\mathbb{R}^{d_{in}\times d_{out}}\)，元素为 FP16</td></tr>
 <tr><td>\(\mathbf{s}_{W}\)</td><td>每一列的最大绝对值</td><td>\(\mathbb{R}^{d_{out}}\)，FP16</td></tr>
 <tr><td>\(\operatorname{diag}(\mathbf{s}_{W})^{-1}\)</td><td>对角元为 \(1/s_{W,j}\) 的对角阵</td><td>\(\mathbb{R}^{d_{out}\times d_{out}}\)</td></tr>
@@ -124,7 +124,7 @@
 <section class="fml" id="eq-9-12">
 <h2><span class="num">(9.12)</span>INT8 整数矩阵乘，累加到 INT32<a class="anchor" href="#eq-9-12">#</a></h2>
 <p class="where"><b>出处</b>第 9 章 9.3.2 节 Post-Training Quantization Methods　<a href="../thellm/17-9-decoding-and-deployment.html#9-3-2-post-training-quantization-methods">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0273.png" alt="原书公式 9.12"><span class="cap">原书公式 9.12</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0273.png" width="658" height="57" alt="原书公式 9.12"><span class="cap">原书公式 9.12</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -137,7 +137,7 @@ O^{I_{32}}_{ij}=\sum_{k=1}^{d_{in}}X^{I_8}_{ik}\,W^{I_8}_{kj}
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{X}^{I_8}\)</td><td>量化后的 INT8 激活</td><td>\(\mathbb{Z}^{T\times d_{in}}\)，元素 \(\in[-127,127]\)</td></tr>
 <tr><td>\(\mathbf{W}^{I_8}\)</td><td>式 (9.11) 的 INT8 权重</td><td>\(\mathbb{Z}^{d_{in}\times d_{out}}\)</td></tr>
 <tr><td>\(\mathbf{O}^{I_{32}}\)</td><td>整数累加结果</td><td>\(\mathbb{Z}^{T\times d_{out}}\)</td></tr>
@@ -170,7 +170,7 @@ INT8 乘法像用一把只有 255 个刻度的尺子量长度：先乘后除都�
 <section class="fml" id="eq-9-13">
 <h2><span class="num">(9.13)</span>反量化：把 INT32 结果乘回 \(s_{X}s_{W}\)<a class="anchor" href="#eq-9-13">#</a></h2>
 <p class="where"><b>出处</b>第 9 章 9.3.2 节 Post-Training Quantization Methods　<a href="../thellm/17-9-decoding-and-deployment.html#9-3-2-post-training-quantization-methods">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0274.png" alt="原书公式 9.13"><span class="cap">原书公式 9.13</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0274.png" width="751" height="101" alt="原书公式 9.13"><span class="cap">原书公式 9.13</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -182,7 +182,7 @@ INT8 乘法像用一把只有 255 个刻度的尺子量长度：先乘后除都�
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{O}^{I_{32}}\)</td><td>式 (9.12) 的整数结果</td><td>\(\mathbb{Z}^{T\times d_{out}}\)</td></tr>
 <tr><td>\(\mathbf{s}_{X}\)</td><td>激活<strong>每一行</strong>的 absmax</td><td>\(\mathbb{R}^{T}\)</td></tr>
 <tr><td>\(\mathbf{s}_{W}\)</td><td>权重每一列的 absmax（式 9.11）</td><td>\(\mathbb{R}^{d_{out}}\)</td></tr>
@@ -224,7 +224,7 @@ INT8 乘法像用一把只有 255 个刻度的尺子量长度：先乘后除都�
 <section class="fml" id="eq-9-14">
 <h2><span class="num">(9.14)</span>离群通道的 FP16 直算通路<a class="anchor" href="#eq-9-14">#</a></h2>
 <p class="where"><b>出处</b>第 9 章 9.3.2 节 Post-Training Quantization Methods　<a href="../thellm/17-9-decoding-and-deployment.html#9-3-2-post-training-quantization-methods">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0275.png" alt="原书公式 9.14"><span class="cap">原书公式 9.14</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0275.png" width="724" height="57" alt="原书公式 9.14"><span class="cap">原书公式 9.14</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -237,7 +237,7 @@ INT8 乘法像用一把只有 255 个刻度的尺子量长度：先乘后除都�
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathcal{O}\)</td><td>离群通道下标的集合（LLM.int8() 取 \(\lvert x_j\rvert&gt;6.0\) 的维）</td><td>\(\mathcal{O}\subseteq\{1,\dots,d_{in}\}\)，\(\lvert\mathcal{O}\rvert\ll d_{in}\)</td></tr>
 <tr><td>\(\mathbf{X}_{\mathcal{O}},\mathbf{W}_{\mathcal{O}}\)</td><td>只在离群通道上取的列子矩阵</td><td>\(\mathbb{R}^{T\times\lvert\mathcal{O}\rvert}\)、\(\mathbb{R}^{\lvert\mathcal{O}\rvert\times d_{out}}\)</td></tr>
 <tr><td>\(\mathbf{O}\)</td><td>两路结果相加的最终输出</td><td>\(\mathbb{R}^{T\times d_{out}}\)</td></tr>
@@ -270,7 +270,7 @@ INT8 乘法像用一把只有 255 个刻度的尺子量长度：先乘后除都�
 <section class="fml" id="eq-9-15">
 <h2><span class="num">(9.15)</span>反馈式蒸馏：对齐 softmax 后的分布<a class="anchor" href="#eq-9-15">#</a></h2>
 <p class="where"><b>出处</b>第 9 章 9.4.1 节 Model Distillation（反馈式知识蒸馏）　<a href="../thellm/17-9-decoding-and-deployment.html#9-4-1-model-distillation">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0280.png" alt="原书公式 9.15"><span class="cap">原书公式 9.15</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0280.png" width="783" height="50" alt="原书公式 9.15"><span class="cap">原书公式 9.15</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -282,7 +282,7 @@ INT8 乘法像用一把只有 255 个刻度的尺子量长度：先乘后除都�
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{l}_{t},\mathbf{l}_{s}\)</td><td>老师 / 学生最后一层的 logits（未归一化打分）</td><td>\(\mathbb{R}^{\lvert\mathcal{V}\rvert}\)</td></tr>
 <tr><td>\(P_{t},P_{s}\)</td><td>对应的 softmax 概率分布（"软标签"）</td><td>\(\mathbb{R}^{\lvert\mathcal{V}\rvert}\)，各自和为 1</td></tr>
 <tr><td>\(\mathcal{L}_{R}\)</td><td>两个分布之间的散度，原书说通常取 KL</td><td>标量，nat</td></tr>
@@ -337,7 +337,7 @@ INT8 乘法像用一把只有 255 个刻度的尺子量长度：先乘后除都�
 <section class="fml" id="eq-9-16">
 <h2><span class="num">(9.16)</span>特征式蒸馏：中间层激活对齐<a class="anchor" href="#eq-9-16">#</a></h2>
 <p class="where"><b>出处</b>第 9 章 9.4.1 节 Model Distillation（特征式知识蒸馏）　<a href="../thellm/17-9-decoding-and-deployment.html#9-4-1-model-distillation">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0281.png" alt="原书公式 9.16"><span class="cap">原书公式 9.16</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0281.png" width="878" height="50" alt="原书公式 9.16"><span class="cap">原书公式 9.16</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -348,7 +348,7 @@ INT8 乘法像用一把只有 255 个刻度的尺子量长度：先乘后除都�
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{x}\)</td><td>输入样本（batch 内可含 \(T\) 个 token）</td><td>\(\mathbb{R}^{d_{in}}\)</td></tr>
 <tr><td>\(f_{t},f_{s}\)</td><td>老师 / 学生某中间层的激活（hidden state）</td><td>\(\mathbb{R}^{d_{t}}\)、\(\mathbb{R}^{d_{s}}\)，一般 \(d_{t}\ne d_{s}\)</td></tr>
 <tr><td>\(\Phi(\cdot)\)</td><td>形状对齐变换（投影 / 卷积 / 注意力对齐）</td><td>把 \(\mathbb{R}^{d_{t}}\) 映到 \(\mathbb{R}^{d_{s}}\)</td></tr>
@@ -387,7 +387,7 @@ INT8 乘法像用一把只有 255 个刻度的尺子量长度：先乘后除都�
 <section class="fml" id="eq-9-17">
 <h2><span class="num">(9.17)</span>CoT 蒸馏：标签损失 + 思维链损失<a class="anchor" href="#eq-9-17">#</a></h2>
 <p class="where"><b>出处</b>第 9 章 9.4.1 节 Model Distillation（LLM 的知识蒸馏方法，Example 9.2）　<a href="../thellm/17-9-decoding-and-deployment.html#9-4-1-model-distillation">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0282.png" alt="原书公式 9.17"><span class="cap">原书公式 9.17</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0282.png" width="731" height="50" alt="原书公式 9.17"><span class="cap">原书公式 9.17</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -398,7 +398,7 @@ INT8 乘法像用一把只有 255 个刻度的尺子量长度：先乘后除都�
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathcal{L}_{label}\)</td><td>最终答案标签的预测损失（交叉熵）</td><td>标量，nat；只对答案 token 计</td></tr>
 <tr><td>\(\mathcal{L}_{cot}\)</td><td>生成思维链文本的 token 级交叉熵</td><td>标量，nat；对 CoT token 求平均</td></tr>
 <tr><td>\(\lambda\)</td><td>组合系数，控制"学推理"与"学答案"的比重</td><td>标量，非负</td></tr>
@@ -435,7 +435,7 @@ INT8 乘法像用一把只有 255 个刻度的尺子量长度：先乘后除都�
 <section class="fml" id="eq-9-18">
 <h2><span class="num">(9.18)</span>注意力头剪枝的约束项（线性罚 + 二次罚）<a class="anchor" href="#eq-9-18">#</a></h2>
 <p class="where"><b>出处</b>第 9 章 9.4.2 节 Model Pruning（Sheared LLaMA 的结构化剪枝）　<a href="../thellm/17-9-decoding-and-deployment.html#9-4-2-model-pruning">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0283.png" alt="原书公式 9.18"><span class="cap">原书公式 9.18</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0283.png" width="1082" height="63" alt="原书公式 9.18"><span class="cap">原书公式 9.18</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -446,7 +446,7 @@ INT8 乘法像用一把只有 255 个刻度的尺子量长度：先乘后除都�
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{z}^{\mathrm{head}}\)</td><td>掩码向量，\(z^{\mathrm{head}}_{i}=0\) 表示删掉第 \(i\) 个头</td><td>\(\{0,1\}^{N_{S}}\)（可松弛为 \([0,1]^{N_{S}}\)）</td></tr>
 <tr><td>\(\sum\mathbf{z}^{\mathrm{head}}\)</td><td>被保留的头数</td><td>整数，取值 \([0,N_{S}]\)</td></tr>
 <tr><td>\(N_{S}\)</td><td>原模型的注意力头总数</td><td>整数，LLaMA-7B 中 \(32\times32=1024\)</td></tr>
@@ -493,7 +493,7 @@ c^{\mathrm{head}}(\mathbf{z})=\sum\mathbf{z}^{\mathrm{head}}-N_{T}\le0.
 <section class="fml" id="eq-9-19">
 <h2><span class="num">(9.19)</span>剪枝写成 min–max 鞍点问题<a class="anchor" href="#eq-9-19">#</a></h2>
 <p class="where"><b>出处</b>第 9 章 9.4.2 节 Model Pruning　<a href="../thellm/17-9-decoding-and-deployment.html#9-4-2-model-pruning">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0284.png" alt="原书公式 9.19"><span class="cap">原书公式 9.19</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0284.png" width="1042" height="55" alt="原书公式 9.19"><span class="cap">原书公式 9.19</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -504,7 +504,7 @@ c^{\mathrm{head}}(\mathbf{z})=\sum\mathbf{z}^{\mathrm{head}}-N_{T}\le0.
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\theta\)</td><td>模型权重（被继续训练，不是冻结）</td><td>\(\mathbb{R}^{d}\)，\(d\sim10^{9}\!-\!10^{11}\)</td></tr>
 <tr><td>\(\mathbf{z}\)</td><td>所有结构的掩码变量（头 / 中间维 / 层 / 隐藏维）</td><td>\(\{0,1\}^{\sum}\) 或松弛后的 \([0,1]^{\sum}\)</td></tr>
 <tr><td>\(\lambda,\phi\)</td><td>各约束对应的乘子向量</td><td>非负标量或向量</td></tr>
@@ -535,7 +535,7 @@ c^{\mathrm{head}}(\mathbf{z})=\sum\mathbf{z}^{\mathrm{head}}-N_{T}\le0.
 <section class="fml" id="eq-9-20">
 <h2><span class="num">(9.20)</span>展开的完整剪枝目标：逐层 × 逐结构各带一组乘子<a class="anchor" href="#eq-9-20">#</a></h2>
 <p class="where"><b>出处</b>第 9 章 9.4.2 节 Model Pruning　<a href="../thellm/17-9-decoding-and-deployment.html#9-4-2-model-pruning">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0285.png" alt="原书公式 9.20"><span class="cap">原书公式 9.20</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0285.png" width="1061" height="119" alt="原书公式 9.20"><span class="cap">原书公式 9.20</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -555,7 +555,7 @@ c^{\mathrm{head}}(\mathbf{z})=\sum\mathbf{z}^{\mathrm{head}}-N_{T}\le0.
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathcal{L}(\theta,\mathbf{z})\)</td><td>施加掩码后的语言模型损失（交叉熵）</td><td>标量，nat</td></tr>
 <tr><td>\(\tilde{\mathcal{L}}^{\mathrm{head}}_{j}\)</td><td>第 \(j\) 层的注意力头约束项（同 9.18 结构，\(r=\sum\mathbf{z}^{\mathrm{head}}_{j}-N_{T}^{\mathrm{head}}\)）</td><td>标量，\(j=1..L_{S}\)</td></tr>
 <tr><td>\(\tilde{\mathcal{L}}^{\mathrm{int}}_{j}\)</td><td>第 \(j\) 层 FFN 中间维（intermediate size）约束项</td><td>标量，\(j=1..L_{S}\)</td></tr>
@@ -598,7 +598,7 @@ c^{\mathrm{head}}(\mathbf{z})=\sum\mathbf{z}^{\mathrm{head}}-N_{T}\le0.
 <section class="fml supp" id="sup-kv">
 <h2><span class="num">(补充 A)</span>KV Cache：为什么能复用，以及它吃掉多少显存<a class="anchor" href="#sup-kv">#</a></h2>
 <p class="where"><b>出处</b>第 9 章 9.2.1 节 Inference Efficiency Analysis（Algorithm 3、Table 9.2）　<a href="../thellm/17-9-decoding-and-deployment.html#9-2-1-inference-efficiency-analysis">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0255.png" alt="原书 Table 9.2：解码阶段每步的计算量、访存量与算术强度，第 ③ 行为 KV Cache 读写"><span class="cap">原书 Table 9.2（解码阶段），第 ③ 行即 KV Cache 读写</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0255.png" width="1058" height="468" alt="原书 Table 9.2：解码阶段每步的计算量、访存量与算术强度，第 ③ 行为 KV Cache 读写"><span class="cap">原书 Table 9.2（解码阶段），第 ③ 行即 KV Cache 读写</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -609,7 +609,7 @@ c^{\mathrm{head}}(\mathbf{z})=\sum\mathbf{z}^{\mathrm{head}}-N_{T}\le0.
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">量纲</th></tr>
 <tr><td>\(L\)</td><td>Transformer 层数</td><td>LLaMA-7B：32</td></tr>
 <tr><td>\(N,D,H\)</td><td>头数、每头维度、隐藏维 \(H=ND\)</td><td>LLaMA-7B：32、128、4096</td></tr>
 <tr><td>\(S\)</td><td>当前序列长度（含已生成部分）</td><td>2048</td></tr>
@@ -648,7 +648,7 @@ KV Cache 就是"抄好的笔记本"：因为写第 5 页不影响前 4 页的内
 <section class="fml supp" id="sup-quant">
 <h2><span class="num">(补充 B)</span>线性量化的完整推导：缩放–舍入–截断，以及 INT4 的显存账本<a class="anchor" href="#sup-quant">#</a></h2>
 <p class="where"><b>出处</b>第 9 章 9.3.1 节 Fundamentals of Quantization / 9.3.3 节（Table 9.3 显存实测）　<a href="../thellm/17-9-decoding-and-deployment.html#9-3-1-fundamentals-of-quantization">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0278.png" alt="原书 Table 9.3：不同精度下的性能与显存占用，Memory (GB) 一列即 FP16/INT8/INT4 对照"><span class="cap">原书 Table 9.3（Memory (GB) 一列即 FP16 / INT8 / INT4 对照）</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0278.png" width="1162" height="899" alt="原书 Table 9.3：不同精度下的性能与显存占用，Memory (GB) 一列即 FP16/INT8/INT4 对照"><span class="cap">原书 Table 9.3（Memory (GB) 一列即 FP16 / INT8 / INT4 对照）</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -660,7 +660,7 @@ x_{q}=\operatorname{clip}\Bigl(\operatorname{round}\Bigl(\frac{x}{s}\Bigr)+z_{q}
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">量纲</th></tr>
 <tr><td>\(x\)</td><td>原始 FP16 张量元素（可以是标量，或一个被量化块里的元素）</td><td>实数</td></tr>
 <tr><td>\(s\)</td><td>缩放因子 / 步长（FP16，<strong>不是整数</strong>）</td><td>实数，与 \(x\) 同量纲</td></tr>
 <tr><td>\(z_{q}\)</td><td>零点（<strong>整数</strong>），\(z_q=0\) 为对称量化</td><td>整数，\(\in[0,2^{b}-1]\)</td></tr>
@@ -720,7 +720,7 @@ s=\frac{x_{\max}-x_{\min}}{2^{b}-1},\qquad z_{q}=-\operatorname{round}\!\left(\f
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">量纲</th></tr>
 <tr><td>\(p\)</td><td>目标（大）模型在第 \(t+i\) 步的真实条件分布</td><td>词表上的概率分布</td></tr>
 <tr><td>\(q\)</td><td>草稿（小）模型的提议分布</td><td>概率分布，通常比 \(p\) 尖锐</td></tr>
 <tr><td>\(\gamma\)</td><td>每轮草稿步数</td><td>整数，常取 4–8</td></tr>
@@ -795,7 +795,7 @@ Z=\sum_v\max(0,p(v)-q(v))=\mathrm{TV}(p,q)\in[0,1].
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">量纲</th></tr>
 <tr><td>\(\Psi\)</td><td>全部参数的字节数</td><td>字节</td></tr>
 <tr><td>\(B,S,H\)</td><td>批大小、序列长、隐藏维</td><td>整数；LLaMA-7B：\(H=4096\)</td></tr>
 <tr><td>\(k,m\)</td><td>流水段数 / 微批数</td><td>整数</td></tr>
@@ -830,8 +830,8 @@ DP 是"每个工人独立算完再对答案"（对答案的开销与题量成正
 <nav class="chapnav" aria-label="上下页导航"><div class="chapnav-inner">
 <a class="" href="12-ch09-dec-a.html"><span class="lbl">上一章</span><span class="nm">Chapter 9 · 1/2　第 9 章 · 解码与部署（1/2）</span></a><a class="next" href="14-ch10-prompt.html"><span class="lbl">下一章</span><span class="nm">Chapter 10　第 10 章 · 提示工程</span></a>
 </div></nav>
-<script src="../assets/katex/katex.min.js"></script>
-<script src="../assets/katex/auto-render.min.js"></script>
-<script src="app.js"></script>
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>

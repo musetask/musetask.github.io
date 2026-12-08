@@ -26,7 +26,7 @@
 
 <h2 id="overview">本页符号约定</h2>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>典型量级</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">典型量级</th></tr>
 <tr><td>\(N\)</td><td>非嵌入层参数量（non-embedding parameters）</td><td>\(10^7\sim10^{11}\)</td></tr>
 <tr><td>\(D\)</td><td>训练数据量（token 数）</td><td>\(10^9\sim10^{13}\)</td></tr>
 <tr><td>\(C\)</td><td>训练总计算量（FLOPs）</td><td>\(10^{18}\sim10^{25}\)</td></tr>
@@ -70,7 +70,7 @@
 <section class="fml" id="eq-2-1">
 <h2><span class="num">(2.1)</span>KM 缩放定律：三个单变量幂律<a class="anchor" href="#eq-2-1">#</a></h2>
 <p class="where"><b>出处</b>第 2 章 2.2.1 节 KM Scaling Laws　<a href="../thellm/07-2-background.html#2-2-1-km-scaling-laws">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0007.png" alt="原书公式 2.1"><span class="cap">原书公式 2.1</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0007.png" width="917" height="264" alt="原书公式 2.1"><span class="cap">原书公式 2.1</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -85,7 +85,7 @@ L(C)&amp;=\left(\frac{C_c}{C}\right)^{\alpha_C}, &amp;&amp; \alpha_C\approx0.050
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>说明</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">说明</th></tr>
 <tr><td>\(L(\cdot)\)</td><td>交叉熵损失</td><td>单位 nat，越小越好</td></tr>
 <tr><td>\(N_c\)</td><td>参数的临界尺度</td><td>\(N=N_c\) 时 \(L=1\) nat</td></tr>
 <tr><td>\(\alpha_N\)</td><td>参数幂指数</td><td>无量纲，纯经验值</td></tr>
@@ -127,7 +127,7 @@ L(C)&amp;=\left(\frac{C_c}{C}\right)^{\alpha_C}, &amp;&amp; \alpha_C\approx0.050
 <section class="fml" id="eq-2-2">
 <h2><span class="num">(2.2)</span>损失分解：不可约损失 + 可约损失<a class="anchor" href="#eq-2-2">#</a></h2>
 <p class="where"><b>出处</b>第 2 章 2.2.1 节　<a href="../thellm/07-2-background.html#2-2-1-km-scaling-laws">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0008.png" alt="原书公式 2.2"><span class="cap">原书公式 2.2</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0008.png" width="824" height="162" alt="原书公式 2.2"><span class="cap">原书公式 2.2</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -136,7 +136,7 @@ L(C)&amp;=\left(\frac{C_c}{C}\right)^{\alpha_C}, &amp;&amp; \alpha_C\approx0.050
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th></tr>
 <tr><td>\(x\)</td><td>占位符，可取 \(N,D,C\)</td></tr>
 <tr><td>\(L_\infty\)</td><td>不可约损失 = 数据真实分布的熵 \(H(p)\)，nat</td></tr>
 <tr><td>\(x_0\)</td><td>使可约损失降到 1 nat 的尺度（类比 \(N_c\)）</td></tr>
@@ -165,7 +165,7 @@ L(C)&amp;=\left(\frac{C_c}{C}\right)^{\alpha_C}, &amp;&amp; \alpha_C\approx0.050
 <section class="fml" id="eq-2-3">
 <h2><span class="num">(2.3)</span>Chinchilla 缩放定律：三段式损失函数<a class="anchor" href="#eq-2-3">#</a></h2>
 <p class="where"><b>出处</b>第 2 章 2.2.2 节 Chinchilla Scaling Law　<a href="../thellm/07-2-background.html#2-2-2-chinchilla-scaling-law">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0009.png" alt="原书公式 2.3"><span class="cap">原书公式 2.3</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0009.png" width="776" height="91" alt="原书公式 2.3"><span class="cap">原书公式 2.3</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -175,7 +175,7 @@ L(C)&amp;=\left(\frac{C_c}{C}\right)^{\alpha_C}, &amp;&amp; \alpha_C\approx0.050
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th></tr>
 <tr><td>\(E\)</td><td>不可约损失，等价于公式 2.2 的 \(L_\infty\)</td></tr>
 <tr><td>\(A/N^{\alpha}\)</td><td>模型容量不足导致的额外损失（\(N\to\infty\) 才消失）</td></tr>
 <tr><td>\(B/D^{\beta}\)</td><td>训练数据不足导致的额外损失（\(D\to\infty\) 才消失）</td></tr>
@@ -207,7 +207,7 @@ L(C)&amp;=\left(\frac{C_c}{C}\right)^{\alpha_C}, &amp;&amp; \alpha_C\approx0.050
 <section class="fml" id="eq-2-4">
 <h2><span class="num">(2.4)</span>固定算力下的最优参数—数据分配<a class="anchor" href="#eq-2-4">#</a></h2>
 <p class="where"><b>出处</b>第 2 章 2.2.2 节　<a href="../thellm/07-2-background.html#2-2-2-chinchilla-scaling-law">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0010.png" alt="原书公式 2.4"><span class="cap">原书公式 2.4</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0010.png" width="885" height="93" alt="原书公式 2.4"><span class="cap">原书公式 2.4</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -217,7 +217,7 @@ L(C)&amp;=\left(\frac{C_c}{C}\right)^{\alpha_C}, &amp;&amp; \alpha_C\approx0.050
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th></tr>
 <tr><td>\(C\)</td><td>总算力约束，\(C\approx6ND\)</td></tr>
 <tr><td>\(6\)</td><td>每个参数每个 token 的前向+反向 FLOPs 常数</td></tr>
 <tr><td>\(a\)</td><td>算力流向参数的比例，\(\approx0.46\)</td></tr>
@@ -263,7 +263,7 @@ L(C)&amp;=\left(\frac{C_c}{C}\right)^{\alpha_C}, &amp;&amp; \alpha_C\approx0.050
 <section class="fml" id="eq-2-5">
 <h2><span class="num">(2.5)</span>统一资源分配形式 \(N_{\mathrm{opt}}\approx C^a,\;D_{\mathrm{opt}}\approx C^b\)<a class="anchor" href="#eq-2-5">#</a></h2>
 <p class="where"><b>出处</b>第 2 章 2.2.3 节 Discussion on Scaling Laws　<a href="../thellm/07-2-background.html#2-2-3-discussion-on-scaling-laws">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0012.png" alt="原书公式 2.5"><span class="cap">原书公式 2.5</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0012.png" width="756" height="57" alt="原书公式 2.5"><span class="cap">原书公式 2.5</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -272,7 +272,7 @@ L(C)&amp;=\left(\frac{C_c}{C}\right)^{\alpha_C}, &amp;&amp; \alpha_C\approx0.050
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th></tr>
 <tr><td>\(a\)</td><td>KM 定律 \(\approx0.73\)；Chinchilla \(\approx0.46\)</td></tr>
 <tr><td>\(b\)</td><td>KM 定律 \(\approx0.27\)；Chinchilla \(\approx0.54\)</td></tr>
 </table>
@@ -295,8 +295,8 @@ L(C)&amp;=\left(\frac{C_c}{C}\right)^{\alpha_C}, &amp;&amp; \alpha_C\approx0.050
 <nav class="chapnav" aria-label="上下页导航"><div class="chapnav-inner">
 <a class="" href="00-prereq.html"><span class="lbl">上一章</span><span class="nm">预备知识　数学预备知识速查</span></a><a class="next" href="02-ch04-data.html"><span class="lbl">下一章</span><span class="nm">Chapter 4　第 4 章 · 数据准备</span></a>
 </div></nav>
-<script src="../assets/katex/katex.min.js"></script>
-<script src="../assets/katex/auto-render.min.js"></script>
-<script src="app.js"></script>
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>

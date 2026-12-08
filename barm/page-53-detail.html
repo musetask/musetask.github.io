@@ -188,7 +188,7 @@ r(x, y) = r_\phi(x, y) - \beta \log \frac{\pi_\theta(y|x)}{\pi_{\text{ref}}(y|x)
 
 <div class="tw">
 <table>
-<thead><tr><th></th><th>RLHF（两步）</th><th>RLVR（一步）</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">RLHF（两步）</th><th scope="col">RLVR（一步）</th></tr></thead>
 <tbody>
 <tr><td>打分来源</td><td>训练好的 \(r_\phi\)（LLM）</td><td>确定性验证器（比答案、跑代码）</td></tr>
 <tr><td>打分形态</td><td>连续标量（−2 … +2）</td><td>二值（0 / 1）</td></tr>
@@ -210,7 +210,7 @@ r(x, y) = r_\phi(x, y) - \beta \log \frac{\pi_\theta(y|x)}{\pi_{\text{ref}}(y|x)
 
 <div class="tw">
 <table class="sym">
-<thead><tr><th>概念</th><th>数学形式</th><th>出处</th></tr></thead>
+<thead><tr><th scope="col">概念</th><th scope="col">数学形式</th><th scope="col">出处</th></tr></thead>
 <tbody>
 <tr><td>链式法则（一切的基础）</td><td>\(\log P(y|x) = \sum_t \log P(y_t|y_{&lt;t},x)\)</td><td><a href="page-48-detail.html">5.5 / 6.8</a></td></tr>
 <tr><td>奖励模型（BT / BT-loss）</td><td>\(-\log\sigma(r_w - r_l)\)</td><td>本页第二节</td></tr>

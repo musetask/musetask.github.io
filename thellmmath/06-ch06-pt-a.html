@@ -26,7 +26,7 @@
 
 <h2 id="toc-a">本页公式一览</h2>
 <table class="sym">
-<tr><th>编号</th><th>一句话</th><th>核心数学工具</th></tr>
+<tr><th scope="col">编号</th><th scope="col">一句话</th><th scope="col">核心数学工具</th></tr>
 <tr><td><a href="#eq-6-1">6.1</a></td><td>自回归语言模型的训练损失（对数似然）</td><td>全概率公式 + 链式法则 + 对数单调性</td></tr>
 <tr><td><a href="#eq-6-2">6.2</a></td><td>前缀语言模型：只对 suffix 计损失</td><td>链式法则在子序列上的限制</td></tr>
 <tr><td><a href="#eq-6-3">6.3</a></td><td>填空 LM（FIM）：prefix / suffix / middle 三段分解</td><td>重排后序列上的链式法则</td></tr>
@@ -42,7 +42,7 @@
 
 <h2 id="sym-a">本页符号约定</h2>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{u}=(u_1,\dots,u_T)\)</td><td>一条 token 序列（样本）</td><td>长度 \(T\)，\(u_t\) 是词表中的整数 id</td></tr>
 <tr><td>\(u_{&lt;t}\)</td><td>前缀 \((u_1,\dots,u_{t-1})\)；\(u_{&gt;t}\) 同理</td><td>序列</td></tr>
 <tr><td>\(P_\theta(\cdot)\)</td><td>参数为 \(\theta\) 的模型给出的条件分布</td><td>\(V\) 维概率向量，\(\sum_v P=v1\)</td></tr>
@@ -63,7 +63,7 @@
 <section class="fml" id="eq-6-1">
 <h2><span class="num">(6.1)</span>自回归语言模型的训练损失<a class="anchor" href="#eq-6-1">#</a></h2>
 <p class="where"><b>出处</b>第 6 章 6.1.1 节 Language Modeling　<a href="../thellm/12-6-model-pre-training.html#6-1-1-language-modeling">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0123.png" alt="原书公式 6.1"><span class="cap">原书公式 6.1</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0123.png" width="786" height="117" alt="原书公式 6.1"><span class="cap">原书公式 6.1</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -72,7 +72,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{u}=\{u_1,\dots,u_T\}\)</td><td>一条 token 序列</td><td>长度 \(T\)；\(u_t\in\{1,\dots,V\}\)</td></tr>
 <tr><td>\(u_{&lt;t}\)</td><td>位置 \(t\) 之前的所有 token</td><td>长度 \(t-1\) 的序列</td></tr>
 <tr><td>\(P(u_t\mid u_{&lt;t})\)</td><td>模型在给定前缀后分给真实 token 的概率</td><td>标量，\(0&lt;P\le1\)</td></tr>
@@ -115,7 +115,7 @@
 <section class="fml" id="eq-6-2">
 <h2><span class="num">(6.2)</span>前缀语言模型的训练目标<a class="anchor" href="#eq-6-2">#</a></h2>
 <p class="where"><b>出处</b>第 6 章 6.1.1 节 Language Modeling（前缀 LM 变体，对应 5.3.3 节的前缀解码器架构）　<a href="../thellm/12-6-model-pre-training.html#6-1-1-language-modeling">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0125.png" alt="原书公式 6.2"><span class="cap">原书公式 6.2</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0125.png" width="961" height="118" alt="原书公式 6.2"><span class="cap">原书公式 6.2</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -125,7 +125,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(k\)</td><td>前缀长度，随机采样得到，\(1\le k\le T\)</td><td>标量</td></tr>
 <tr><td>\(\mathbf{u}_{\mathrm{prefix}}\)</td><td>输入部分，<strong>不计入损失</strong></td><td>长度 \(k\)</td></tr>
 <tr><td>\(\mathbf{u}_{\mathrm{suffix}}\)</td><td>待预测部分，逐 token 计损失</td><td>长度 \(T-k\)</td></tr>
@@ -152,7 +152,7 @@
 <section class="fml" id="eq-6-3">
 <h2><span class="num">(6.3)</span>填空语言模型（FIM）的训练目标<a class="anchor" href="#eq-6-3">#</a></h2>
 <p class="where"><b>出处</b>第 6 章 6.1.1 节 Language Modeling（Fill-in-the-Middle 任务）　<a href="../thellm/12-6-model-pre-training.html#6-1-1-language-modeling">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0126.png" alt="原书公式 6.3"><span class="cap">原书公式 6.3</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0126.png" width="1139" height="50" alt="原书公式 6.3"><span class="cap">原书公式 6.3</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -161,7 +161,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{u}_{\mathrm{prefix}}\)</td><td>前段</td><td>序列</td></tr>
 <tr><td>\(\mathbf{u}_{\mathrm{suffix}}\)</td><td>后段（拼到 prefix 之后，作为"已知的右侧上下文"）</td><td>序列</td></tr>
 <tr><td>\(\mathbf{u}_{\mathrm{middle}}\)</td><td>被挖掉的中段，是唯一的预测目标</td><td>序列</td></tr>
@@ -188,7 +188,7 @@
 <section class="fml" id="eq-6-4">
 <h2><span class="num">(6.4)</span>去噪自编码（DAE）的训练目标<a class="anchor" href="#eq-6-4">#</a></h2>
 <p class="where"><b>出处</b>第 6 章 6.1.2 节 Denoising Autoencoding（6.1.3 节 Mixture-of-Denoisers 是它的混合版本）　<a href="../thellm/12-6-model-pre-training.html#6-1-2-denoising-autoencoding">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0127.png" alt="原书公式 6.4"><span class="cap">原书公式 6.4</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0127.png" width="757" height="50" alt="原书公式 6.4"><span class="cap">原书公式 6.4</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -198,7 +198,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\tilde{\mathbf{u}}\)</td><td>加噪（corrupted）文本：随机遮蔽、删除或替换部分 token</td><td>长度通常 \(\le T\)，与 \(\mathbf{u}\) 词表相同</td></tr>
 <tr><td>\(P(\mathbf{u}\mid\tilde{\mathbf{u}})\)</td><td>去噪条件概率：给定带噪文本，原文是它的概率</td><td>标量，\(0&lt;P\le1\)</td></tr>
 <tr><td>\(\mathcal{L}_{\mathrm{DAE}}\)</td><td>去噪对数似然</td><td>标量（nat），越大越好</td></tr>
@@ -222,7 +222,7 @@
 <section class="fml" id="eq-6-5">
 <h2><span class="num">(6.5)</span>LLaMA 的参数量清点<a class="anchor" href="#eq-6-5">#</a></h2>
 <p class="where"><b>出处</b>第 6 章 6.4.1 节 Parameter Calculation　<a href="../thellm/12-6-model-pre-training.html#6-4-1-parameter-calculation">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0136.png" alt="原书公式 6.5"><span class="cap">原书公式 6.5</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0136.png" width="1013" height="61" alt="原书公式 6.5"><span class="cap">原书公式 6.5</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -231,7 +231,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(V\)</td><td>词表大小</td><td>标量，LLaMA-7B 为 \(32000\)</td></tr>
 <tr><td>\(H\)</td><td>隐藏状态维度</td><td>标量，\(4096\)</td></tr>
 <tr><td>\(H'\)</td><td>FFN 中间层维度</td><td>标量，\(11008\)（SwiGLU）</td></tr>
@@ -260,7 +260,7 @@
 <section class="fml" id="eq-6-6">
 <h2><span class="num">(6.6)</span>多头注意力层的训练计算量<a class="anchor" href="#eq-6-6">#</a></h2>
 <p class="where"><b>出处</b>第 6 章 6.4.2 节 Estimation of Training Cost　<a href="../thellm/12-6-model-pre-training.html#6-4-2-estimation-of-training-cost">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0140.png" alt="原书公式 6.6"><span class="cap">原书公式 6.6</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0140.png" width="1097" height="52" alt="原书公式 6.6"><span class="cap">原书公式 6.6</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -269,7 +269,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(B\)</td><td>批大小</td><td>标量</td></tr>
 <tr><td>\(T\)</td><td>序列长度</td><td>标量</td></tr>
 <tr><td>\(N\)</td><td>注意力头数</td><td>标量，\(D=H/N\)</td></tr>
@@ -298,7 +298,7 @@
 <section class="fml" id="eq-6-7">
 <h2><span class="num">(6.7)</span>线性变换层的计算量 = 6C × 参数量<a class="anchor" href="#eq-6-7">#</a></h2>
 <p class="where"><b>出处</b>第 6 章 6.4.2 节 Estimation of Training Cost　<a href="../thellm/12-6-model-pre-training.html#6-4-2-estimation-of-training-cost">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0141.png" alt="原书公式 6.7"><span class="cap">原书公式 6.7</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0141.png" width="1126" height="47" alt="原书公式 6.7"><span class="cap">原书公式 6.7</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -308,7 +308,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(C=BT\)</td><td>一个 batch 的 token 总数</td><td>标量</td></tr>
 <tr><td>\(\Phi_{\mathrm{lin}}\)</td><td>所有线性层权重矩阵的元素总数</td><td>标量（参数个数）</td></tr>
 <tr><td>\(X,W,Y\)</td><td>输入、权重、输出</td><td>\(X\in\mathbb{R}^{B\times T\times H}\)，\(W\in\mathbb{R}^{H\times H'}\)，\(Y\in\mathbb{R}^{B\times T\times H'}\)</td></tr>
@@ -331,7 +331,7 @@
 <section class="fml" id="eq-6-8">
 <h2><span class="num">(6.8)</span>开启激活重计算后的计算量 = 8C × 参数量<a class="anchor" href="#eq-6-8">#</a></h2>
 <p class="where"><b>出处</b>第 6 章 6.4.2 节 Estimation of Training Cost（6.3.3 节 Activation Recomputation）　<a href="../thellm/12-6-model-pre-training.html#6-4-2-estimation-of-training-cost">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0142.png" alt="原书公式 6.8"><span class="cap">原书公式 6.8</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0142.png" width="1126" height="47" alt="原书公式 6.8"><span class="cap">原书公式 6.8</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -340,7 +340,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(C=BT\)</td><td>一个 batch 的 token 总数</td><td>标量</td></tr>
 <tr><td>\(\Phi_{\mathrm{lin}}\)</td><td>线性层参数总数</td><td>标量</td></tr>
 <tr><td>\(P\)</td><td>全模型参数量（近似取 \(\Phi_{\mathrm{lin}}\approx P\)）</td><td>标量</td></tr>
@@ -367,7 +367,7 @@
 <section class="fml" id="eq-6-s1">
 <h2><span class="num">补充 A</span>线性 warmup + 余弦退火的学习率<a class="anchor" href="#eq-6-s1">#</a></h2>
 <p class="where"><b>出处</b>第 6 章 6.2.2 节 Learning Rate　<a href="../thellm/12-6-model-pre-training.html#6-2-2-learning-rate">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0130.png" alt="原书 Figure 6.2：线性衰减、余弦衰减、平方根反比衰减的学习率曲线"><span class="cap">原书 Figure 6.2：三种学习率衰减曲线</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0130.png" width="990" height="287" alt="原书 Figure 6.2：线性衰减、余弦衰减、平方根反比衰减的学习率曲线"><span class="cap">原书 Figure 6.2：三种学习率衰减曲线</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -376,7 +376,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\eta_t\)</td><td>第 \(t\) 步的学习率</td><td>标量，无量纲</td></tr>
 <tr><td>\(\eta_{\max}\)</td><td>峰值学习率</td><td>标量，LLM 常用 \(10^{-5}\sim10^{-4}\)（GPT-3 \(6\times10^{-5}\)，LLaMA \(1.5\times10^{-4}\)）</td></tr>
 <tr><td>\(\eta_{\min}\)</td><td>最终学习率，约为峰值的 10%</td><td>标量</td></tr>
@@ -404,7 +404,7 @@
 <section class="fml" id="eq-6-s2">
 <h2><span class="num">补充 B</span>Adam / AdamW 的更新规则与权重衰减<a class="anchor" href="#eq-6-s2">#</a></h2>
 <p class="where"><b>出处</b>第 6 章 6.2.3 节 Optimizer 与 6.2.4 节 Stable Optimization Techniques（Table 6.1）　<a href="../thellm/12-6-model-pre-training.html#6-2-3-optimizer">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0131.png" alt="原书公式：Adam 超参数 β1 = 0.9, β2 = 0.95, ε = 1e-8"><span class="cap">原书 6.2.3 节：Adam 的三个超参数</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0131.png" width="1028" height="55" alt="原书公式：Adam 超参数 β1 = 0.9, β2 = 0.95, ε = 1e-8"><span class="cap">原书 6.2.3 节：Adam 的三个超参数</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -414,7 +414,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(g_t\)</td><td>第 \(t\) 步的随机梯度（batch 采样引入噪声）</td><td>与 \(\theta\) 同形状的向量</td></tr>
 <tr><td>\(m_t,v_t\)</td><td>一阶矩（动量）、二阶矩（逐元素平方的滑动平均）</td><td>与 \(\theta\) 同形状；\(v\ge0\)</td></tr>
 <tr><td>\(\beta_1,\beta_2\)</td><td>衰减因子，\(0\le\beta_1,\beta_2&lt;1\)</td><td>无量纲；LLM 用 \(0.9, 0.95\)</td></tr>
@@ -444,7 +444,7 @@
 <section class="fml" id="eq-6-s3">
 <h2><span class="num">补充 C</span>梯度裁剪与混合精度的 loss scaling<a class="anchor" href="#eq-6-s3">#</a></h2>
 <p class="where"><b>出处</b>第 6 章 6.2.4 节 Stable Optimization Techniques 与 6.3.4 节 Mixed-Precision Training　<a href="../thellm/12-6-model-pre-training.html#6-3-4-mixed-precision-training">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0129.png" alt="原书 Table 6.1：各 LLM 的学习率、优化器、精度、权重衰减与梯度裁剪设置"><span class="cap">原书 Table 6.1：主流 LLM 的优化设置（GC 列即梯度裁剪阈值）</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0129.png" width="1151" height="814" alt="原书 Table 6.1：各 LLM 的学习率、优化器、精度、权重衰减与梯度裁剪设置"><span class="cap">原书 Table 6.1：主流 LLM 的优化设置（GC 列即梯度裁剪阈值）</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -456,7 +456,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(g\)</td><td>全模型拼接后的梯度向量</td><td>\(\mathbb{R}^{|\theta|}\)，即把每个参数.grad 拉平</td></tr>
 <tr><td>\(\|g\|_2\)</td><td>全局 2-范数（不是逐元素裁剪）</td><td>标量，通常 \(\gg1\)</td></tr>
 <tr><td>\(c\)</td><td>裁剪阈值，Table 6.1 的 GC 列，取 \(1.0\)（Baichuan-2 用 \(0.5\)、Falcon 用 \(0.4\)）</td><td>标量</td></tr>
@@ -488,8 +488,8 @@
 <nav class="chapnav" aria-label="上下页导航"><div class="chapnav-inner">
 <a class="" href="05-ch05-arch-c.html"><span class="lbl">上一章</span><span class="nm">Chapter 5 · 3/3　第 5 章 · 模型架构（3/3）</span></a><a class="next" href="07-ch06-pt-b.html"><span class="lbl">下一章</span><span class="nm">Chapter 6 · 2/2　第 6 章 · 预训练（2/2）</span></a>
 </div></nav>
-<script src="../assets/katex/katex.min.js"></script>
-<script src="../assets/katex/auto-render.min.js"></script>
-<script src="app.js"></script>
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>

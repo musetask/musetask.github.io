@@ -4,6 +4,9 @@ import json, os, html, re, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, '_src')
+
+sys.path.insert(0, os.path.join(os.path.dirname(ROOT), 'tools'))
+from htmlfmt import normalize  # noqa: E402  统一补 <img> 尺寸与 <th> scope
 TITLE = 'LLM 公式推导手册'
 SUB = '《Large Language Models》公式推导手册'
 
@@ -74,9 +77,9 @@ TAIL = '''</article>
 <nav class="chapnav" aria-label="上下页导航"><div class="chapnav-inner">
 {nav}
 </div></nav>
-<script src="../assets/katex/katex.min.js"></script>
-<script src="../assets/katex/auto-render.min.js"></script>
-<script src="app.js"></script>
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>
 '''
@@ -121,6 +124,7 @@ def build():
         out = HEAD.format(title=html.escape(page_title), sub=SUB)
         out += body.strip() + '\n'
         out += TAIL.format(nav=nav_html(i))
+        out = normalize(out, ROOT)
         open(os.path.join(ROOT, slug + '.html'), 'w', encoding='utf-8').write(out)
         n_eq = len(re.findall(r'<section class="fml"', body))
         n_supp = len(re.findall(r'<section class="fml supp"', body))
@@ -154,6 +158,7 @@ def build_index():
 '''
     out = HEAD.format(title=TITLE, sub=TITLE) + body + '\n' + TAIL.format(
         nav='<span class="none"></span>')
+    out = normalize(out, ROOT)
     open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(out)
     print('  ok index.html')
 

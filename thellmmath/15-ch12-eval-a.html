@@ -26,7 +26,7 @@
 
 <h2 id="toc">本页公式一览</h2>
 <table class="sym">
-<tr><th>编号</th><th>一句话</th><th>核心数学工具</th></tr>
+<tr><th scope="col">编号</th><th scope="col">一句话</th><th scope="col">核心数学工具</th></tr>
 <tr><td><a href="#eq-12-1">12.1</a></td><td>序列概率的自回归分解</td><td>概率链式法则 + 归纳</td></tr>
 <tr><td><a href="#eq-12-2">12.2</a></td><td>困惑度定义一：\(T\) 次根倒数</td><td>几何平均数</td></tr>
 <tr><td><a href="#eq-12-3">12.3</a></td><td>困惑度定义二：负对数平均的指数（\(=\ e^{\text{CE}}\)）</td><td>对数运算法则、数值稳定性</td></tr>
@@ -39,7 +39,7 @@
 
 <h2 id="notation">本页符号约定</h2>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>类型 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">类型 / 量纲</th></tr>
 <tr><td>\(\boldsymbol u=[u_1,\dots,u_T]\)</td><td>参考文本（reference）序列</td><td>随机变量，\(u_t\in\mathcal V\)</td></tr>
 <tr><td>\(T\)</td><td>token 数</td><td>正整数</td></tr>
 <tr><td>\(\boldsymbol u_{&lt;t}\)</td><td>前缀 \((u_1,\dots,u_{t-1})\)；\(t=1\) 时为空</td><td>\(\mathcal V^{t-1}\)</td></tr>
@@ -59,7 +59,7 @@
 <section class="fml" id="eq-12-1">
 <h2><span class="num">(12.1)</span>序列概率的自回归分解<a class="anchor" href="#eq-12-1">#</a></h2>
 <p class="where"><b>出处</b>第 12 章 12.1.1 节 Metrics for Language Modeling　<a href="../thellm/20-12-evaluation.html#12-1-1-common-evaluation-metrics">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0297.png" alt="原书公式 12.1"><span class="cap">原书公式 12.1</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0297.png" width="1177" height="167" alt="原书公式 12.1"><span class="cap">原书公式 12.1</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -68,7 +68,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\boldsymbol u\)</td><td>参考文本序列</td><td>\(\mathcal V^{T}\)</td></tr>
 <tr><td>\(u_t\)</td><td>第 \(t\) 个 token</td><td>\(\mathcal V\)</td></tr>
 <tr><td>\(\boldsymbol u_{&lt;t}\)</td><td>前 \(t-1\) 个 token 的前缀</td><td>\(\mathcal V^{t-1}\)；\(u_{&lt;1}=\emptyset\)</td></tr>
@@ -115,7 +115,7 @@
 <section class="fml" id="eq-12-2">
 <h2><span class="num">(12.2)</span>困惑度定义一：建模概率的 \(T\) 次根倒数<a class="anchor" href="#eq-12-2">#</a></h2>
 <p class="where"><b>出处</b>第 12 章 12.1.1 节 Perplexity　<a href="../thellm/20-12-evaluation.html#12-1-1-common-evaluation-metrics">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0298.png" alt="原书公式 12.2"><span class="cap">原书公式 12.2</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0298.png" width="727" height="57" alt="原书公式 12.2"><span class="cap">原书公式 12.2</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -124,7 +124,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathrm{PPL}\)</td><td>Perplexity，困惑度</td><td>标量，\(\ge1\)（因 \(P\le1\)）</td></tr>
 <tr><td>\(P(\boldsymbol u)\)</td><td>整句的（估计）建模概率</td><td>\(\in(0,1]\)，\(T\) 越大越小</td></tr>
 <tr><td>\(T\)</td><td>token 数。\(-\frac1T\) 就是"开 \(T\) 次方根"</td><td>正整数</td></tr>
@@ -162,7 +162,7 @@
 <section class="fml" id="eq-12-3">
 <h2><span class="num">(12.3)</span>困惑度定义二：平均负对数似然的指数（\(=e^{\mathrm{CE}}\)）<a class="anchor" href="#eq-12-3">#</a></h2>
 <p class="where"><b>出处</b>第 12 章 12.1.1 节 Perplexity（数值稳定形式）　<a href="../thellm/20-12-evaluation.html#12-1-1-common-evaluation-metrics">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0299.png" alt="原书公式 12.3"><span class="cap">原书公式 12.3</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0299.png" width="853" height="118" alt="原书公式 12.3"><span class="cap">原书公式 12.3</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -171,7 +171,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(-\frac1T\sum_t\log p_t\)</td><td>平均负对数似然 = 平均交叉熵 \( \mathrm{CE} \)</td><td>标量，单位 nat</td></tr>
 <tr><td>\(\exp(\cdot)\)</td><td>自然指数</td><td>单调函数，\(\mathbb R\to\mathbb R_{&gt;0}\)</td></tr>
 <tr><td>\(\mathrm{PPL}\)</td><td>困惑度</td><td>\(\in[1,\infty)\)</td></tr>
@@ -241,7 +241,7 @@
 <section class="fml" id="eq-12-4">
 <h2><span class="num">(12.4)</span>精确率 Precision<a class="anchor" href="#eq-12-4">#</a></h2>
 <p class="where"><b>出处</b>第 12 章 12.1.1 节 Metrics for Classification（二元混淆矩阵）　<a href="../thellm/20-12-evaluation.html#12-1-1-common-evaluation-metrics">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0301.png" alt="原书公式 12.4"><span class="cap">原书公式 12.4</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0301.png" width="746" height="90" alt="原书公式 12.4"><span class="cap">原书公式 12.4</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -250,10 +250,10 @@
 
 <h3>② 符号：混淆矩阵（原书 Table 12.2）</h3>
 <table class="sym">
-<tr><th></th><th colspan="2">预测类别（Predicted Class）</th></tr>
-<tr><th></th><th>正 Positive</th><th>负 Negative</th></tr>
-<tr><th rowspan="2">真实类别<br>（Actual Class）</th><th>正 Positive</th><td>\(TP\)　真阳性</td><td>\(FN\)　假阴性</td></tr>
-<tr><th>负 Negative</th><td>\(FP\)　假阳性</td><td>\(TN\)　真阴性</td></tr>
+<tr><th scope="col"></th><th scope="col" colspan="2">预测类别（Predicted Class）</th></tr>
+<tr><th scope="col"></th><th scope="col">正 Positive</th><th scope="col">负 Negative</th></tr>
+<tr><th scope="row" rowspan="2">真实类别<br>（Actual Class）</th><th scope="col">正 Positive</th><td>\(TP\)　真阳性</td><td>\(FN\)　假阴性</td></tr>
+<tr><th scope="row">负 Negative</th><td>\(FP\)　假阳性</td><td>\(TN\)　真阴性</td></tr>
 </table>
 <ul>
 <li>\(TP\)：实际为正、预测为正（猜对的正例）</li>
@@ -287,7 +287,7 @@
 <section class="fml" id="eq-12-5">
 <h2><span class="num">(12.5)</span>召回率 Recall<a class="anchor" href="#eq-12-5">#</a></h2>
 <p class="where"><b>出处</b>第 12 章 12.1.1 节 Recall　<a href="../thellm/20-12-evaluation.html#12-1-1-common-evaluation-metrics">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0302.png" alt="原书公式 12.5"><span class="cap">原书公式 12.5</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0302.png" width="729" height="90" alt="原书公式 12.5"><span class="cap">原书公式 12.5</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -296,7 +296,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">量纲</th></tr>
 <tr><td>\(TP\)</td><td>被找出来的真实正例</td><td>计数 \(\ge0\)</td></tr>
 <tr><td>\(FN\)</td><td>被漏掉的真实正例</td><td>计数 \(\ge0\)</td></tr>
 <tr><td>\(TP+FN\)</td><td>真实正例总数（与阈值无关）</td><td>计数</td></tr>
@@ -332,7 +332,7 @@
 <section class="fml" id="eq-12-6">
 <h2><span class="num">(12.6)</span>\(F_1\) 分数：精确率与召回率的调和平均<a class="anchor" href="#eq-12-6">#</a></h2>
 <p class="where"><b>出处</b>第 12 章 12.1.1 节 F1 Score　<a href="../thellm/20-12-evaluation.html#12-1-1-common-evaluation-metrics">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0303.png" alt="原书公式 12.6"><span class="cap">原书公式 12.6</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0303.png" width="784" height="92" alt="原书公式 12.6"><span class="cap">原书公式 12.6</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -341,7 +341,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">量纲</th></tr>
 <tr><td>\(\mathcal P,\mathcal R\)</td><td>精确率、召回率（见 12.4 / 12.5）</td><td>\([0,1]\)，且非同时为 0</td></tr>
 <tr><td>\(F_1\)</td><td>精确率与召回率的<strong>调和</strong>平均</td><td>\([0,1]\)</td></tr>
 <tr><td>\(F_\beta\)</td><td>加权版，\(\beta&gt;1\) 偏重召回</td><td>\([0,1]\)</td></tr>
@@ -412,7 +412,7 @@
 <section class="fml" id="eq-12-7">
 <h2><span class="num">(12.7)</span>BLEU：长度惩罚 × \(n\)-gram 精确率的加权几何平均<a class="anchor" href="#eq-12-7">#</a></h2>
 <p class="where"><b>出处</b>第 12 章 12.1.1 节 BLEU　<a href="../thellm/20-12-evaluation.html#12-1-1-common-evaluation-metrics">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0304.png" alt="原书公式 12.7"><span class="cap">原书公式 12.7</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0304.png" width="854" height="118" alt="原书公式 12.7"><span class="cap">原书公式 12.7</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -422,7 +422,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>量纲 / 取值</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">量纲 / 取值</th></tr>
 <tr><td>\(\mathcal C\)</td><td>候选译文（candidate，模型输出）</td><td>字符串，长度 \(l_c\)</td></tr>
 <tr><td>\(\mathcal R\)</td><td>参考译文集合（可能有多个参考）</td><td>集合，最短者长度 \(l_r\)</td></tr>
 <tr><td>\(N\)</td><td>最高的 \(n\)-gram 阶数（通常 4）</td><td>正整数</td></tr>
@@ -462,7 +462,7 @@
 
 <h3>④ 补充推导：\(p_n\) 的截断计数定义与"截断后的有效长度"</h3>
 <p class="where">原书把这条写成 12.9（在<a href="16-ch12-eval-b.html#eq-12-9">第 12 章 · 评测（2/2）</a>页正式展开），但 12.7 用到了它，所以这里把推导做完。</p>
-<div class="origin"><img src="../thellm/assets/fig-0306.png" alt="原书公式 12.9"><span class="cap">原书公式 12.9（补充推导）</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0306.png" width="1069" height="108" alt="原书公式 12.9"><span class="cap">原书公式 12.9（补充推导）</span></div>
 <div class="eq">
 \[ p_n=\frac{\sum_{n\text{-gram}\in\mathcal C}\min\big(\mathrm{count}_{\mathcal C}(n\text{-gram}),\ \max_{R\in\mathcal R}\mathrm{count}_{R}(n\text{-gram})\big)}{\sum_{n\text{-gram}\in\mathcal C}\mathrm{count}_{\mathcal C}(n\text{-gram})}, \]
 </div>
@@ -510,7 +510,7 @@ BLEU 就是一张"逐级通关表"：1-gram、2-gram、3-gram、4-gram 每一级
 <section class="fml" id="eq-12-8">
 <h2><span class="num">(12.8)</span>BLEU 的长度惩罚因子 BP<a class="anchor" href="#eq-12-8">#</a></h2>
 <p class="where"><b>出处</b>第 12 章 12.1.1 节 BLEU（Brevity Penalty）　<a href="../thellm/20-12-evaluation.html#12-1-1-common-evaluation-metrics">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0305.png" alt="原书公式 12.8"><span class="cap">原书公式 12.8</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0305.png" width="812" height="129" alt="原书公式 12.8"><span class="cap">原书公式 12.8</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -519,7 +519,7 @@ BLEU 就是一张"逐级通关表"：1-gram、2-gram、3-gram、4-gram 每一级
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">量纲</th></tr>
 <tr><td>\(l_c\)</td><td>候选译文的 token 长度</td><td>正整数</td></tr>
 <tr><td>\(l_r\)</td><td><strong>最短</strong>参考译文的 token 长度（多参考时取最短）</td><td>正整数</td></tr>
 <tr><td>\(\mathrm{BP}\)</td><td>长度惩罚因子</td><td>\((0,1]\)</td></tr>
@@ -579,8 +579,8 @@ BP 就是"交作业不能只写开头"的扣分规则：写够了（\(l_c&gt;l_r
 <nav class="chapnav" aria-label="上下页导航"><div class="chapnav-inner">
 <a class="" href="14-ch10-prompt.html"><span class="lbl">上一章</span><span class="nm">Chapter 10　第 10 章 · 提示工程</span></a><a class="next" href="16-ch12-eval-b.html"><span class="lbl">下一章</span><span class="nm">Chapter 12 · 2/2　第 12 章 · 评测（2/2）</span></a>
 </div></nav>
-<script src="../assets/katex/katex.min.js"></script>
-<script src="../assets/katex/auto-render.min.js"></script>
-<script src="app.js"></script>
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>

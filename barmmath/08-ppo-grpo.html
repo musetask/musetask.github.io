@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <title>第 8 章 · PPO 与 GRPO · barmmath</title>
 <link rel="stylesheet" href="../bllm/style.css">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
@@ -183,7 +184,7 @@ L^{\text{CLIP}}(\theta)\;=\;\min\Big(\,\rho\,A,\;\;\text{clip}(\rho,\,1-\epsilon
 <h2 class="deriv">8.6 PPO vs GRPO 对比</h2>
 
 <table>
-<thead><tr><th></th><th>PPO</th><th>GRPO</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">PPO</th><th scope="col">GRPO</th></tr></thead>
 <tbody>
 <tr><td>advantage 来源</td><td>critic + GAE</td><td>组内排名（见第 7 章）</td></tr>
 <tr><td>额外模型</td><td>value model</td><td>无</td></tr>

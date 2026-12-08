@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <meta name="generator" content="pdf2html2.py">
 <title>appendix A Introduction to PyTorch · Build a Large Language Model (From Scratch)</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f8f'/%3E%3Cpath d='M9 8h9a4.5 4.5 0 0 1 0 9H9zm0 9h9a4.5 4.5 0 0 1 0 9H9z' fill='%23fff'/%3E%3C/svg%3E">
@@ -28,7 +29,7 @@
 <p> One of the reasons PyTorch is so popular is its user-friendly interface and efficiency. Despite its accessibility, it doesn’t compromise on flexibility, allowing advanced users to tweak lower-level aspects of their models for customization and</p>
 <p><strong>251</strong></p>
 <div class="pdfpage" data-page="273">PDF p. 273</div>
-<figure><img src="assets/fig-0179.png" alt="" loading="lazy"></figure>
+<figure><img src="assets/fig-0179.png" width="654" height="127" alt="" loading="lazy"></figure>
 <p>optimization. In short, for many practitioners and researchers, PyTorch offers just the right balance between usability and features. </p>
 <h3 id="a-1-1-the-three-core-components-of-pytorch">A.1.1 The three core components of PyTorch<a class="anchor" href="#a-1-1-the-three-core-components-of-pytorch">#</a></h3>
 <p>PyTorch is a relatively comprehensive library, and one way to approach it is to focus on its three broad components, summarized in figure A.1. </p>
@@ -44,7 +45,7 @@
 <p>In the news, LLMs are often referred to as AI models. However, LLMs are also a type of deep neural network, and PyTorch is a deep learning library. Sound confusing? Let’s take a brief moment and summarize the relationship between these terms before we proceed. </p>
 <p> <em>AI</em> is fundamentally about creating computer systems capable of performing tasks that usually require human intelligence. These tasks include understanding natural language, recognizing patterns, and making decisions. (Despite significant progress, AI is still far from achieving this level of general intelligence.)</p>
 <div class="pdfpage" data-page="274">PDF p. 274</div>
-<figure><img src="assets/fig-0180.png" alt="" loading="lazy"><figcaption>Figure A.2 Deep learning is a  subcategory of machine learning  focused on implementing deep neural  networks. Machine learning is a  subcategory of AI that is concerned  with algorithms that learn from data. AI  is the broader concept of machines  being able to perform tasks that  typically require human intelligence.</figcaption></figure>
+<figure><img src="assets/fig-0180.png" width="491" height="168" alt="" loading="lazy"><figcaption>Figure A.2 Deep learning is a  subcategory of machine learning  focused on implementing deep neural  networks. Machine learning is a  subcategory of AI that is concerned  with algorithms that learn from data. AI  is the broader concept of machines  being able to perform tasks that  typically require human intelligence.</figcaption></figure>
 <p> <em>Machine learning</em> represents a subfield of AI, as illustrated in figure A.2, that focuses on developing and improving learning algorithms. The key idea behind machine learning is to enable computers to learn from data and make predictions or decisions without being explicitly programmed to perform the task. This involves developing algorithms that can identify patterns, learn from historical data, and improve their performance over time with more data and feedback.</p>
 <aside class="sidenote">Deep learning is machine learning with neural networks that have many layers.</aside>
 <p>Machine learning has been integral in the evolution of AI, powering many of the advancements we see today, including LLMs. Machine learning is also behind technologies like recommendation systems used by online retailers and streaming services, email spam filtering, voice recognition in virtual assistants, and even self-driving cars. The introduction and advancement of machine learning have significantly enhanced AI’s capabilities, enabling it to move beyond strict rule-based systems and adapt to new inputs or changing environments.</p>
@@ -52,7 +53,7 @@
 <p> The typical predictive modeling workflow (also referred to as <em>supervised learning</em>) in machine learning and deep learning is summarized in figure A.3. </p>
 <p> Using a learning algorithm, a model is trained on a training dataset consisting of examples and corresponding labels. In the case of an email spam classifier, for example, the training dataset consists of emails and their “spam” and “not spam” labels that a human identified. Then the trained model can be used on new observations (i.e., new emails) to predict their unknown label (“spam” or “not spam”). Of course, we also want to add a model evaluation between the training and inference stages to</p>
 <div class="pdfpage" data-page="275">PDF p. 275</div>
-<figure><img src="assets/fig-0181.png" alt="" loading="lazy"><figcaption>Figure A.3 The supervised learning workflow for predictive modeling  consists of a training stage where a model is trained on labeled examples  in a training dataset. The trained model can then be used to predict the  labels of new observations.</figcaption></figure>
+<figure><img src="assets/fig-0181.png" width="649" height="149" alt="" loading="lazy"><figcaption>Figure A.3 The supervised learning workflow for predictive modeling  consists of a training stage where a model is trained on labeled examples  in a training dataset. The trained model can then be used to predict the  labels of new observations.</figcaption></figure>
 <div class="plainbox"><p>TRAINING</p></div>
 <aside class="sidenote">In supervised learning, we train a model on a labeled dataset.</aside>
 <div class="plainbox"><p>INFERENCE</p></div>
@@ -63,9 +64,9 @@
 <h3 id="python-version">Python version <a class="anchor" href="#python-version">#</a></h3>
 <div class="plainbox"><p>Many scientific computing libraries do not immediately support the newest version of</p><p>Python. Therefore, when installing PyTorch, it’s advisable to use a version of Python</p><p>that is one or two releases older. For instance, if the latest version of Python is 3.13,</p><p>using Python 3.11 or 3.12 is recommended.</p></div>
 <div class="pdfpage" data-page="276">PDF p. 276</div>
-<figure><img src="assets/fig-0184.png" alt="" loading="lazy"></figure>
-<figure><img src="assets/fig-0182.png" alt="" loading="lazy"></figure>
-<figure><img src="assets/fig-0183.png" alt="" loading="lazy"><figcaption>Figure A.4 Access the PyTorch installation recommendation on https://pytorch.org to customize and select the  installation command for your system.</figcaption></figure>
+<figure><img src="assets/fig-0184.png" width="291" height="84" alt="" loading="lazy"></figure>
+<figure><img src="assets/fig-0182.png" width="1906" height="627" alt="" loading="lazy"></figure>
+<figure><img src="assets/fig-0183.png" width="1039" height="112" alt="" loading="lazy"><figcaption>Figure A.4 Access the PyTorch installation recommendation on https://pytorch.org to customize and select the  installation command for your system.</figcaption></figure>
 <p>For instance, there are two versions of PyTorch: a leaner version that only supports CPU computing and a full version that supports both CPU and GPU computing. If your machine has a CUDA-compatible GPU that can be used for deep learning (ideally, an NVIDIA T4, RTX 2080 Ti, or newer), I recommend installing the GPU version. Regardless, the default command for installing PyTorch in a code terminal is:</p>
 <div class="codeblock"><pre><code>pip install <span class="t-bi">torch</span></code></pre></div>
 <p>Suppose your computer supports a CUDA-compatible GPU. In that case, it will automatically install the PyTorch version that supports GPU acceleration via CUDA, assuming the Python environment you’re working on has the necessary dependencies (like <code>pip</code>) installed.</p>
@@ -103,7 +104,7 @@
 <h3 id="exercise-a-2">Exercise A.2<a class="anchor" href="#exercise-a-2">#</a></h3>
 <div class="plainbox"><p>Run the supplementary code at <a href="https://mng.bz/o05v" rel="noopener">https://mng.bz/o05v</a> that checks whether your envi-</p><p>ronment is set up correctly. </p></div>
 <div class="pdfpage" data-page="279">PDF p. 279</div>
-<figure><img src="assets/fig-0187.png" alt="" loading="lazy"></figure>
+<figure><img src="assets/fig-0187.png" width="631" height="471" alt="" loading="lazy"></figure>
 <h2 id="a-2-understanding-tensors">A.2 Understanding tensors<a class="anchor" href="#a-2-understanding-tensors">#</a></h2>
 <p>Tensors represent a mathematical concept that generalizes vectors and matrices to potentially higher dimensions. In other words, tensors are mathematical objects that can be characterized by their order (or rank), which provides the number of dimensions. For example, a scalar (just a number) is a tensor of rank 0, a vector is a tensor of rank 1, and a matrix is a tensor of rank 2, as illustrated in figure A.6.</p>
 <div class="codeblock"><pre><code><span class="t-num">2</span>
@@ -121,7 +122,7 @@
 <p>As mentioned earlier, PyTorch tensors are data containers for array-like structures. A scalar is a zero-dimensional tensor (for instance, just a number), a vector is a onedimensional tensor, and a matrix is a two-dimensional tensor. There is no specific term for higher-dimensional tensors, so we typically refer to a three-dimensional tensor as just a 3D tensor, and so forth. We can create objects of PyTorch’s <code>Tensor</code> class using the <code>torch.tensor</code> function as shown in the following listing.</p>
 <div class="pdfpage" data-page="280">PDF p. 280</div>
 <p class="listing-title"><span class="no">Listing A.1</span><span class="tl">Creating PyTorch tensors</span></p>
-<figure><img src="assets/fig-0188.png" alt="" loading="lazy"></figure>
+<figure><img src="assets/fig-0188.png" width="555" height="288" alt="" loading="lazy"></figure>
 <div class="codeblock"><pre><code><span class="t-kw">import</span> <span class="t-bi">torch</span></code></pre></div>
 <div class="codeblock"><details class="cnotes"><summary>代码旁注 4 条</summary><ul><li>Creates a zero-dimensional tensor (scalar) from a Python integer</li><li>Creates a one-dimensional tensor (vector) from a Python list</li><li>Creates a two-dimensional tensor from a nested Python list</li><li>Creates a three-dimensional tensor from a nested Python list</li></ul></details><pre><code>tensor0d <span class="t-op">=</span> <span class="t-bi">torch</span>.<span class="t-fn">tensor</span>(<span class="t-num">1</span>)
 tensor1d <span class="t-op">=</span> <span class="t-bi">torch</span>.<span class="t-fn">tensor</span>([<span class="t-num">1</span>, <span class="t-num">2</span>, <span class="t-num">3</span>])
@@ -198,9 +199,9 @@ tensor3d <span class="t-op">=</span> <span class="t-bi">torch</span>.<span class
 <p> A computational graph is a directed graph that allows us to express and visualize mathematical expressions. In the context of deep learning, a computation graph lays</p>
 <div class="pdfpage" data-page="283">PDF p. 283</div>
 <p class="listing-title">Listing A.2</p>
-<figure><img src="assets/fig-0190.png" alt="" loading="lazy"></figure>
+<figure><img src="assets/fig-0190.png" width="752" height="366" alt="" loading="lazy"></figure>
 <p class="listing-title">A logistic regression forward pass</p>
-<figure><img src="assets/fig-0189.png" alt="" loading="lazy"><figcaption>Figure A.7 A logistic regression forward pass as a computation graph. The input feature  x1 is multiplied by a model weight w1 and passed through an activation function σ after  adding the bias. The loss is computed by comparing the model output a with a given label y.</figcaption></figure>
+<figure><img src="assets/fig-0189.png" width="833" height="385" alt="" loading="lazy"><figcaption>Figure A.7 A logistic regression forward pass as a computation graph. The input feature  x1 is multiplied by a model weight w1 and passed through an activation function σ after  adding the bias. The loss is computed by comparing the model output a with a given label y.</figcaption></figure>
 <p>out the sequence of calculations needed to compute the output of a neural network— we will need this to compute the required gradients for backpropagation, the main training algorithm for neural networks.</p>
 <p> Let’s look at a concrete example to illustrate the concept of a computation graph. The code in the following listing implements the forward pass (prediction step) of a simple logistic regression classifier, which can be seen as a single-layer neural network. It returns a score between 0 and 1, which is compared to the true class label (0 or 1) when computing the loss.</p>
 <div class="codeblock"><details class="cnotes"><summary>代码旁注 6 条</summary><ul><li>This import statement is a common convention in PyTorch to prevent long lines of code.</li><li>Input feature</li><li>Weight parameter</li><li>Bias unit</li><li>Net input</li><li>Activation and output</li></ul></details><pre><code><span class="t-kw">import</span> <span class="t-bi">torch</span>.<span class="t-bi">nn</span>.functional <span class="t-kw">as</span> F <span class="t-kw">True</span> label
@@ -214,7 +215,7 @@ loss <span class="t-op">=</span> F.<span class="t-fn">binary_cross_entropy</span
 <p>If not all components in the preceding code make sense to you, don’t worry. The point of this example is not to implement a logistic regression classifier but rather to illustrate how we can think of a sequence of computations as a computation graph, as shown in figure A.7. </p>
 <p>In fact, PyTorch builds such a computation graph in the background, and we can use this to calculate gradients of a loss function with respect to the model parameters (here <em>w</em>1 and <em>b</em>) to train the model.</p>
 <div class="pdfpage" data-page="284">PDF p. 284</div>
-<figure><img src="assets/fig-0191.png" alt="" loading="lazy"><figcaption>Figure A.8 The most common way of computing the loss gradients in a  computation graph involves applying the chain rule from right to left, also called  reverse-model automatic differentiation or backpropagation. We start from the  output layer (or the loss itself) and work backward through the network to the input  layer. We do this to compute the gradient of the loss with respect to each parameter  (weights and biases) in the network, which informs how we update these  parameters during training.</figcaption></figure>
+<figure><img src="assets/fig-0191.png" width="789" height="604" alt="" loading="lazy"><figcaption>Figure A.8 The most common way of computing the loss gradients in a  computation graph involves applying the chain rule from right to left, also called  reverse-model automatic differentiation or backpropagation. We start from the  output layer (or the loss itself) and work backward through the network to the input  layer. We do this to compute the gradient of the loss with respect to each parameter  (weights and biases) in the network, which informs how we update these  parameters during training.</figcaption></figure>
 <h2 id="a-4-automatic-differentiation-made-easy">A.4 Automatic differentiation made easy<a class="anchor" href="#a-4-automatic-differentiation-made-easy">#</a></h2>
 <aside class="detail-link"><span class="tag">数学推导详解</span>手算原书没推导的那两个梯度 <code>-0.0898</code> / <code>-0.0817</code>，以及 sigmoid 导数为何饱和，见 <a href="14-appendix-a-introduction-to-pytorch-detail.html"><b>A.3–A.4 链式法则与自动微分</b></a>。全部推导页的索引见 <a href="math-detail.html">math-detail.html</a>。</aside>
 <p>If we carry out computations in PyTorch, it will build a computational graph internally by default if one of its terminal nodes has the <code>requires_grad</code> attribute set to <code>True</code>. This is useful if we want to compute gradients. Gradients are required when training neural networks via the popular backpropagation algorithm, which can be considered an implementation of the <em>chain rule</em> from calculus for neural networks, illustrated in figure A.8.</p>
@@ -250,16 +251,16 @@ grad_L_b <span class="t-op">=</span> <span class="t-fn">grad</span>(loss, b, ret
 <div class="codeblock"><pre><code>(<span class="t-fn">tensor</span>([<span class="t-op">-</span><span class="t-num">0.0898</span>]),)
 (<span class="t-fn">tensor</span>([<span class="t-op">-</span><span class="t-num">0.0817</span>]),)</code></pre></div>
 <div class="pdfpage" data-page="286">PDF p. 286</div>
-<figure><img src="assets/fig-0192.png" alt="" loading="lazy"><figcaption>Figure A.9 A multilayer perceptron with two hidden layers. Each node represents  a unit in the respective layer. For illustration purposes, each layer has a very small  number of nodes.</figcaption></figure>
+<figure><img src="assets/fig-0192.png" width="749" height="633" alt="" loading="lazy"><figcaption>Figure A.9 A multilayer perceptron with two hidden layers. Each node represents  a unit in the respective layer. For illustration purposes, each layer has a very small  number of nodes.</figcaption></figure>
 <p>I’ve provided you with a lot of information, and you may be overwhelmed by the calculus concepts, but don’t worry. While this calculus jargon is a means to explain PyTorch’s autograd component, all you need to take away is that PyTorch takes care of the calculus for us via the <code>.backward</code> method—we won’t need to compute any derivatives or gradients by hand.</p>
 <h2 id="a-5-implementing-multilayer-neural-networks">A.5 Implementing multilayer neural networks<a class="anchor" href="#a-5-implementing-multilayer-neural-networks">#</a></h2>
 <p>Next, we focus on PyTorch as a library for implementing deep neural networks. To provide a concrete example, let’s look at a multilayer perceptron, a fully connected neural network, as illustrated in figure A.9.</p>
 <p>When implementing a neural network in PyTorch, we can subclass the <code>torch.nn.Module</code> class to define our own custom network architecture. This <code>Module</code> base class provides a lot of functionality, making it easier to build and train models. For instance, it allows us to encapsulate layers and operations and keep track of the model’s parameters. </p>
 <p> Within this subclass, we define the network layers in the <code>__init__</code> constructor and specify how the layers interact in the forward method. The forward method describes how the input data passes through the network and comes together as a computation graph. In contrast, the backward method, which we typically do not need to implement ourselves, is used during training to compute gradients of the loss function given the model parameters (see section A.7). The code in the following listing implements a</p>
 <div class="pdfpage" data-page="287">PDF p. 287</div>
-<figure><img src="assets/fig-0193.png" alt="" loading="lazy"></figure>
+<figure><img src="assets/fig-0193.png" width="1009" height="206" alt="" loading="lazy"></figure>
 <p class="listing-title"><span class="no">Listing A.4</span><span class="tl">A multilayer perceptron with two hidden layers</span></p>
-<figure><img src="assets/fig-0194.png" alt="" loading="lazy"></figure>
+<figure><img src="assets/fig-0194.png" width="444" height="268" alt="" loading="lazy"></figure>
 <p>classic multilayer perceptron with two hidden layers to illustrate a typical usage of the</p>
 <p><code>Module</code> class.</p>
 <div class="codeblock"><details class="cnotes"><summary>代码旁注 1 条</summary><ul><li>Coding the number of inputs and outputs as variables allows us to reuse the same code for datasets with different numbers of features and classes</li></ul></details><pre><code><span class="t-kw">class</span> <span class="t-fn">NeuralNetwork</span>(<span class="t-bi">torch</span>.<span class="t-bi">nn</span>.Module):
@@ -363,7 +364,7 @@ out <span class="t-op">=</span> <span class="t-fn">model</span>(X)
 <div class="codeblock"><pre><code><span class="t-fn">tensor</span>([[<span class="t-num">0.3113</span>, <span class="t-num">0.3934</span>, <span class="t-num">0.2952</span>]]))</code></pre></div>
 <p>The values can now be interpreted as class-membership probabilities that sum up to 1. The values are roughly equal for this random input, which is expected for a randomly initialized model without training. </p>
 <div class="pdfpage" data-page="291">PDF p. 291</div>
-<figure><img src="assets/fig-0195.png" alt="" loading="lazy"></figure>
+<figure><img src="assets/fig-0195.png" width="1076" height="424" alt="" loading="lazy"></figure>
 <p class="listing-title"><span class="no">Listing A.5</span><span class="tl">Creating a small toy dataset</span></p>
 <h2 id="a-6-setting-up-efficient-data-loaders">A.6 Setting up efficient data loaders<a class="anchor" href="#a-6-setting-up-efficient-data-loaders">#</a></h2>
 <p>Before we can train our model, we have to briefly discuss creating efficient data loaders in PyTorch, which we will iterate over during training. The overall idea behind data loading in PyTorch is illustrated in figure A.10.</p>
@@ -408,7 +409,7 @@ train_ds <span class="t-op">=</span> <span class="t-fn">ToyDataset</span>(X_trai
 <div class="codeblock"><pre><code><span class="t-bi">print</span>(<span class="t-bi">len</span>(train_ds))</code></pre></div>
 <div class="pdfpage" data-page="293">PDF p. 293</div>
 <p class="listing-title"><span class="no">Listing A.7</span><span class="tl">Instantiating data loaders</span></p>
-<figure><img src="assets/fig-0196.png" alt="" loading="lazy"></figure>
+<figure><img src="assets/fig-0196.png" width="320" height="256" alt="" loading="lazy"></figure>
 <p>The result is</p>
 <p><code>5</code></p>
 <p>Now that we’ve defined a PyTorch <code>Dataset</code> class we can use for our toy dataset, we can use PyTorch’s <code>DataLoader</code> class to sample from it, as shown in the following listing.</p>
@@ -459,9 +460,9 @@ Batch <span class="t-num">2</span>: <span class="t-fn">tensor</span>([[ <span cl
 <p> However, if we are working with very small datasets, setting <code>num_workers</code> to 1 or larger may not be necessary since the total training time takes only fractions of a second anyway. So, if you are working with tiny datasets or interactive environments such as Jupyter notebooks, increasing <code>num_workers</code> may not provide any noticeable speedup. It may, in fact, lead to some problems. One potential problem is the overhead of spinning up multiple worker processes, which could take longer than the actual data loading when your dataset is small. </p>
 <p> Furthermore, for Jupyter notebooks, setting <code>num_workers</code> to greater than 0 can sometimes lead to problems related to the sharing of resources between different processes, resulting in errors or notebook crashes. Therefore, it’s essential to understand</p>
 <div class="pdfpage" data-page="295">PDF p. 295</div>
-<figure><img src="assets/fig-0197.png" alt="" loading="lazy"><figcaption>Figure A.11 Loading data without multiple workers (setting num_workers=0) will create a data loading  bottleneck where the model sits idle until the next batch is loaded (left). If multiple workers are enabled, the data  loader can queue up the next batch in the background (right).</figcaption></figure>
+<figure><img src="assets/fig-0197.png" width="1083" height="607" alt="" loading="lazy"><figcaption>Figure A.11 Loading data without multiple workers (setting num_workers=0) will create a data loading  bottleneck where the model sits idle until the next batch is loaded (left). If multiple workers are enabled, the data  loader can queue up the next batch in the background (right).</figcaption></figure>
 <p class="listing-title"><span class="no">Listing A.9</span><span class="tl">Neural network training in PyTorch</span></p>
-<figure><img src="assets/fig-0198.png" alt="" loading="lazy"></figure>
+<figure><img src="assets/fig-0198.png" width="563" height="200" alt="" loading="lazy"></figure>
 <p>the tradeoff and make a calculated decision on setting the <code>num_workers</code> parameter. When used correctly, it can be a beneficial tool but should be adapted to your specific dataset size and computational environment for optimal results.</p>
 <p> In my experience, setting <code>num_workers=4</code> usually leads to optimal performance on many real-world datasets, but optimal settings depend on your hardware and the code used for loading a training example defined in the <code>Dataset</code> class.</p>
 <h2 id="a-7-a-typical-training-loop">A.7 A typical training loop<a class="anchor" href="#a-7-a-typical-training-loop">#</a></h2>
@@ -475,7 +476,7 @@ num_epochs <span class="t-op">=</span> <span class="t-num">3for</span> epoch <sp
 
  model.<span class="t-fn">train</span>()</code></pre></div>
 <div class="pdfpage" data-page="296">PDF p. 296</div>
-<figure><img src="assets/fig-0199.png" alt="" loading="lazy"></figure>
+<figure><img src="assets/fig-0199.png" width="617" height="248" alt="" loading="lazy"></figure>
 <div class="codeblock"><pre><code> <span class="t-kw">for</span> batch_idx, (features, labels) <span class="t-kw">in</span> <span class="t-bi">enumerate</span>(train_loader):
  logits <span class="t-op">=</span> <span class="t-fn">model</span>(features)
 </code></pre></div>

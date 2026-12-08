@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <title>第 7 章 · Advantage · barmmath</title>
 <link rel="stylesheet" href="../bllm/style.css">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
@@ -126,7 +127,7 @@ s \;=\; \sqrt{\frac{1}{G}\sum_{i=1}^{G}(r_i-\bar r)^2}.
 
 <div class="tw">
 <table class="sym">
-<thead><tr><th></th><th>PPO</th><th>GRPO</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">PPO</th><th scope="col">GRPO</th></tr></thead>
 <tbody>
 <tr><td>advantage 来源</td><td>critic 回归估计 + GAE</td><td>同组 rollout 奖励的组内排名</td></tr>
 <tr><td>额外模型</td><td>reference + reward + critic</td><td>只有 reference（常省略）</td></tr>

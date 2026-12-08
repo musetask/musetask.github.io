@@ -21,6 +21,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "src")
+
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "tools"))
+from htmlfmt import normalize  # noqa: E402  统一补 <img> 尺寸与 <th> scope
 SITE_TITLE = "ESL 数学推导"
 BOOK = "The Elements of Statistical Learning"
 
@@ -427,7 +430,7 @@ def md_to_html(md, page_id):
             while i < n and lines[i].startswith("|"):
                 rows.append([c.strip() for c in lines[i].strip().strip("|").split("|")])
                 i += 1
-            th = "".join("<th>%s</th>" % inline(c) for c in head_cells)
+            th = "".join('<th scope="col">%s</th>' % inline(c) for c in head_cells)
             body = []
             for r in rows:
                 body.append("<tr>%s</tr>" % "".join("<td>%s</td>" % inline(c) for c in r))
@@ -624,7 +627,7 @@ def render_index(pages, totals):
                  r'<span class="nm">[^<]*</span></a>',
                  lambda m: nxt, new)
     with open(p, "w", encoding="utf-8") as fh:
-        fh.write(new)
+        fh.write(normalize(new, HERE))
     print("wrote index.html")
     return True
 
@@ -687,14 +690,14 @@ def main():
         del MATH_STASH[:]
         html_body = md_to_html(body, pid)
         with open(os.path.join(HERE, pid + ".html"), "w", encoding="utf-8") as fh:
-            fh.write(render(fm, html_body))
+            fh.write(normalize(render(fm, html_body), HERE))
         print("wrote", pid + ".html")
         secs = [s for s in collect_sections(html_body) if s["title"] != "§" or s["num"]]
         secs = [s for s in secs if len(s["title"]) > 1 or s["num"]]
         pages.append(dict(id=pid, n=fm.get("n", ""), title=fm.get("title", ""),
                           title_en=fm.get("title_en", ""), sections=secs))
     with open(os.path.join(HERE, "toc.html"), "w", encoding="utf-8") as fh:
-        fh.write(render_toc(pages))
+        fh.write(normalize(render_toc(pages), HERE))
     print("wrote toc.html")
     # 统计要算上所有分片，否则会漏掉大半公式
     eqs = sum(len(re.findall(r"\\eqno\{", open(f, encoding="utf-8").read()))

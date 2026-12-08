@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <title>数学推导详解 · 6.6–6.7 分类损失与 argmax · Build a Large Language Model (From Scratch)</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f8f'/%3E%3Cpath d='M9 8h9a4.5 4.5 0 0 1 0 9H9zm0 9h9a4.5 4.5 0 0 1 0 9H9z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -80,7 +81,7 @@
 
 <div class="tablewrap">
 <table>
-<thead><tr><th>\(z_0 - z_1\)</th><th>Accuracy</th><th>\(\dfrac{\partial \mathrm{Acc}}{\partial (z_0-z_1)}\)</th></tr></thead>
+<thead><tr><th scope="col">\(z_0 - z_1\)</th><th scope="col">Accuracy</th><th scope="col">\(\dfrac{\partial \mathrm{Acc}}{\partial (z_0-z_1)}\)</th></tr></thead>
 <tbody>
 <tr><td>0.001</td><td>1</td><td><b>0</b></td></tr>
 <tr><td>0.000</td><td>1</td><td><b>undefined</b>（跳变点）</td></tr>
@@ -117,7 +118,7 @@ y_b=0\ (\text{not spam})&:\quad -(1\cdot\log p_0 + 0\cdot\log p_1) = -\log p_0^{
 
 <div class="tablewrap">
 <table>
-<thead><tr><th>模型预测 \(p_1\)（spam 概率）</th><th>真实标签</th><th>CE 损失</th><th>准确率</th></tr></thead>
+<thead><tr><th scope="col">模型预测 \(p_1\)（spam 概率）</th><th scope="col">真实标签</th><th scope="col">CE 损失</th><th scope="col">准确率</th></tr></thead>
 <tbody>
 <tr><td>0.50（瞎猜）</td><td>spam</td><td>0.693</td><td>—</td></tr>
 <tr><td>0.99</td><td>spam</td><td><b>0.010</b></td><td>1</td></tr>
@@ -172,7 +173,7 @@ loss = F.cross_entropy(logits, target_batch)</code></pre>
 
 <div class="tablewrap">
 <table>
-<thead><tr><th></th><th>预训练</th><th>分类微调</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">预训练</th><th scope="col">分类微调</th></tr></thead>
 <tbody>
 <tr><td>监督信号</td><td>每个位置的下一个 token</td><td>整个序列的<b>一个</b>标签</td></tr>
 <tr><td>每样本监督项数</td><td>\(T\)（如 1024）</td><td>1</td></tr>
@@ -227,7 +228,7 @@ Test accuracy:       <span class="t-num">48.75</span>%</code></pre>
 
 <div class="tablewrap">
 <table>
-<thead><tr><th>检查点</th><th>Train loss</th><th>\(e^{\mathcal{L}}\)</th><th>解读</th></tr></thead>
+<thead><tr><th scope="col">检查点</th><th scope="col">Train loss</th><th scope="col">\(e^{\mathcal{L}}\)</th><th scope="col">解读</th></tr></thead>
 <tbody>
 <tr><td>Step 000000</td><td>2.153</td><td>8.61</td><td>强烈的错误信念，需大幅纠正</td></tr>
 <tr><td>Step 000050</td><td>0.617</td><td>1.85</td><td><b>已低于随机基线 0.693</b>，开始真正学习</td></tr>

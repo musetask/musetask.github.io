@@ -85,7 +85,7 @@ avg_logprob = -seq_logprob / num_answer_tokens
 
 <div class="tw">
 <table>
-<thead><tr><th></th><th>GRPO（Ch6）</th><th>蒸馏（Ch8）</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">GRPO（Ch6）</th><th scope="col">蒸馏（Ch8）</th></tr></thead>
 <tbody>
 <tr><td>目标</td><td>最大化 <i>好回答</i> 的联合概率</td><td>最小化 <i>参考答案</i> 的负对数似然</td></tr>
 <tr><td>聚合方式</td><td><code>sum</code></td><td><code>mean</code></td></tr>
@@ -149,7 +149,7 @@ answer_targets  = target_ids[first_answer_logit_idx:]
 
 <div class="tw">
 <table>
-<thead><tr><th>切片</th><th>数学意义</th></tr></thead>
+<thead><tr><th scope="col">切片</th><th scope="col">数学意义</th></tr></thead>
 <tbody>
 <tr><td><code>tok[:-1]</code> 作输入，<code>tok[1:]</code> 作标签</td><td>标准的 <b>next-token 错位</b>：位置 \(i\) 的预测对应位置 \(i+1\) 的 token。和你在 GPT-2 那本书里写过的一样</td></tr>
 <tr><td><code>[prompt_len-1:]</code></td><td>切掉 <b>prompt 部分</b>。原文：<i>the prompt is the context provided as input and not something we want the model to be penalized for reproducing</i></td></tr>
@@ -173,7 +173,7 @@ answer_targets  = target_ids[first_answer_logit_idx:]
 
 <div class="tw">
 <table>
-<thead><tr><th>方式</th><th>代码</th></tr></thead>
+<thead><tr><th scope="col">方式</th><th scope="col">代码</th></tr></thead>
 <tbody>
 <tr><td>手写</td><td><code>-seq_logprob / num_answer_tokens</code> → 1.68</td></tr>
 <tr><td>PyTorch</td><td><code>F.cross_entropy(answer_logits, answer_targets)</code> → 1.68</td></tr>
@@ -192,7 +192,7 @@ answer_targets  = target_ids[first_answer_logit_idx:]
 
 <div class="tw">
 <table>
-<thead><tr><th></th><th>硬蒸馏 hard distillation</th><th>软蒸馏 soft distillation</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">硬蒸馏 hard distillation</th><th scope="col">软蒸馏 soft distillation</th></tr></thead>
 <tbody>
 <tr><td>训练目标</td><td>teacher 的<b>文本 token</b></td><td>teacher 的<b>概率分布</b>（KL 散度）</td></tr>
 <tr><td>损失</td><td>交叉熵</td><td>\(D_{\text{KL}}(P_{\text{teacher}} \| P_{\text{student}})\)</td></tr>
@@ -212,7 +212,7 @@ answer_targets  = target_ids[first_answer_logit_idx:]
 <div class="tw">
 <table>
 <caption class="lbl">Table 8.1 · MATH-500 准确率</caption>
-<thead><tr><th>方法</th><th>Epoch</th><th>验证损失</th><th>准确率</th></tr></thead>
+<thead><tr><th scope="col">方法</th><th scope="col">Epoch</th><th scope="col">验证损失</th><th scope="col">准确率</th></tr></thead>
 <tbody>
 <tr><td>Base Qwen3 0.6B (Ch3)</td><td>—</td><td>—</td><td>15.2%</td></tr>
 <tr><td>Reasoning Qwen3 0.6B (Ch3)</td><td>—</td><td>—</td><td><b>48.2%</b></td></tr>
@@ -249,7 +249,7 @@ answer_targets  = target_ids[first_answer_logit_idx:]
 
 <div class="tw">
 <table>
-<thead><tr><th>训练</th><th>耗时</th><th>内存</th></tr></thead>
+<thead><tr><th scope="col">训练</th><th scope="col">耗时</th><th scope="col">内存</th></tr></thead>
 <tbody>
 <tr><td>蒸馏（Ch8）</td><td>约 <b>3 小时</b></td><td>约 <b>15 GB</b></td></tr>
 <tr><td>GRPO 几轮（Ch6）</td><td>约 <b>12 小时</b></td><td>约 <b>70 GB</b></td></tr>
@@ -264,7 +264,7 @@ answer_targets  = target_ids[first_answer_logit_idx:]
 <div class="tw">
 <table>
 <caption class="lbl">Table B.6 · 有无 think 标签的对比</caption>
-<thead><tr><th>Teacher</th><th>Epoch</th><th>验证损失</th><th>准确率</th></tr></thead>
+<thead><tr><th scope="col">Teacher</th><th scope="col">Epoch</th><th scope="col">验证损失</th><th scope="col">准确率</th></tr></thead>
 <tbody>
 <tr><td>DeepSeek-R1</td><td>1</td><td><b>0.5436</b> (0.5404)</td><td>31.8% (30.6%)</td></tr>
 <tr><td>Qwen3 235B-A22B</td><td>1</td><td><b>0.4043</b> (0.3130)</td><td>44.8% (45.0%)</td></tr>
@@ -307,7 +307,7 @@ Interestingly, the Qwen3 model has a <b>lower validation loss</b> when <code>&lt
 
 <div class="tw">
 <table>
-<thead><tr><th></th><th>GRPO (Ch6)</th><th>蒸馏 (Ch8)</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">GRPO (Ch6)</th><th scope="col">蒸馏 (Ch8)</th></tr></thead>
 <tbody>
 <tr><td>数据</td><td>在线采样（贵）</td><td>预生成（离线，一次性）</td></tr>
 <tr><td>同一个样本用几次</td><td>1 次</td><td><b>每个 epoch 一次</b>（2–3 遍）</td></tr>
@@ -328,7 +328,7 @@ Interestingly, the Qwen3 model has a <b>lower validation loss</b> when <code>&lt
 
 <div class="tw">
 <table>
-<thead><tr><th></th><th>SFT / 蒸馏</th><th>GRPO</th><th>RLHF</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">SFT / 蒸馏</th><th scope="col">GRPO</th><th scope="col">RLHF</th></tr></thead>
 <tbody>
 <tr><td>损失形式</td><td>\(-\frac{1}{T}\sum_t \log\pi(y_t)\)</td><td>\(-\frac{1}{N}\sum_i A_i \sum_t \log\pi(y_t)\)</td><td>PPO + 人类偏好奖励</td></tr>
 <tr><td>权重来源</td><td><b>全部 1</b></td><td>\(A_i\)（组内相对）</td><td>人类排序</td></tr>

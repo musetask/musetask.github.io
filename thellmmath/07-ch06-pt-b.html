@@ -26,7 +26,7 @@
 
 <h2 id="toc-b">本页公式一览</h2>
 <table class="sym">
-<tr><th>编号</th><th>一句话</th><th>核心数学工具</th></tr>
+<tr><th scope="col">编号</th><th scope="col">一句话</th><th scope="col">核心数学工具</th></tr>
 <tr><td><a href="#eq-6-9">6.9</a></td><td>训练总算力 \(\approx 6CP\)</td><td>矩阵乘法 FLOPs 计数 × 前向+反向</td></tr>
 <tr><td><a href="#eg-llama7b-cost">补充</a></td><td>LLaMA (7B) 训 10 亿 token 的 FLOPs 实例</td><td>代入法</td></tr>
 <tr><td><a href="#eq-6-10">6.10</a></td><td>训练时间 = FLOPs ÷ (GPU 数 × 单卡 FLOPS)</td><td>量纲分析、有效算力利用率</td></tr>
@@ -42,7 +42,7 @@
 
 <h2 id="symtab">本页符号约定</h2>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(P\)</td><td>模型参数总数（含嵌入层）</td><td>标量，\(10^7\sim10^{11}\)</td></tr>
 <tr><td>\(C\)</td><td>训练语料的总 token 数（\(C=BT\) 为一个 batch）</td><td>标量（token 个数）</td></tr>
 <tr><td>\(B\)</td><td>批大小（序列条数）</td><td>标量</td></tr>
@@ -90,7 +90,7 @@
 <section class="fml" id="eq-6-9">
 <h2><span class="num">(6.9)</span>训练总算力 \(\approx 6CP\)<a class="anchor" href="#eq-6-9">#</a></h2>
 <p class="where"><b>出处</b>第 6 章 6.4.2 节 Estimation of Training Cost　<a href="../thellm/12-6-model-pre-training.html#6-4-2-estimation-of-training-cost">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0143.png" alt="原书公式 6.9"><span class="cap">原书公式 6.9</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0143.png" width="788" height="47" alt="原书公式 6.9"><span class="cap">原书公式 6.9</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -100,7 +100,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(P\)</td><td>模型参数总数（线性变换权重占 95% 以上）</td><td>标量</td></tr>
 <tr><td>\(C\)</td><td>训练用到的总 token 数</td><td>标量（token 个数）</td></tr>
 <tr><td>\(H,N,D\)</td><td>隐藏维度、头数、单头维度，\(H=ND\)</td><td>标量</td></tr>
@@ -135,7 +135,7 @@
 </section>
 
 <h2 id="eg-llama7b-cost">补充实例：LLaMA (7B) 在 10 亿 token 上的算力</h2>
-<div class="origin"><img src="../thellm/assets/fig-0144.png" alt="原书 6.4.2 节算力实例（无编号公式）"><span class="cap">原书 6.4.2 节算力实例</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0144.png" width="762" height="59" alt="原书 6.4.2 节算力实例（无编号公式）"><span class="cap">原书 6.4.2 节算力实例</span></div>
 <div class="eq">
 \[ \text{FLOPs}_{\text{LLaMA(7B)}} \;=\; 6\times 6.74\times 10^{9}\times 10^{9}\;\approx\;4.04\times 10^{19} \]
 </div>
@@ -150,7 +150,7 @@
 <section class="fml" id="eq-6-10">
 <h2><span class="num">(6.10)</span>训练时间 = FLOPs ÷ (GPU 数 × 单卡 FLOPS)<a class="anchor" href="#eq-6-10">#</a></h2>
 <p class="where"><b>出处</b>第 6 章 6.4.3 节 Training Time Estimation　<a href="../thellm/12-6-model-pre-training.html#6-4-3-training-time-estimation">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0145.png" alt="原书公式 6.10"><span class="cap">原书公式 6.10</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0145.png" width="736" height="140" alt="原书公式 6.10"><span class="cap">原书公式 6.10</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -159,7 +159,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\text{FLOPs}_{\text{tot}}\)</td><td>由公式 6.9 给出的总算力</td><td>标量，无量纲计数</td></tr>
 <tr><td>\(n_{\text{gpu}}\)</td><td>参与训练的 GPU 数量</td><td>标量，如 2048</td></tr>
 <tr><td>\(\text{FLOPS}_{\text{gpu}}\)</td><td>单卡每秒浮点运算数</td><td>FLOP/s，如 \(3.12\times10^{14}\)</td></tr>
@@ -185,7 +185,7 @@
 <section class="fml" id="eq-6-11">
 <h2><span class="num">(6.11)</span>单卡激活显存（无并行、无重计算）<a class="anchor" href="#eq-6-11">#</a></h2>
 <p class="where"><b>出处</b>第 6 章 6.4.4 节 Training Memory Estimation　<a href="../thellm/12-6-model-pre-training.html#6-4-4-training-memory-estimation">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0147.png" alt="原书公式 6.11"><span class="cap">原书公式 6.11</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0147.png" width="1129" height="52" alt="原书公式 6.11"><span class="cap">原书公式 6.11</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -194,7 +194,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{X}\)</td><td>进入某层的隐状态</td><td>\(\mathbb{R}^{B\times T\times H}\)，fp16 占 \(2BTH\) 字节</td></tr>
 <tr><td>\(\mathbf{Q},\mathbf{K},\mathbf{V}\)</td><td>多头注意力的三个投影结果</td><td>各 \(\mathbb{R}^{B\times T\times H}\)，各 \(2BTH\) 字节</td></tr>
 <tr><td>\(\mathbf{Q}\mathbf{K}^{\top}\)</td><td>注意力分数矩阵</td><td>\(\mathbb{R}^{B\times N\times T\times T}\)，\(2BT^{2}N\) 字节</td></tr>
@@ -222,7 +222,7 @@
 <section class="fml" id="eq-6-12">
 <h2><span class="num">(6.12)</span>流水并行下的激活显存<a class="anchor" href="#eq-6-12">#</a></h2>
 <p class="where"><b>出处</b>第 6 章 6.4.4 节 Training Memory Estimation（Pipeline parallelism）　<a href="../thellm/12-6-model-pre-training.html#6-4-4-training-memory-estimation">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0148.png" alt="原书公式 6.12"><span class="cap">原书公式 6.12</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0148.png" width="1143" height="94" alt="原书公式 6.12"><span class="cap">原书公式 6.12</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -231,7 +231,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(N_P\)</td><td>流水并行度，模型被切成 \(N_P\) 个 stage</td><td>标量，\(N_P\mid L\)</td></tr>
 <tr><td>\(L/N_P\)</td><td>单卡持有的 decoder 层数</td><td>标量</td></tr>
 <tr><td>其余同 <a href="#eq-6-11">(6.11)</a></td><td>\(L,B,T,H,H',N,V\)</td><td>标量</td></tr>
@@ -252,7 +252,7 @@
 <h2 id="eg-zero">补充：参数与优化器状态的显存，以及 ZeRO 三阶段</h2>
 <p>公式 6.15 的第一项 \(16P/N_D\) 来自这里，先把 16 这个常数拆开。原书用<strong>混合精度</strong>（mixed precision，6.3.4 节）：前向/反向用 16 位（fp16/bf16，2 字节）算，但<strong>保留一份 fp32 主权重</strong>做更新。</p>
 <table class="sym">
-<tr><th>对象</th><th>精度</th><th>每参数字节</th><th>说明</th></tr>
+<tr><th scope="col">对象</th><th scope="col">精度</th><th scope="col">每参数字节</th><th scope="col">说明</th></tr>
 <tr><td>模型参数 \(\theta\)</td><td>fp16（更新时转 fp32 算）</td><td>2</td><td>参与前向反向的副本</td></tr>
 <tr><td>梯度 \(\Delta\theta\)</td><td>fp16</td><td>2</td><td>反向累加得到</td></tr>
 <tr><td>fp32 主权重</td><td>fp32</td><td>4</td><td>累积小更新量，防止 fp16 下 \(10^{-3}\) 级更新被舍入吞掉</td></tr>
@@ -265,7 +265,7 @@
 <li><b>ZeRO-1（优化器状态分片）。</b>只把 3 份 fp32 状态切开，每卡 \( (2+2)P+(4+4+4)\dfrac{P}{N_D}=4P+12\dfrac{P}{N_D}\)。当 \(N_D\) 很大时 \(\to4P\)，是原来的 \(1/4\)。</li>
 <li><b>ZeRO-2（再加梯度分片）。</b>\( 2P+(2+4+4+4)\dfrac{P}{N_D}=2P+14\dfrac{P}{N_D}\)，极限 \(2P\)，约 \(1/8\)。</li>
 <li><b>ZeRO-3（再加参数分片）。</b>\( 16\dfrac{P}{N_D}\)，极限趋近 0，是原来的
-<div class="origin"><img src="../thellm/assets/fig-0146.png" alt="原书 6.4.4 节 ZeRO-3 缩减比例（无编号公式）"><span class="cap">原书 6.4.4 节：ZeRO-3 相对不用 ZeRO 的缩减比例</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0146.png" width="73" height="64" alt="原书 6.4.4 节 ZeRO-3 缩减比例（无编号公式）"><span class="cap">原书 6.4.4 节：ZeRO-3 相对不用 ZeRO 的缩减比例</span></div>
 </li>
 </ol>
 <div class="note"><b>这就是"7B 模型要多少显存"的答案</b>训练一个 7B 模型，参数与优化器状态至少要 \(16\times7\times10^{9}=1.12\times10^{11}\) 字节 \(\approx112\) GB（按 LLaMA 实测 \(P=6.74\times10^9\) 则约 108 GB / 100.6 GiB）。单张 80GB 卡装不下，所以 7B 全参训练至少 2 卡起步；用 ZeRO-3 + 4 卡可把这一项压到约 28 GB/卡。</div>
@@ -275,8 +275,8 @@
 <section class="fml" id="eq-6-13">
 <h2><span class="num">(6.13)</span>张量并行下的激活显存<a class="anchor" href="#eq-6-13">#</a></h2>
 <p class="where"><b>出处</b>第 6 章 6.4.4 节 Training Memory Estimation（Tensor parallelism）　<a href="../thellm/12-6-model-pre-training.html#6-4-4-training-memory-estimation">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0150.png" alt="原书公式 6.13"><span class="cap">原书公式 6.13</span></div>
-<div class="origin"><img src="../thellm/assets/fig-0149.png" alt="原书 6.4.4 节张量并行中被切分的激活列表（无编号公式）"><span class="cap">原书 6.4.4 节：可被切分的激活张量</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0150.png" width="850" height="142" alt="原书公式 6.13"><span class="cap">原书公式 6.13</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0149.png" width="984" height="50" alt="原书 6.4.4 节张量并行中被切分的激活列表（无编号公式）"><span class="cap">原书 6.4.4 节：可被切分的激活张量</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -285,7 +285,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(N_T\)</td><td>张量并行度，权重矩阵按行/列切 \(N_T\) 份</td><td>标量</td></tr>
 <tr><td>可切分张量</td><td>\(\mathbf{Q},\mathbf{K},\mathbf{V}\)、\(\mathrm{Concat}(\mathrm{head}_1,\dots,\mathrm{head}_N)\)、\(\mathbf{Q}\mathbf{K}^{\top}\)、\(\mathbf{W}_G\mathbf{X}\)、\(\mathbf{W}_U\mathbf{X}\)、\(\sigma(\mathbf{X}\mathbf{W}_U)\)</td><td>各 \(2BTH\)、\(2BTH'\)、\(2BT^{2}N\)</td></tr>
 <tr><td>不可切分张量</td><td>多头注意力层输入、FFN 层输入、两个归一化层输入</td><td>各 \(2BTH\)，共 4 份</td></tr>
@@ -327,7 +327,7 @@
 <section class="fml" id="eq-6-14">
 <h2><span class="num">(6.14)</span>激活重计算后的激活显存<a class="anchor" href="#eq-6-14">#</a></h2>
 <p class="where"><b>出处</b>第 6 章 6.4.4 节 Training Memory Estimation（Activation recomputation）　<a href="../thellm/12-6-model-pre-training.html#6-3-3-activation-recomputation">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0151.png" alt="原书公式 6.14"><span class="cap">原书公式 6.14</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0151.png" width="903" height="47" alt="原书公式 6.14"><span class="cap">原书公式 6.14</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -336,7 +336,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(2BTH\)</td><td>每层只保留该层<strong>输入</strong> \(\mathbf{X}\) 的 fp16 副本</td><td>字节</td></tr>
 <tr><td>\(4BTH\)</td><td>末尾的 \(\mathbf{Y}^{L}\)：最终归一化输入 + 词表映射输入</td><td>字节</td></tr>
 <tr><td>\(4BTV\)</td><td>softmax 输入 \(\mathbf{Y}^{L}\mathbf{W}^{L}\) 的 fp32 副本</td><td>字节</td></tr>
@@ -362,7 +362,7 @@
 <section class="fml" id="eq-6-15">
 <h2><span class="num">(6.15)</span>单卡总显存（ZeRO-3 + FlashAttention + 重计算）<a class="anchor" href="#eq-6-15">#</a></h2>
 <p class="where"><b>出处</b>第 6 章 6.4.4 节 Training Memory Estimation（Example）　<a href="../thellm/12-6-model-pre-training.html#6-4-4-training-memory-estimation">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0152.png" alt="原书公式 6.15"><span class="cap">原书公式 6.15</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0152.png" width="687" height="72" alt="原书公式 6.15"><span class="cap">原书公式 6.15</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -372,7 +372,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(16P/N_D\)</td><td>参数 + 梯度 + 优化器状态（ZeRO-3 全分片）</td><td>字节</td></tr>
 <tr><td>\((4+2L)BTH\)</td><td>激活显存（开重计算、FlashAttention，故无 \(BT^2N\) 项）</td><td>字节</td></tr>
 <tr><td>\(12BTV\)</td><td>\(4BTV\)：softmax 的 fp32 输入；\(8BTV\)：Transformers 库实现 softmax 时的额外中间量（相当于输入的两倍）</td><td>字节</td></tr>
@@ -399,7 +399,7 @@
 </section>
 
 <h2 id="eg-llama7b-mem">补充实例：LLaMA (7B) 双卡 A800-80G 的显存账</h2>
-<div class="origin"><img src="../thellm/assets/fig-0153.png" alt="原书 6.4.4 节 LLaMA(7B) 显存实例（无编号公式）"><span class="cap">原书 6.4.4 节：LLaMA (7B) 每卡显存合计</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0153.png" width="846" height="48" alt="原书 6.4.4 节 LLaMA(7B) 显存实例（无编号公式）"><span class="cap">原书 6.4.4 节：LLaMA (7B) 每卡显存合计</span></div>
 <ol class="steps">
 <li><b>参数与优化器状态。</b>\(L=32\)、\(H=4096\)、\(P\approx6.74\times10^9\)，2 卡数据并行（\(N_D=2\)）：\(\frac{16P}{N_D}\approx5.39\times10^{10}\) 字节 \(\approx50.20\) GB。</li>
 <li><b>激活。</b>\(B=8,T=2048,V=32000\)：\((4+2L)BTH+4BTV=(4+2\times32)\times8\times2048\times4096+4\times8\times2048\times32000\approx6.66\times10^{9}\) 字节 \(\approx6.20\) GB。</li>
@@ -411,7 +411,7 @@
 
 <h2 id="wrap-up">把这一页串起来</h2>
 <table class="sym">
-<tr><th>我想做的事</th><th>用哪条公式</th><th>关键旋钮</th></tr>
+<tr><th scope="col">我想做的事</th><th scope="col">用哪条公式</th><th scope="col">关键旋钮</th></tr>
 <tr><td>估算总账（FLOPs）</td><td><a href="#eq-6-9">(6.9)</a> \(6CP\)</td><td>\(P\)、\(C\)、是否重计算</td></tr>
 <tr><td>估算工期</td><td><a href="#eq-6-10">(6.10)</a></td><td>卡数、有效 FLOPS（30–70% 峰值）</td></tr>
 <tr><td>估算单卡显存</td><td><a href="#eq-6-15">(6.15)</a></td><td>\(N_D\)、\(B\)、是否 ZeRO-3/重计算</td></tr>
@@ -425,8 +425,8 @@
 <nav class="chapnav" aria-label="上下页导航"><div class="chapnav-inner">
 <a class="" href="06-ch06-pt-a.html"><span class="lbl">上一章</span><span class="nm">Chapter 6 · 1/2　第 6 章 · 预训练（1/2）</span></a><a class="next" href="08-ch07-sft.html"><span class="lbl">下一章</span><span class="nm">Chapter 7　第 7 章 · 指令微调</span></a>
 </div></nav>
-<script src="../assets/katex/katex.min.js"></script>
-<script src="../assets/katex/auto-render.min.js"></script>
-<script src="app.js"></script>
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>

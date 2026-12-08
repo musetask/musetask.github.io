@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <title>DeepSeek 架构演进：从 V1 到 V4.1 Flash · 中文学习笔记</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f8f'/%3E%3Cpath d='M9 8h9a4.5 4.5 0 0 1 0 9H9zm0 9h9a4.5 4.5 0 0 1 0 9H9z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -101,11 +102,11 @@
 <h2 id="s8">八、V4.1 Flash：把 KV cache 压缩推向极限</h2>
 <p>zartbot 对官方技术报告的解读。V4.1 Flash 是 552B 的多模态 MoE，目标只有一个：KV cache 压到极限，手段是三处（CED 砍 prefill、CSA2 砍 KV、FP4 砍位宽）：</p>
 <figure>
-<img src="assets/img/z-v41-architecture.png" alt="DeepSeek-V4.1-Flash 整体架构：Causal Encoder 与 Decoder 两侧的层配置与跨层数据流">
+<img src="assets/img/z-v41-architecture.png" width="885" height="465" alt="DeepSeek-V4.1-Flash 整体架构：Causal Encoder 与 Decoder 两侧的层配置与跨层数据流">
 <figcaption>V4.1 Flash 整体架构。<b>左侧 Causal Encoder</b>：2 层 SWA 之后是 3 个宏块，每块 = <code>CSA2(2, Full)</code> + MoE + <code>CSA2(2, Reuse)</code> ×5；<b>右侧 Decoder</b>：<code>CSA2(1, Full)</code> 起手 + 4 个 Reindex 块，压缩比全为 1。<b>全网只有 4 个层真正产出 Main KV</b>（<code>kv_source_layers=[2,8,14,20]</code>）——这正是 890 B/token 的来源。底部两条箭头是 CED 与层次化稀疏索引器。出处：zartbot 1.2 节</figcaption>
 </figure>
 <figure>
-<img src="assets/img/z-agentic-prefill-cache-miss.png" alt="示意图：工具调用结果作为下一轮模型输入，prompt 不断增长，命中缓存则只 prefill 新后缀">
+<img src="assets/img/z-agentic-prefill-cache-miss.png" width="1166" height="478" alt="示意图：工具调用结果作为下一轮模型输入，prompt 不断增长，命中缓存则只 prefill 新后缀">
 <figcaption>为什么要死磕 KV 存储：agent 循环里工具结果是<b>下一轮 prompt 的一部分</b>，prompt 一轮轮变长。命中缓存只需 prefill 新后缀，未命中就得重算全部未缓存上下文——<b>长历史 + 大工具输出会把未命中 prefill 的开销成倍放大</b>。这解释了 1.1 节"持久化与搬运成为瓶颈"的动机。出处：zartbot 1.1 节</figcaption>
 </figure>
 <ul>
@@ -114,11 +115,11 @@
 <li><b>Engram + DSpark</b>：Engram 是条件记忆（n-gram 表格注入，挂在第 1 和第 14 层，两张表约 3.84 亿行）；DSpark 是推测解码——<b>一次并行起草 5 个 draft 位置</b>（<code>dspark_block_size=5</code>），草稿侧是挂在主干第 37/38/39 层的 3 个 SWA-128 block、每层用 128 个路由专家取 Top-3 的小 MoE，读主干层入口处 4 条残差流的均值作为输入。难点不在起草模型本身，而在两处：并行起草让接受率沿块衰减（草稿模型一次前向产出全部位置 logits，每个位置都在对所有可能的前置 token 做边缘化），以及高并发下把长草稿整块丢给目标模型验证会挤占批处理容量、拉低系统总吞吐。解法是<b>半自回归起草</b>（重并行主干拿高起点 + 极轻串行头建模块内依赖）和<b>置信度调度</b>（模型自己预测每个草稿的存活概率，按真实硬件吞吐曲线决定验证多长）。<a href="dspark.html">→ 完整拆解见投机解码与 DSpark</a></li>
 </ul>
 <figure>
-<img src="assets/img/z-engram-injection-points.png" alt="Causal Encoder 中 Engram 的两个注入位置与 CSA2 跨层复用的落点">
+<img src="assets/img/z-engram-injection-points.png" width="880" height="284" alt="Causal Encoder 中 Engram 的两个注入位置与 CSA2 跨层复用的落点">
 <figcaption>Engram 与 CSA2 的注入位置（对应 <code>engram_layer_ids=[1,14]</code>）。注意注入点都<b>刻意避开</b>产出 Main KV 的 Full 层——否则会污染被下游 5 层共享的那份缓存。出处：zartbot 2.3.3 节</figcaption>
 </figure>
 <figure>
-<img src="assets/img/z-engram-compare.png" alt="原版 Engram 与 V4.1 Flash Engram 的结构对比，含 n-gram 表、门控与卷积精炼的差异">
+<img src="assets/img/z-engram-compare.png" width="1564" height="1121" alt="原版 Engram 与 V4.1 Flash Engram 的结构对比，含 n-gram 表、门控与卷积精炼的差异">
 <figcaption>Engram 从原版到 V4.1 Flash 的三处改动：<b>①n-gram 从 {2,3} 扩到 {2,3,4}</b>，每表从 BF16/dim 80 换成 FP8/dim 256，拼接后从 1280 维涨到 6144 维；<b>②key 与 value 的两个 Linear 合成一个 <code>Linear wkv</code></b>（4 个 key 共享一个 value），6144→25600 一次算完；<b>③把门控从 \(\alpha=\sigma(\mathrm{RMS}(h)^{\top}\mathrm{RMS}(k)/\sqrt d)\) 换成带符号平方根的 \(g=\sigma(\mathrm{sign}(s)\sqrt{|s|})\)，并<b>直接去掉 Conv1D+SiLU 的短卷积精炼</b>——原文给的理由是它在推理软件栈复杂度与收益之间的取舍不划算。此外训练侧还用了<b>动量更新 + Sinkhorn Balance</b> 来优化 Engram embedding。出处：zartbot 2.4.2 节</figcaption>
 </figure>
 
@@ -131,15 +132,15 @@
 <li><b>两层 MLP</b>：投影到语言主干维度，插回文本序列。</li>
 </ol>
 <figure>
-<img src="assets/img/z-vision-pixel-unshuffle.png" alt="图：把 9 个相邻 patch 特征合并进同一个宽向量并下采样">
+<img src="assets/img/z-vision-pixel-unshuffle.png" width="1136" height="588" alt="图：把 9 个相邻 patch 特征合并进同一个宽向量并下采样">
 <figcaption>空间重排：<b>3×3 邻域的 9 个特征装进同一个宽向量</b>，实现 <code>vision_downsample_ratio=3</code> 对应的 <b>9 倍 token 削减</b>。出处：zartbot 2.1 节</figcaption>
 </figure>
 <figure>
-<img src="assets/img/z-vision-spatial-rearrange.png" alt="图：空间重排与压缩投影后送入 LLM">
+<img src="assets/img/z-vision-spatial-rearrange.png" width="535" height="293" alt="图：空间重排与压缩投影后送入 LLM">
 <figcaption>重排后的高分辨率特征经压缩投影进入 LLM。出处：zartbot 2.1 节</figcaption>
 </figure>
 <figure>
-<img src="assets/img/z-vision-span-markers.png" alt="图：图像 token span 内插入行分隔符与起止标记">
+<img src="assets/img/z-vision-span-markers.png" width="1179" height="373" alt="图：图像 token span 内插入行分隔符与起止标记">
 <figcaption>图像 token span 还要补标记：<b>每行一个 <code>IMAGE_NEW_LINE</code>，再加 <code>IMAGE_START</code> / <code>IMAGE_END</code></b>。这就是为什么论文说"支持约 1344×1344 分辨率"——它实际由 1024 的 token 预算卡住：一张恰好算出 1024 token 的图，因为要加标记会被缩到 964，加 31 个行标记和 2 个起止标记共 <b>994 token</b>。出处：zartbot 2.1 节</figcaption>
 </figure>
 <div class="prereq"><span class="tag">多模态的 aux-loss-free 负载均衡</span>

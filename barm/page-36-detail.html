@@ -98,7 +98,7 @@ c_k - q_k = \big(q_1 + q_2 + \cdots + q_{k-1} + q_k\big) - q_k = q_1 + q_2 + \cd
 
 <div class="tw">
 <table>
-<thead><tr><th>token（降序）</th><th>\(q_i\)</th><th>\(c_i\)</th><th>\(c_i - q_i\)</th><th>\(&lt; 0.8\) ?</th><th>保留</th></tr></thead>
+<thead><tr><th scope="col">token（降序）</th><th scope="col">\(q_i\)</th><th scope="col">\(c_i\)</th><th scope="col">\(c_i - q_i\)</th><th scope="col">\(&lt; 0.8\) ?</th><th scope="col">保留</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>0.4538</td><td>0.4538</td><td>0.0000</td><td>✓</td><td>✅</td></tr>
 <tr><td>2</td><td>0.2752</td><td>0.7290</td><td>0.4538</td><td>✓</td><td>✅</td></tr>
@@ -166,7 +166,7 @@ renormalized = filtered / denom
 
 <div class="tw">
 <table>
-<thead><tr><th></th><th>temperature</th><th>top-p</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">temperature</th><th scope="col">top-p</th></tr></thead>
 <tbody>
 <tr><td>作用位置</td><td>softmax <b>之前</b>，缩放 logits</td><td>softmax <b>之后</b>，截断概率</td></tr>
 <tr><td>控制什么</td><td>分布的<b>整体陡峭程度</b></td><td><b>候选集合的大小</b></td></tr>

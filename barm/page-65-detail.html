@@ -62,7 +62,7 @@ A_i = \frac{r_i - \mu_r}{\sigma_r + \epsilon}
 
 <div class="tw">
 <table>
-<thead><tr><th>\(r_i\)</th><th>\(A_i\)</th></tr></thead>
+<thead><tr><th scope="col">\(r_i\)</th><th scope="col">\(A_i\)</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>+0.8659</td></tr>
 <tr><td>1</td><td>+0.8659</td></tr>
@@ -94,7 +94,7 @@ A_i = \frac{r_i - \mu_r}{\sigma_r + \epsilon}
 
 <div class="tw">
 <table>
-<thead><tr><th>adv_std</th><th>含义</th><th>训练影响</th></tr></thead>
+<thead><tr><th scope="col">adv_std</th><th scope="col">含义</th><th scope="col">训练影响</th></tr></thead>
 <tbody>
 <tr><td>≈ 1.0</td><td>信号尺度良好</td><td>✅ 稳定，通常伴随有效更新</td></tr>
 <tr><td>非常小</td><td>学习信号消失</td><td>⚠️ 常伴随 reward collapse（全对/全错）</td></tr>
@@ -148,7 +148,7 @@ H_{\max} = -\sum_{v=1}^{|V|}\frac{1}{|V|}\log\frac{1}{|V|}
 
 <div class="tw">
 <table>
-<thead><tr><th>分布</th><th>熵</th><th>行为</th></tr></thead>
+<thead><tr><th scope="col">分布</th><th scope="col">熵</th><th scope="col">行为</th></tr></thead>
 <tbody>
 <tr><td>全部质量集中在一个 token</td><td>\(H = 0\)</td><td>完全确定性，<code>argmax</code> 退化情形</td></tr>
 <tr><td>质量均匀分布</td><td>\(H = \log|V|\)</td><td>完全随机</td></tr>
@@ -162,7 +162,7 @@ H_{\max} = -\sum_{v=1}^{|V|}\frac{1}{|V|}\log\frac{1}{|V|}
 
 <div class="tw">
 <table>
-<thead><tr><th>熵范围</th><th>解释</th></tr></thead>
+<thead><tr><th scope="col">熵范围</th><th scope="col">解释</th></tr></thead>
 <tbody>
 <tr><td>≈ 0 – 0.5</td><td>一个 token 主导，模型高度自信，近似确定性</td></tr>
 <tr><td>≈ 1 – 2</td><td>概率分散在合理数量的 token 上，稳定训练的典型状态</td></tr>
@@ -193,7 +193,7 @@ entropy  = torch.<span class="tok-fn">sum</span>(-(probs * logprobs))
 
 <div class="tw">
 <table>
-<thead><tr><th>\(v\)</th><th>\(p_v\)</th><th>\(\log p_v\)</th><th>\(-p_v \log p_v\)</th></tr></thead>
+<thead><tr><th scope="col">\(v\)</th><th scope="col">\(p_v\)</th><th scope="col">\(\log p_v\)</th><th scope="col">\(-p_v \log p_v\)</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>0.1295</td><td>−2.0442</td><td>0.2647</td></tr>
 <tr><td>2</td><td>0.0090</td><td>−4.7109</td><td>0.0424</td></tr>
@@ -254,7 +254,7 @@ P(v) = \exp(\log P(v))
 
 <div class="tw">
 <table>
-<thead><tr><th>熵的状态</th><th>诊断</th><th>可能原因</th></tr></thead>
+<thead><tr><th scope="col">熵的状态</th><th scope="col">诊断</th><th scope="col">可能原因</th></tr></thead>
 <tbody>
 <tr><td>极低，接近 0</td><td>训练坍缩（collapse）</td><td>模型停止探索，重复产出相同输出；采样多样性丧失 → self-consistency 失效</td></tr>
 <tr><td>适中（稳定区间）</td><td>✅ 健康</td><td>—</td></tr>
@@ -273,7 +273,7 @@ P(v) = \exp(\log P(v))
 
 <div class="tw">
 <table>
-<thead><tr><th>指标</th><th>衡量</th><th>理想值</th><th>异常意味着</th></tr></thead>
+<thead><tr><th scope="col">指标</th><th scope="col">衡量</th><th scope="col">理想值</th><th scope="col">异常意味着</th></tr></thead>
 <tbody>
 <tr><td><code>adv_avg</code></td><td>归一化 sanity check</td><td>恒为 0</td><td>偏离 0 → 实现 bug</td></tr>
 <tr><td><code>adv_std</code></td><td>学习信号强度</td><td>稳定非零</td><td>趋 0 → reward collapse；过大 → 尖峰更新</td></tr>

@@ -27,7 +27,7 @@
 <h2 id="conv">本页符号约定</h2>
 <p>沿用 <a href="03-ch05-arch-a.html#conv">第 5 章 1/3 页的约定</a>：\(H\) 表示隐藏向量维度（<code>d_model</code>），\(H_k\) 表示 key/query 的维度（<code>d_k</code>），\(N\) 是注意力头数，\(T\) 是序列长度，\(L\) 是层数。下面几个是本页新增的：</p>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\epsilon\)</td><td>归一化里的防止除零的小常数</td><td>标量，\(\sim10^{-5}\)</td></tr>
 <tr><td>\(\gamma,\beta\)</td><td>归一化的仿射参数（scale 与 shift）</td><td>与被归一化的向量同形</td></tr>
 <tr><td>\(\alpha,\beta\)</td><td>激活函数的可调参数（Swish 的 \(\beta\)）</td><td>标量</td></tr>
@@ -44,7 +44,7 @@
 
 <h2 id="toc-b">本页公式一览</h2>
 <table class="sym">
-<tr><th>编号</th><th>一句话</th><th>核心数学工具</th></tr>
+<tr><th scope="col">编号</th><th scope="col">一句话</th><th scope="col">核心数学工具</th></tr>
 <tr><td><a href="#eq-5-17">5.17</a></td><td>Post-LN：归一化放在残差之后</td><td>残差 + 雅可比连乘</td></tr>
 <tr><td><a href="#eq-5-18">5.18</a></td><td>Pre-LN：归一化放在子层之前</td><td>恒等映射 \(\frac{\partial}{\partial x}=I\)</td></tr>
 <tr><td><a href="#eq-5-19">5.19</a></td><td>Sandwich-Norm：残差前后各一次</td><td>梯度路径分析</td></tr>
@@ -68,7 +68,7 @@
 <section class="fml" id="eq-5-17">
 <h2><span class="num">(5.17)</span>Post-LN：归一化放在残差之后<a class="anchor" href="#eq-5-17">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.2.2 节 Normalization Position　<a href="../thellm/11-5-model-architecture.html#5-2-2-normalization-position">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0066.png" alt="原书公式 5.17"><span class="cap">原书公式 5.17</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0066.png" width="875" height="48" alt="原书公式 5.17"><span class="cap">原书公式 5.17</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -77,7 +77,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{x}\)</td><td>子层输入，即第 \(l\) 层的隐藏状态 \(\mathbf{h}_l\)</td><td>\(\mathbb{R}^{H}\)</td></tr>
 <tr><td>\(\operatorname{Sublayer}(\mathbf{x})\)</td><td>子层本身的变换（多头注意力或前馈网络），可含内部非线性</td><td>\(\mathbb{R}^{H}\)</td></tr>
 <tr><td>\(\operatorname{Norm}\)</td><td>任意归一化模块（LayerNorm / RMSNorm），<strong>逐样本沿特征维</strong>做</td><td>把 \(\mathbb{R}^{H}\) 映到 \(\mathbb{R}^{H}\)</td></tr>
@@ -124,7 +124,7 @@ post-LN 的结构是"先加后归一化"，相当于把残差这条主干<strong
 <section class="fml" id="eq-5-18">
 <h2><span class="num">(5.18)</span>Pre-LN：归一化放在子层之前<a class="anchor" href="#eq-5-18">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.2.2 节 Normalization Position　<a href="../thellm/11-5-model-architecture.html#5-2-2-normalization-position">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0067.png" alt="原书公式 5.18"><span class="cap">原书公式 5.18</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0067.png" width="869" height="47" alt="原书公式 5.18"><span class="cap">原书公式 5.18</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -133,7 +133,7 @@ post-LN 的结构是"先加后归一化"，相当于把残差这条主干<strong
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{x}\)</td><td>子层输入 \(\mathbf{h}_l\)</td><td>\(\mathbb{R}^{H}\)</td></tr>
 <tr><td>\(\operatorname{Sublayer}\)</td><td>子层变换 \(f\)（MHA 或 FFN）</td><td>\(\mathbb{R}^{H}\to\mathbb{R}^{H}\)</td></tr>
 <tr><td>\(\operatorname{Norm}\)</td><td>只作用在<strong>送进子层的那一路</strong>上</td><td>逐样本沿特征维</td></tr>
@@ -175,7 +175,7 @@ pre-LN 的 \(I\) 干净不代表可以省掉最后的归一化。由于残差不
 <section class="fml" id="eq-5-19">
 <h2><span class="num">(5.19)</span>Sandwich-Norm：残差前后各一次归一化<a class="anchor" href="#eq-5-19">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.2.2 节 Normalization Position　<a href="../thellm/11-5-model-architecture.html#5-2-2-normalization-position">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0068.png" alt="原书公式 5.19"><span class="cap">原书公式 5.19</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0068.png" width="962" height="47" alt="原书公式 5.19"><span class="cap">原书公式 5.19</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -184,7 +184,7 @@ pre-LN 的 \(I\) 干净不代表可以省掉最后的归一化。由于残差不
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{x}\)</td><td>子层输入 \(\mathbf{h}_l\)</td><td>\(\mathbb{R}^{H}\)</td></tr>
 <tr><td>\(\operatorname{Norm}\)</td><td>LayerNorm（或 RMSNorm）</td><td>逐样本沿特征维</td></tr>
 <tr><td>\(\operatorname{Sublayer}\)</td><td>子层变换 \(f\)</td><td>\(\mathbb{R}^{H}\to\mathbb{R}^{H}\)</td></tr>
@@ -218,7 +218,7 @@ pre-LN 是"只给支管装稳压器"，sandwich-norm 是"给支管装、还把�
 <section class="fml" id="eq-5-20">
 <h2><span class="num">(5.20)</span>ReLU：修正线性单元<a class="anchor" href="#eq-5-20">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.2.3 节 Activation Function　<a href="../thellm/11-5-model-architecture.html#5-2-3-activation-function">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0069.png" alt="原书公式 5.20"><span class="cap">原书公式 5.20</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0069.png" width="751" height="48" alt="原书公式 5.20"><span class="cap">原书公式 5.20</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -230,7 +230,7 @@ pre-LN 是"只给支管装稳压器"，sandwich-norm 是"给支管装、还把�
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(x\)</td><td>单个神经元（或 FFN 中间维度的一个分量）的输入</td><td>标量 \(\mathbb{R}\)</td></tr>
 <tr><td>\(\operatorname{ReLU}(x)\)</td><td>该神经元的输出</td><td>标量 \(\mathbb{R}\)，恒 \(\ge 0\)</td></tr>
 <tr><td>\(\delta_{ij}\)</td><td>Kronecker delta：\(i=j\) 时为 1，否则 0</td><td>标量</td></tr>
@@ -260,7 +260,7 @@ ReLU 就是一个"只放行正数"的阀门：正数原样通过（并保持 1 �
 <section class="fml" id="eq-5-21">
 <h2><span class="num">(5.21)</span>Swish / SiLU：\(x\cdot\sigma(\beta x)\)<a class="anchor" href="#eq-5-21">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.2.3 节 Activation Function　<a href="../thellm/11-5-model-architecture.html#5-2-3-activation-function">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0070.png" alt="原书公式 5.21"><span class="cap">原书公式 5.21</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0070.png" width="1009" height="85" alt="原书公式 5.21"><span class="cap">原书公式 5.21</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -275,7 +275,7 @@ ReLU 就是一个"只放行正数"的阀门：正数原样通过（并保持 1 �
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(x\)</td><td>神经元输入</td><td>标量 \(\mathbb{R}\)</td></tr>
 <tr><td>\(\sigma(z)\)</td><td>sigmoid 函数 \(\frac{1}{1+e^{-z}}\)，值域 \((0,1)\)</td><td>标量函数</td></tr>
 <tr><td>\(\beta\)</td><td>形状（shape）参数，控制门控的陡峭程度</td><td>标量；\(\beta=1\) 即 SiLU，\(\beta\) 常取可学习或固定 \(1\)</td></tr>
@@ -310,7 +310,7 @@ Swish 就是一个<strong>自己控制自己开多大</strong>的门：\(x\) 正
 <section class="fml" id="eq-5-22">
 <h2><span class="num">(5.22)</span>GELU：高斯误差线性单元<a class="anchor" href="#eq-5-22">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.2.3 节 Activation Function　<a href="../thellm/11-5-model-architecture.html#5-2-3-activation-function">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0071.png" alt="原书公式 5.22"><span class="cap">原书公式 5.22</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0071.png" width="1008" height="104" alt="原书公式 5.22"><span class="cap">原书公式 5.22</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -328,7 +328,7 @@ Swish 就是一个<strong>自己控制自己开多大</strong>的门：\(x\) 正
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(x\)</td><td>神经元输入</td><td>标量 \(\mathbb{R}\)</td></tr>
 <tr><td>\(\operatorname{erf}(x)\)</td><td>误差函数（error function），\(\operatorname{erf}(+\infty)=1\)、\(\operatorname{erf}(-\infty)=-1\)、\(\operatorname{erf}(0)=0\)</td><td>标量函数，值域 \((-1,1)\)</td></tr>
 <tr><td>\(\Phi(x)\)</td><td>标准正态分布的累积分布函数</td><td>标量函数，值域 \((0,1)\)</td></tr>
@@ -384,7 +384,7 @@ GPT-2/OPT/BLOOM 用近似式，LLaMA 用精确式（配合 <code>erf</code>）�
 <section class="fml" id="eq-5-23">
 <h2><span class="num">(5.23)</span>SwiGLU：Swish 门控线性单元<a class="anchor" href="#eq-5-23">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.2.3 节 Activation Function　<a href="../thellm/11-5-model-architecture.html#5-2-3-activation-function">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0072.png" alt="原书公式 5.23"><span class="cap">原书公式 5.23</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0072.png" width="868" height="60" alt="原书公式 5.23"><span class="cap">原书公式 5.23</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -397,7 +397,7 @@ GPT-2/OPT/BLOOM 用近似式，LLaMA 用精确式（配合 <code>erf</code>）�
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{x}\)</td><td>FFN 子层输入（残差主干）</td><td>\(\mathbb{R}^{H}\)</td></tr>
 <tr><td>\(\mathbf{W}^{G}\)</td><td>门控投影矩阵，产生"开多大"的信号</td><td>\(\mathbb{R}^{H'\times H}\)，\(H'\) 为中间维度</td></tr>
 <tr><td>\(\mathbf{W}^{U}\)</td><td>内容（value 支路）投影矩阵</td><td>\(\mathbb{R}^{H'\times H}\)</td></tr>
@@ -440,7 +440,7 @@ GPT-2/OPT/BLOOM 用近似式，LLaMA 用精确式（配合 <code>erf</code>）�
 <section class="fml" id="eq-5-24">
 <h2><span class="num">(5.24)</span>GeGLU：GELU 门控线性单元<a class="anchor" href="#eq-5-24">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.2.3 节 Activation Function　<a href="../thellm/11-5-model-architecture.html#5-2-3-activation-function">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0073.png" alt="原书公式 5.24"><span class="cap">原书公式 5.24</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0073.png" width="848" height="60" alt="原书公式 5.24"><span class="cap">原书公式 5.24</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -452,7 +452,7 @@ GPT-2/OPT/BLOOM 用近似式，LLaMA 用精确式（配合 <code>erf</code>）�
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{x}\)</td><td>FFN 子层输入</td><td>\(\mathbb{R}^{H}\)</td></tr>
 <tr><td>\(\mathbf{W}^{G}\)</td><td>门控投影矩阵</td><td>\(\mathbb{R}^{H'\times H}\)</td></tr>
 <tr><td>\(\mathbf{W}^{U}\)</td><td>内容投影矩阵</td><td>\(\mathbb{R}^{H'\times H}\)</td></tr>
@@ -495,7 +495,7 @@ GeGLU 和 SwiGLU 是同一台机器的两种"阀门"：把 FFN 的第一层线�
 <section class="fml" id="eq-5-25">
 <h2><span class="num">(5.25)</span>绝对位置编码的注入：词向量加位置向量<a class="anchor" href="#eq-5-25">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.2.4 节 Position Encoding　<a href="../thellm/11-5-model-architecture.html#5-2-4-position-encoding">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0075.png" alt="原书公式 5.25"><span class="cap">原书公式 5.25</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0075.png" width="688" height="53" alt="原书公式 5.25"><span class="cap">原书公式 5.25</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -504,7 +504,7 @@ GeGLU 和 SwiGLU 是同一台机器的两种"阀门"：把 FFN 的第一层线�
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(t\)</td><td>token 在序列中的绝对位置（从 0 或 1 起编号）</td><td>标量</td></tr>
 <tr><td>\(v_t\)</td><td>位置 \(t\) 处 token 的<b>词向量</b>（token embedding），由可学习查表得到</td><td>\(\mathbb{R}^{H}\)</td></tr>
 <tr><td>\(p_t\)</td><td>位置 \(t\) 的<b>位置向量</b>（position embedding）</td><td>\(\mathbb{R}^{H}\)</td></tr>
@@ -528,7 +528,7 @@ GeGLU 和 SwiGLU 是同一台机器的两种"阀门"：把 FFN 的第一层线�
 <section class="fml" id="eq-5-26">
 <h2><span class="num">(5.26)</span>正弦（绝对）位置编码<a class="anchor" href="#eq-5-26">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.2.4 节 Position Encoding　<a href="../thellm/11-5-model-architecture.html#5-2-4-position-encoding">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0076.png" alt="原书公式 5.26"><span class="cap">原书公式 5.26</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0076.png" width="891" height="120" alt="原书公式 5.26"><span class="cap">原书公式 5.26</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -541,7 +541,7 @@ GeGLU 和 SwiGLU 是同一台机器的两种"阀门"：把 FFN 的第一层线�
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(t\)</td><td>绝对位置</td><td>标量，\(\mathbb{Z}_{\ge 0}\)</td></tr>
 <tr><td>\(i\)</td><td>维度编号，\(i\in\{1,\dots,H\}\)</td><td>标量</td></tr>
 <tr><td>\(b=10000\)</td><td>频率基数（base）</td><td>标量，无量纲</td></tr>
@@ -569,7 +569,7 @@ GeGLU 和 SwiGLU 是同一台机器的两种"阀门"：把 FFN 的第一层线�
 <section class="fml" id="eq-5-27">
 <h2><span class="num">(5.27)</span>绝对位置编码下注意力分数的四项展开<a class="anchor" href="#eq-5-27">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.2.4 节 Position Encoding　<a href="../thellm/11-5-model-architecture.html#5-2-4-position-encoding">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0077.png" alt="原书公式 5.27"><span class="cap">原书公式 5.27</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0077.png" width="1103" height="201" alt="原书公式 5.27"><span class="cap">原书公式 5.27</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -587,7 +587,7 @@ A_{ij} &amp;= \mathbf{x}_i\mathbf{W}^Q\mathbf{W}^{K\top}\mathbf{x}_j^\top\\
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(A_{ij}\)</td><td>未缩放的注意力分数（\(i\) 为 query 位置，\(j\) 为 key 位置）</td><td>标量</td></tr>
 <tr><td>\(\mathbf{W}^Q,\mathbf{W}^K\)</td><td>query / key 投影矩阵</td><td>\(\mathbb{R}^{H\times H_k}\)</td></tr>
 <tr><td>\(\mathbf{x}_i^\top\)</td><td>行向量写法：\(\mathbf{x}_i\) 的转置，\(\in\mathbb{R}^{1\times H}\)</td><td>行向量</td></tr>
@@ -610,7 +610,7 @@ A_{ij} &amp;= \mathbf{x}_i\mathbf{W}^Q\mathbf{W}^{K\top}\mathbf{x}_j^\top\\
 <section class="fml" id="eq-5-28">
 <h2><span class="num">(5.28)</span>Transformer-XL：把绝对位置向量换成相对位置向量<a class="anchor" href="#eq-5-28">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.2.4 节 Position Encoding　<a href="../thellm/11-5-model-architecture.html#5-2-4-position-encoding">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0078.png" alt="原书公式 5.28"><span class="cap">原书公式 5.28</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0078.png" width="1065" height="70" alt="原书公式 5.28"><span class="cap">原书公式 5.28</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -619,7 +619,7 @@ A_{ij} &amp;= \mathbf{x}_i\mathbf{W}^Q\mathbf{W}^{K\top}\mathbf{x}_j^\top\\
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{r}_{i-j}\)</td><td>相对位置向量：按<b>偏移量</b>\(i-j\) 查表得到的可学习向量</td><td>\(\mathbb{R}^{H}\)</td></tr>
 <tr><td>\(\mathbf{W}^R\)</td><td>相对位置向量的投影矩阵</td><td>\(\mathbb{R}^{H\times H}\)</td></tr>
 <tr><td>\(f\)</td><td>全局可学习向量，度量 key 的<b>内容</b>重要性</td><td>\(\mathbb{R}^{1\times H}\)</td></tr>
@@ -644,7 +644,7 @@ A_{ij} &amp;= \mathbf{x}_i\mathbf{W}^Q\mathbf{W}^{K\top}\mathbf{x}_j^\top\\
 <section class="fml" id="eq-5-29">
 <h2><span class="num">(5.29)</span>T5 相对位置偏置：一个可学习标量加到分数上<a class="anchor" href="#eq-5-29">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.2.4 节 Position Encoding　<a href="../thellm/11-5-model-architecture.html#5-2-4-position-encoding">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0079.png" alt="原书公式 5.29"><span class="cap">原书公式 5.29</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0079.png" width="783" height="69" alt="原书公式 5.29"><span class="cap">原书公式 5.29</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -658,7 +658,7 @@ A_{ij} &amp;= \mathbf{x}_i\mathbf{W}^Q\mathbf{W}^{K\top}\mathbf{x}_j^\top\\
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(r_{i-j}\)</td><td>加在 \(A_{ij}\) 上的相对位置偏置（每个头独立）</td><td>标量</td></tr>
 <tr><td>\(\mathbf{r}\)</td><td>偏置查表，长度为 \(2\times\)桶数</td><td>\(\mathbb{R}^{2\,\text{num\_buckets}}\)，每头一份</td></tr>
 <tr><td>\(j=i-j\)（原文记号）</td><td>有向相对距离，正表示 key 在前</td><td>整数</td></tr>
@@ -686,7 +686,7 @@ A_{ij} &amp;= \mathbf{x}_i\mathbf{W}^Q\mathbf{W}^{K\top}\mathbf{x}_j^\top\\
 <section class="fml" id="eq-5-30">
 <h2><span class="num">(5.30)</span>RoPE：位置 \(t\) 的块对角旋转矩阵<a class="anchor" href="#eq-5-30">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.2.4 节 Position Encoding　<a href="../thellm/11-5-model-architecture.html#5-2-4-position-encoding">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0083.png" alt="原书公式 5.30"><span class="cap">原书公式 5.30</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0083.png" width="1153" height="108" alt="原书公式 5.30"><span class="cap">原书公式 5.30</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -710,7 +710,7 @@ A_{ij} &amp;= \mathbf{x}_i\mathbf{W}^Q\mathbf{W}^{K\top}\mathbf{x}_j^\top\\
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{R}(a)\)</td><td>二维旋转矩阵，逆时针转 \(a\) 弧度</td><td>\(\mathbb{R}^{2\times 2}\)</td></tr>
 <tr><td>\(\mathbf{R}_{\theta,t}\)</td><td>位置 \(t\) 的整体旋转（块对角）</td><td>\(\mathbb{R}^{H\times H}\)</td></tr>
 <tr><td>\(\theta_i\)</td><td>第 \(i\) 个子空间的旋转基，见 (5.32)</td><td>标量，rad/token</td></tr>
@@ -736,7 +736,7 @@ A_{ij} &amp;= \mathbf{x}_i\mathbf{W}^Q\mathbf{W}^{K\top}\mathbf{x}_j^\top\\
 <section class="fml" id="eq-5-31">
 <h2><span class="num">(5.31)</span>RoPE 作用在 Q、K 上：相对位置性质的证明<a class="anchor" href="#eq-5-31">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.2.4 节 Position Encoding　<a href="../thellm/11-5-model-architecture.html#5-2-4-position-encoding">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0086.png" alt="原书公式 5.31"><span class="cap">原书公式 5.31</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0086.png" width="974" height="136" alt="原书公式 5.31"><span class="cap">原书公式 5.31</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -751,7 +751,7 @@ A_{ij} &amp;= \bigl(\mathbf{x}_i\mathbf{W}^Q\mathbf{R}_{\theta,i}\bigr)\bigl(\ma
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{q}_i,\mathbf{k}_j\)</td><td>加了位置旋转的 query / key</td><td>\(\mathbb{R}^{1\times H_k}\)</td></tr>
 <tr><td>\(\mathbf{R}_{\theta,i-j}\)</td><td>由相对位置 \(i-j\) 决定的旋转矩阵</td><td>\(\mathbb{R}^{H_k\times H_k}\)</td></tr>
 <tr><td>\(\mathbf{W}^{K\top}\)</td><td>key 投影的转置，出现在 \(\bigl(\mathbf{W}^K\mathbf{R}_{\theta,j}\bigr)^\top=\mathbf{R}_{\theta,j}^\top\mathbf{W}^{K\top}\) 中</td><td>\(\mathbb{R}^{H_k\times H}\)</td></tr>
@@ -781,7 +781,7 @@ A_{ij} &amp;= \bigl(\mathbf{x}_i\mathbf{W}^Q\mathbf{R}_{\theta,i}\bigr)\bigl(\ma
 <section class="fml" id="eq-5-32">
 <h2><span class="num">(5.32)</span>RoPE 的旋转基：几何级数频率与波长<span class="num"></span><a class="anchor" href="#eq-5-32">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.2.4 节 Position Encoding　<a href="../thellm/11-5-model-architecture.html#5-2-4-position-encoding">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0087.png" alt="原书公式 5.32"><span class="cap">原书公式 5.32</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0087.png" width="880" height="64" alt="原书公式 5.32"><span class="cap">原书公式 5.32</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -790,7 +790,7 @@ A_{ij} &amp;= \bigl(\mathbf{x}_i\mathbf{W}^Q\mathbf{R}_{\theta,i}\bigr)\bigl(\ma
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(b\)</td><td>旋转基（base），默认 10000</td><td>标量</td></tr>
 <tr><td>\(\theta_i\)</td><td>第 \(i\) 个子空间的角频率，每 token 转 \(\theta_i\) 弧度</td><td>rad/token</td></tr>
 <tr><td>\(\lambda_i\)</td><td>波长：该子空间转完 \(2\pi\) 所需的 token 数</td><td>token</td></tr>
@@ -819,7 +819,7 @@ A_{ij} &amp;= \bigl(\mathbf{x}_i\mathbf{W}^Q\mathbf{R}_{\theta,i}\bigr)\bigl(\ma
 <p class="where"><b>补充推导</b>不属于原书编号公式，是 (5.30)–(5.32) 的直接推论，用于解释长度外推的边界。</p>
 
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\lambda_i\)</td><td>第 \(i\) 个子空间的波长（token 数）</td><td>token</td></tr>
 <tr><td>\(T_{\text{train}}\)</td><td>训练时的上下文长度</td><td>token</td></tr>
 <tr><td>\(s\)</td><td>位置插值系数，\(s&gt;1\) 表示把上下文扩到 \(s\,T_{\text{train}}\)</td><td>标量</td></tr>
@@ -845,8 +845,8 @@ A_{ij} &amp;= \bigl(\mathbf{x}_i\mathbf{W}^Q\mathbf{R}_{\theta,i}\bigr)\bigl(\ma
 <nav class="chapnav" aria-label="上下页导航"><div class="chapnav-inner">
 <a class="" href="03-ch05-arch-a.html"><span class="lbl">上一章</span><span class="nm">Chapter 5 · 1/3　第 5 章 · 模型架构（1/3）</span></a><a class="next" href="05-ch05-arch-c.html"><span class="lbl">下一章</span><span class="nm">Chapter 5 · 3/3　第 5 章 · 模型架构（3/3）</span></a>
 </div></nav>
-<script src="../assets/katex/katex.min.js"></script>
-<script src="../assets/katex/auto-render.min.js"></script>
-<script src="app.js"></script>
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>

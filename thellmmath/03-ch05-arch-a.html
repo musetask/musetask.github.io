@@ -26,7 +26,7 @@
 
 <h2 id="toc-a">本页公式一览</h2>
 <table class="sym">
-<tr><th>编号</th><th>一句话</th><th>核心数学工具</th></tr>
+<tr><th scope="col">编号</th><th scope="col">一句话</th><th scope="col">核心数学工具</th></tr>
 <tr><td><a href="#eq-5-1">5.1</a></td><td>词嵌入 + 位置编码相加</td><td>向量加法</td></tr>
 <tr><td><a href="#eq-5-2">5.2</a></td><td>query 投影 \(Q = XW^Q\)</td><td>矩阵乘法</td></tr>
 <tr><td><a href="#eq-5-3">5.3</a></td><td>key 投影 \(K = XW^K\)</td><td>矩阵乘法</td></tr>
@@ -47,7 +47,7 @@
 
 <h2 id="conv">本页符号约定</h2>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(H\)</td><td>隐藏状态维度（hidden size），即 <code>d_model</code></td><td>标量，\(\mathbb{R}\)；GPT-3 = 12288</td></tr>
 <tr><td>\(H_k\)</td><td>单个注意力头的 key / query / value 维度，即 <code>d_k</code></td><td>标量，\(\mathbb{R}\)；原书里记作 \(D\)</td></tr>
 <tr><td>\(N\)</td><td>注意力头数</td><td>标量，\(\mathbb{R}\)；GPT-3 = 96</td></tr>
@@ -122,7 +122,7 @@ J=\frac{\partial \mathbf{s}}{\partial \mathbf{z}}=\operatorname{diag}(\mathbf{s}
 <section class="fml" id="eq-5-1">
 <h2><span class="num">(5.1)</span>输入编码：词向量 + 位置向量<a class="anchor" href="#eq-5-1">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.1.1 节 Input Encoding Layer　<a href="../thellm/11-5-model-architecture.html#5-1-1-input-encoding-layer">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0047.png" alt="原书公式 5.1"><span class="cap">原书公式 5.1</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0047.png" width="690" height="52" alt="原书公式 5.1"><span class="cap">原书公式 5.1</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -131,7 +131,7 @@ J=\frac{\partial \mathbf{s}}{\partial \mathbf{z}}=\operatorname{diag}(\mathbf{s}
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(u_t\)</td><td>输入序列第 \(t\) 个 token（词表索引）</td><td>标量整数</td></tr>
 <tr><td>\(v_t\)</td><td>token 的<strong>词嵌入</strong>，查表得到，可学习</td><td>\(\mathbb{R}^{H}\)</td></tr>
 <tr><td>\(p_t\)</td><td>第 \(t\) 个<strong>绝对位置向量</strong></td><td>\(\mathbb{R}^{H}\)</td></tr>
@@ -186,7 +186,7 @@ J=\frac{\partial \mathbf{s}}{\partial \mathbf{z}}=\operatorname{diag}(\mathbf{s}
 <section class="fml" id="eq-5-2">
 <h2><span class="num">(5.2)</span>Query 投影 \(Q = XW^Q\)<a class="anchor" href="#eq-5-2">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.1.2 节 Multi-Head Attention Layer　<a href="../thellm/11-5-model-architecture.html#5-1-2-multi-head-attention-layer">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0048.png" alt="原书公式 5.2"><span class="cap">原书公式 5.2</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0048.png" width="642" height="53" alt="原书公式 5.2"><span class="cap">原书公式 5.2</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -195,7 +195,7 @@ J=\frac{\partial \mathbf{s}}{\partial \mathbf{z}}=\operatorname{diag}(\mathbf{s}
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{X}\)</td><td>输入嵌入序列（公式 5.1 把整列拼起来）</td><td>\(\mathbb{R}^{T\times H}\)</td></tr>
 <tr><td>\(\mathbf{W}^{Q}\)</td><td>query 投影矩阵，可学习参数</td><td>\(\mathbb{R}^{H\times H_k}\)</td></tr>
 <tr><td>\(\mathbf{Q}\)</td><td>query 矩阵，第 \(t\) 行是 \(q_t\)</td><td>\(\mathbb{R}^{T\times H_k}\)</td></tr>
@@ -221,7 +221,7 @@ J=\frac{\partial \mathbf{s}}{\partial \mathbf{z}}=\operatorname{diag}(\mathbf{s}
 <section class="fml" id="eq-5-3">
 <h2><span class="num">(5.3)</span>Key 投影 \(K = XW^K\)<a class="anchor" href="#eq-5-3">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.1.2 节 Multi-Head Attention Layer　<a href="../thellm/11-5-model-architecture.html#5-1-2-multi-head-attention-layer">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0049.png" alt="原书公式 5.3"><span class="cap">原书公式 5.3</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0049.png" width="640" height="53" alt="原书公式 5.3"><span class="cap">原书公式 5.3</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -230,7 +230,7 @@ J=\frac{\partial \mathbf{s}}{\partial \mathbf{z}}=\operatorname{diag}(\mathbf{s}
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{W}^{K}\)</td><td>key 投影矩阵，与 \(\mathbf{W}^Q\) <strong>不共享参数</strong></td><td>\(\mathbb{R}^{H\times H_k}\)</td></tr>
 <tr><td>\(\mathbf{K}\)</td><td>key 矩阵，第 \(t\) 行是 \(k_t\)</td><td>\(\mathbb{R}^{T\times H_k}\)</td></tr>
 </table>
@@ -251,7 +251,7 @@ J=\frac{\partial \mathbf{s}}{\partial \mathbf{z}}=\operatorname{diag}(\mathbf{s}
 <section class="fml" id="eq-5-4">
 <h2><span class="num">(5.4)</span>Value 投影 \(V = XW^V\)<a class="anchor" href="#eq-5-4">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.1.2 节 Multi-Head Attention Layer　<a href="../thellm/11-5-model-architecture.html#5-1-2-multi-head-attention-layer">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0050.png" alt="原书公式 5.4"><span class="cap">原书公式 5.4</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0050.png" width="641" height="53" alt="原书公式 5.4"><span class="cap">原书公式 5.4</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -260,7 +260,7 @@ J=\frac{\partial \mathbf{s}}{\partial \mathbf{z}}=\operatorname{diag}(\mathbf{s}
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{W}^{V}\)</td><td>value 投影矩阵</td><td>\(\mathbb{R}^{H\times H_k}\)</td></tr>
 <tr><td>\(\mathbf{V}\)</td><td>value 矩阵，第 \(t\) 行是 \(v_t\)</td><td>\(\mathbb{R}^{T\times H_k}\)</td></tr>
 </table>
@@ -281,7 +281,7 @@ J=\frac{\partial \mathbf{s}}{\partial \mathbf{z}}=\operatorname{diag}(\mathbf{s}
 <section class="fml" id="eq-5-5">
 <h2><span class="num">(5.5)</span>缩放点积注意力<a class="anchor" href="#eq-5-5">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.1.2 节 Multi-Head Attention Layer　<a href="../thellm/11-5-model-architecture.html#5-1-2-multi-head-attention-layer">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0051.png" alt="原书公式 5.5"><span class="cap">原书公式 5.5</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0051.png" width="861" height="99" alt="原书公式 5.5"><span class="cap">原书公式 5.5</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -291,7 +291,7 @@ J=\frac{\partial \mathbf{s}}{\partial \mathbf{z}}=\operatorname{diag}(\mathbf{s}
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{Q}\mathbf{K}^{\top}\)</td><td>原始分数（logits）矩阵，第 \(i\) 行第 \(j\) 项是 \(q_i^{\top}k_j\)</td><td>\(\mathbb{R}^{T\times T}\)</td></tr>
 <tr><td>\(\sqrt{D}=\sqrt{H_k}\)</td><td>缩放因子，取 <em>key 维度</em>的平方根</td><td>标量</td></tr>
 <tr><td>\(\mathbf{A}\)</td><td>注意力权重矩阵，每行非负且和为 1</td><td>\(\mathbb{R}^{T\times T}\)</td></tr>
@@ -348,7 +348,7 @@ A_{ij}=\frac{\exp(q_i^{\top}k_j/\sqrt{H_k})}{\sum_{j'=1}^{T}\exp(q_i^{\top}k_{j'
 <section class="fml" id="eq-5-6">
 <h2><span class="num">(5.6)</span>多头聚合：拼接 + 输出投影<a class="anchor" href="#eq-5-6">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.1.2 节 Multi-Head Attention Layer　<a href="../thellm/11-5-model-architecture.html#5-1-2-multi-head-attention-layer">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0052.png" alt="原书公式 5.6"><span class="cap">原书公式 5.6</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0052.png" width="874" height="55" alt="原书公式 5.6"><span class="cap">原书公式 5.6</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -357,7 +357,7 @@ A_{ij}=\frac{\exp(q_i^{\top}k_j/\sqrt{H_k})}{\sum_{j'=1}^{T}\exp(q_i^{\top}k_{j'
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathrm{head}_n\)</td><td>第 \(n\) 个头的输出</td><td>\(\mathbb{R}^{T\times H_k}\)</td></tr>
 <tr><td>\(\operatorname{Concat}\)</td><td>沿<strong>列</strong>（特征维）横向拼接</td><td>\(\mathbb{R}^{T\times NH_k}\)</td></tr>
 <tr><td>\(\mathbf{W}^{O}\)</td><td>输出投影矩阵，原书明确写 \(\mathbf{W}^O\in\mathbb{R}^{H\times H}\)</td><td>\(\mathbb{R}^{H\times H}\)</td></tr>
@@ -385,7 +385,7 @@ A_{ij}=\frac{\exp(q_i^{\top}k_j/\sqrt{H_k})}{\sum_{j'=1}^{T}\exp(q_i^{\top}k_{j'
 <section class="fml" id="eq-5-7">
 <h2><span class="num">(5.7)</span>第 \(n\) 个注意力头<a class="anchor" href="#eq-5-7">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.1.2 节 Multi-Head Attention Layer　<a href="../thellm/11-5-model-architecture.html#5-1-2-multi-head-attention-layer">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0053.png" alt="原书公式 5.7"><span class="cap">原书公式 5.7</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0053.png" width="867" height="62" alt="原书公式 5.7"><span class="cap">原书公式 5.7</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -394,7 +394,7 @@ A_{ij}=\frac{\exp(q_i^{\top}k_j/\sqrt{H_k})}{\sum_{j'=1}^{T}\exp(q_i^{\top}k_{j'
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{W}^{Q}_n,\mathbf{W}^{K}_n,\mathbf{W}^{V}_n\)</td><td>第 \(n\) 个头的三个投影矩阵，<strong>结构相同、参数互不相同</strong></td><td>各 \(\mathbb{R}^{H\times H_k}\)</td></tr>
 <tr><td>\(\mathrm{head}_n\)</td><td>第 \(n\) 个头的输出</td><td>\(\mathbb{R}^{T\times H_k}\)</td></tr>
 <tr><td>\(n=1,\dots,N\)</td><td>头下标</td><td>标量</td></tr>
@@ -421,7 +421,7 @@ A_{ij}=\frac{\exp(q_i^{\top}k_j/\sqrt{H_k})}{\sum_{j'=1}^{T}\exp(q_i^{\top}k_{j'
 <section class="fml" id="eq-5-8">
 <h2><span class="num">(5.8)</span>前馈网络 FFN<a class="anchor" href="#eq-5-8">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.1.3 节 Feed-Forward Network Layer　<a href="../thellm/11-5-model-architecture.html#5-1-3-feed-forward-network-layer">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0054.png" alt="原书公式 5.8"><span class="cap">原书公式 5.8</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0054.png" width="836" height="64" alt="原书公式 5.8"><span class="cap">原书公式 5.8</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -430,7 +430,7 @@ A_{ij}=\frac{\exp(q_i^{\top}k_j/\sqrt{H_k})}{\sum_{j'=1}^{T}\exp(q_i^{\top}k_{j'
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(x\)</td><td>FFN 层输入（注意力子层的输出，<strong>逐 token 独立</strong>）</td><td>\(\mathbb{R}^{H}\)</td></tr>
 <tr><td>\(\mathbf{W}^{U}\)</td><td>上投影矩阵，"升维"</td><td>\(\mathbb{R}^{H\times H_{ff}}\)</td></tr>
 <tr><td>\(b_1\)</td><td>上投影偏置</td><td>\(\mathbb{R}^{H_{ff}}\)</td></tr>
@@ -462,7 +462,7 @@ A_{ij}=\frac{\exp(q_i^{\top}k_j/\sqrt{H_k})}{\sum_{j'=1}^{T}\exp(q_i^{\top}k_{j'
 <section class="fml" id="eq-5-9">
 <h2><span class="num">(5.9)</span>编码器一层：残差 + LayerNorm<a class="anchor" href="#eq-5-9">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.1.4 节 Encoder　<a href="../thellm/11-5-model-architecture.html#5-1-4-encoder">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0056.png" alt="原书公式 5.9"><span class="cap">原书公式 5.9</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0056.png" width="860" height="123" alt="原书公式 5.9"><span class="cap">原书公式 5.9</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -476,7 +476,7 @@ A_{ij}=\frac{\exp(q_i^{\top}k_j/\sqrt{H_k})}{\sum_{j'=1}^{T}\exp(q_i^{\top}k_{j'
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{X}_{l-1}\)</td><td>第 \(l-1\) 层的输入</td><td>\(\mathbb{R}^{T\times H}\)</td></tr>
 <tr><td>\(\tilde{\mathbf{X}}_l\)</td><td>注意力子层输出（已归一化），FFN 子层的输入</td><td>\(\mathbb{R}^{T\times H}\)</td></tr>
 <tr><td>\(\mathbf{X}_l\)</td><td>第 \(l\) 层的输出</td><td>\(\mathbb{R}^{T\times H}\)</td></tr>
@@ -505,7 +505,7 @@ A_{ij}=\frac{\exp(q_i^{\top}k_j/\sqrt{H_k})}{\sum_{j'=1}^{T}\exp(q_i^{\top}k_{j'
 </div>
 <div class="why"><b>post-LN vs pre-LN：工程上的取舍</b>
 <table class="sym">
-<tr><th></th><th>post-LN（原书 / GPT-2）</th><th>pre-LN（GPT-3 / LLaMA / 现代 LLM）</th></tr>
+<tr><th scope="col"></th><th scope="col">post-LN（原书 / GPT-2）</th><th scope="col">pre-LN（GPT-3 / LLaMA / 现代 LLM）</th></tr>
 <tr><td>公式</td><td>\(h_{l+1}=\mathrm{LN}(h_l+f(h_l))\)</td><td>\(h_{l+1}=h_l+f(\mathrm{LN}(h_l))\)</td></tr>
 <tr><td>恒等通路</td><td>梯度过 LN，被乘 \(1/\sigma_H\)</td><td>梯度<strong>完全干净</strong>，不经任何变换</td></tr>
 <tr><td>残差支路起点</td><td>值本身被归一化，深层输出量级受控</td><td>深层输出量级随 \(\sqrt{l}\) 增长，需最终 LN 兜底</td></tr>
@@ -519,7 +519,7 @@ A_{ij}=\frac{\exp(q_i^{\top}k_j/\sqrt{H_k})}{\sum_{j'=1}^{T}\exp(q_i^{\top}k_{j'
 <section class="fml" id="eq-5-10">
 <h2><span class="num">(5.10)</span>解码器一层：三个子层<a class="anchor" href="#eq-5-10">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.1.5 节 Decoder　<a href="../thellm/11-5-model-architecture.html#5-1-5-decoder">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0058.png" alt="原书公式 5.10"><span class="cap">原书公式 5.10</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0058.png" width="906" height="57" alt="原书公式 5.10"><span class="cap">原书公式 5.10</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -535,7 +535,7 @@ A_{ij}=\frac{\exp(q_i^{\top}k_j/\sqrt{H_k})}{\sum_{j'=1}^{T}\exp(q_i^{\top}k_{j'
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{Y}_{l-1},\mathbf{Y}_l\)</td><td>解码器第 \(l\) 层的输入 / 输出</td><td>\(\mathbb{R}^{T_y\times H}\)</td></tr>
 <tr><td>\(\tilde{\mathbf{Y}}_l\)</td><td>经<strong>掩码自注意力</strong>后的中间表示</td><td>\(\mathbb{R}^{T_y\times H}\)</td></tr>
 <tr><td>\(\hat{\mathbf{Y}}_l\)</td><td>经<strong>交叉注意力</strong>后的中间表示</td><td>\(\mathbb{R}^{T_y\times H}\)</td></tr>
@@ -565,7 +565,7 @@ A_{ij}=\frac{\exp(q_i^{\top}k_j/\sqrt{H_k})}{\sum_{j'=1}^{T}\exp(q_i^{\top}k_{j'
 <section class="fml" id="eq-5-11">
 <h2><span class="num">(5.11)</span>输出层：映射到词表并 softmax<a class="anchor" href="#eq-5-11">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.1.5 节 Decoder　<a href="../thellm/11-5-model-architecture.html#5-1-5-decoder">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0060.png" alt="原书公式 5.11"><span class="cap">原书公式 5.11</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0060.png" width="748" height="55" alt="原书公式 5.11"><span class="cap">原书公式 5.11</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -574,7 +574,7 @@ A_{ij}=\frac{\exp(q_i^{\top}k_j/\sqrt{H_k})}{\sum_{j'=1}^{T}\exp(q_i^{\top}k_{j'
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathbf{Y}_L\)</td><td>解码器最后一层的输出</td><td>\(\mathbb{R}^{T_y\times H}\)</td></tr>
 <tr><td>\(\mathbf{W}^{L}\)</td><td>输出投影（也叫 LM head / unembedding），<strong>常与输入嵌入矩阵绑定（tied weights）</strong></td><td>\(\mathbb{R}^{H\times |\mathcal{V}|}\)</td></tr>
 <tr><td>\(\mathbf{O}\)</td><td>词表上的概率分布，每行是给定上下文下各 token 的概率</td><td>\(\mathbb{R}^{T_y\times |\mathcal{V}|}\)，行随机</td></tr>
@@ -606,7 +606,7 @@ A_{ij}=\frac{\exp(q_i^{\top}k_j/\sqrt{H_k})}{\sum_{j'=1}^{T}\exp(q_i^{\top}k_{j'
 <section class="fml" id="eq-5-12">
 <h2><span class="num">(5.12)</span>LayerNorm 主公式<a class="anchor" href="#eq-5-12">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.2.1 节 Normalization Methods　<a href="../thellm/11-5-model-architecture.html#5-2-1-normalization-methods">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0061.png" alt="原书公式 5.12"><span class="cap">原书公式 5.12</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0061.png" width="951" height="90" alt="原书公式 5.12"><span class="cap">原书公式 5.12</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -615,7 +615,7 @@ A_{ij}=\frac{\exp(q_i^{\top}k_j/\sqrt{H_k})}{\sum_{j'=1}^{T}\exp(q_i^{\top}k_{j'
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(x\)</td><td>待归一化的向量（一行隐状态，即一个 token 的 \(H\) 个分量）</td><td>\(\mathbb{R}^{H}\)，随机向量</td></tr>
 <tr><td>\(\mu\)</td><td>该向量的均值（沿 \(H\) 维）</td><td>标量 \(\mathbb{R}\)，量纲同 \(x\)</td></tr>
 <tr><td>\(\sigma\)</td><td>该向量的（总体）标准差，<strong>不加 \(\epsilon\) 时可能为 0</strong></td><td>标量 \(\mathbb{R}\)，非负</td></tr>
@@ -649,7 +649,7 @@ A_{ij}=\frac{\exp(q_i^{\top}k_j/\sqrt{H_k})}{\sum_{j'=1}^{T}\exp(q_i^{\top}k_{j'
 <section class="fml" id="eq-5-13">
 <h2><span class="num">(5.13)</span>LayerNorm 的均值与标准差<a class="anchor" href="#eq-5-13">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.2.1 节 Normalization Methods　<a href="../thellm/11-5-model-architecture.html#5-2-1-normalization-methods">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0062.png" alt="原书公式 5.13"><span class="cap">原书公式 5.13</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0062.png" width="769" height="117" alt="原书公式 5.13"><span class="cap">原书公式 5.13</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -658,7 +658,7 @@ A_{ij}=\frac{\exp(q_i^{\top}k_j/\sqrt{H_k})}{\sum_{j'=1}^{T}\exp(q_i^{\top}k_{j'
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(x_i\)</td><td>隐状态第 \(i\) 个分量，\(i=1,\dots,H\)</td><td>标量</td></tr>
 <tr><td>\(\mu\)</td><td>样本均值，\(1/H\) 是<strong>总体</strong>归一化因子（不是 \(1/(H-1)\)）</td><td>标量</td></tr>
 <tr><td>\(\sigma\)</td><td>样本标准差（同总体定义）</td><td>标量，非负</td></tr>
@@ -696,7 +696,7 @@ LN 沿<strong>特征维 \(H\)</strong> 归一化，一个 token 一个统计量�
 <section class="fml" id="eq-5-14">
 <h2><span class="num">(5.14)</span>RMSNorm<a class="anchor" href="#eq-5-14">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.2.1 节 Normalization Methods　<a href="../thellm/11-5-model-architecture.html#5-2-1-normalization-methods">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0063.png" alt="原书公式 5.14"><span class="cap">原书公式 5.14</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0063.png" width="802" height="90" alt="原书公式 5.14"><span class="cap">原书公式 5.14</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -705,7 +705,7 @@ LN 沿<strong>特征维 \(H\)</strong> 归一化，一个 token 一个统计量�
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(x\)</td><td>待归一化的隐状态向量</td><td>\(\mathbb{R}^{H}\)</td></tr>
 <tr><td>\(\operatorname{RMS}(x)\)</td><td>均方根（Root Mean Square），见 5.15</td><td>标量，量纲同 \(x\)</td></tr>
 <tr><td>\(\gamma\)</td><td>缩放参数，LLaMA 里叫 <code>self.weight</code>，<strong>初值全 1、无 \(\beta\)</strong></td><td>\(\mathbb{R}^{H}\)</td></tr>
@@ -754,7 +754,7 @@ LN 是"先算这组数的重心在哪，再测偏离重心的散布"；RMSNorm �
 <section class="fml" id="eq-5-15">
 <h2><span class="num">(5.15)</span>均方根 RMS 的定义<a class="anchor" href="#eq-5-15">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.2.1 节 Normalization Methods　<a href="../thellm/11-5-model-architecture.html#5-2-1-normalization-methods">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0064.png" alt="原书公式 5.15"><span class="cap">原书公式 5.15</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0064.png" width="718" height="118" alt="原书公式 5.15"><span class="cap">原书公式 5.15</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -763,7 +763,7 @@ LN 是"先算这组数的重心在哪，再测偏离重心的散布"；RMSNorm �
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(x_i\)</td><td>隐状态第 \(i\) 个分量</td><td>标量</td></tr>
 <tr><td>\(x_i^2\)</td><td>平方，恒非负——<strong>这是 RMS 能不用中心化的原因</strong></td><td>标量，量纲是 \(x\) 的平方</td></tr>
 <tr><td>\(\operatorname{RMS}(x)\)</td><td>均方根，量纲与 \(x\) 相同</td><td>标量，非负</td></tr>
@@ -788,7 +788,7 @@ RMS 是"这组数的典型大小"。LLaMA 里 \(\gamma\) 初值全 1，所以第
 <section class="fml" id="eq-5-16">
 <h2><span class="num">(5.16)</span>DeepNorm<a class="anchor" href="#eq-5-16">#</a></h2>
 <p class="where"><b>出处</b>第 5 章 5.2.1 节 Normalization Methods　<a href="../thellm/11-5-model-architecture.html#5-2-1-normalization-methods">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0065.png" alt="原书公式 5.16"><span class="cap">原书公式 5.16</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0065.png" width="935" height="47" alt="原书公式 5.16"><span class="cap">原书公式 5.16</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -797,7 +797,7 @@ RMS 是"这组数的典型大小"。LLaMA 里 \(\gamma\) 初值全 1，所以第
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(x\)</td><td>子层输入</td><td>\(\mathbb{R}^{H}\)</td></tr>
 <tr><td>\(\operatorname{Sublayer}(x)\)</td><td>子层本身的变换（MHA / FFN）</td><td>\(\mathbb{R}^{H}\)</td></tr>
 <tr><td>\(\alpha\)</td><td>残差<strong>恒等支路</strong>的放大系数，<strong>超参、不可学习</strong></td><td>标量</td></tr>
@@ -827,8 +827,8 @@ RMS 是"这组数的典型大小"。LLaMA 里 \(\gamma\) 初值全 1，所以第
 <nav class="chapnav" aria-label="上下页导航"><div class="chapnav-inner">
 <a class="" href="02-ch04-data.html"><span class="lbl">上一章</span><span class="nm">Chapter 4　第 4 章 · 数据准备</span></a><a class="next" href="04-ch05-arch-b.html"><span class="lbl">下一章</span><span class="nm">Chapter 5 · 2/3　第 5 章 · 模型架构（2/3）</span></a>
 </div></nav>
-<script src="../assets/katex/katex.min.js"></script>
-<script src="../assets/katex/auto-render.min.js"></script>
-<script src="app.js"></script>
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>

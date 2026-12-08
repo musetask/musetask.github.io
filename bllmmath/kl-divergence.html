@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <title>KL 散度：从零讲起 · bllmmath</title>
 <link rel="stylesheet" href="../bllm/style.css">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
@@ -38,7 +39,7 @@ table.num td{font-variant-numeric:tabular-nums}
 <h2 class="deriv">0. 分布：就是一张和为 1 的表</h2>
 <p>抛一个骰子，1~6 点各占多大概率？就是一个<b>离散概率分布</b>：</p>
 <div class="tablewrap"><table class="num">
-<thead><tr><th>点数</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
+<thead><tr><th scope="col">点数</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead>
 <tbody><tr><td>概率 \(p_i\)</td><td>1/6</td><td>1/6</td><td>1/6</td><td>1/6</td><td>1/6</td><td>1/6</td></tr></tbody>
 </table></div>
 <p>合法只有两条：</p>
@@ -52,7 +53,7 @@ q = (q_1, \dots, q_{50257}), \quad \sum q_i = 1
 <p>比如书 5.3.1 节 \(T=1\) 时：forward 0.5721，toward 0.3576，closer 0.0609，其余全是 0.00 几，加起来 =1。这就是<b>模型分布 \(q\)</b>。</p>
 <p>而<b>真实分布 \(p\)</b>在训练时是确定的：答案是哪个词，哪个位置就是 1，其余 0。这叫 one-hot。比如目标是 forward：</p>
 <div class="tablewrap"><table class="num">
-<thead><tr><th>词</th><th>closer</th><th>forward</th><th>toward</th><th>其余50254个</th></tr></thead>
+<thead><tr><th scope="col">词</th><th scope="col">closer</th><th scope="col">forward</th><th scope="col">toward</th><th scope="col">其余50254个</th></tr></thead>
 <tbody><tr><td>\(p\)</td><td>0</td><td><b>1</b></td><td>0</td><td>0</td></tr>
 <tr><td>\(q\)（模型）</td><td>0.0609</td><td>0.5721</td><td>0.3576</td><td>≈0</td></tr></tbody>
 </table></div>
@@ -161,7 +162,7 @@ D &= 0.9\log_2\frac{0.9}{0.5} + 0.1\log_2\frac{0.1}{0.5} \\
 
 <h2 class="deriv">7. 回到书：和 loss、困惑度的关系</h2>
 <div class="tablewrap"><table>
-<thead><tr><th>书里的量</th><th>公式</th><th>书的数字</th></tr></thead>
+<thead><tr><th scope="col">书里的量</th><th scope="col">公式</th><th scope="col">书的数字</th></tr></thead>
 <tbody>
 <tr><td>loss（交叉熵，自然对数）</td><td>\(\mathcal{L}=-\frac1N\sum\log q\)</td><td>10.7940（随机初始化）→ 3.11（10 epoch 后）</td></tr>
 <tr><td>困惑度</td><td>\(\mathrm{PPL}=e^{\mathcal{L}}\)</td><td>48726 → 22.4</td></tr>

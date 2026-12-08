@@ -26,7 +26,7 @@
 
 <h2 id="toc-a">本页公式一览</h2>
 <table class="sym">
-<tr><th>编号</th><th>一句话</th><th>核心数学工具</th></tr>
+<tr><th scope="col">编号</th><th scope="col">一句话</th><th scope="col">核心数学工具</th></tr>
 <tr><td><a href="#eq-9-1">9.1</a></td><td>贪心解码：逐步取 argmax</td><td>条件概率的逐步分解</td></tr>
 <tr><td><a href="#eq-9-2">9.2</a></td><td>随机采样 <i>u<sub>i</sub></i> &sim; <i>P</i>(<i>u</i>|<i>u</i><sub>&lt;i</sub>）束搜索与长度归一化</td><td>log 与乘法的互转、极大似然</td></tr>
 <tr><td><a href="#eq-9-3">9.3</a></td><td>温度采样：softmax 里除以 <i>t</i></td><td>softmax 平移不变性、极限分析</td></tr>
@@ -41,7 +41,7 @@
 
 <h2 id="sym-a">本页符号约定</h2>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\mathcal{V}\)</td><td>词表（vocabulary），候选 token 的集合</td><td>集合，\(|\mathcal{V}|=V\) 量级 \(10^4\sim10^5\)</td></tr>
 <tr><td>\(\boldsymbol{u}_{&lt;i}=(u_1,\dots,u_{i-1})\)</td><td>第 \(i\) 步之前已生成的 token 序列（context / prefix）</td><td>长度 \(i-1\) 的离散序列</td></tr>
 <tr><td>\(P(u\mid\boldsymbol{u}_{&lt;i})\)</td><td>给定前缀时下一个 token 是 \(u\) 的概率（式 5.11 softmax 的输出）</td><td>标量，\([0,1]\)</td></tr>
@@ -61,7 +61,7 @@
 <section class="fml" id="eq-9-1">
 <h2><span class="num">(9.1)</span>贪心解码：逐步取最大概率<a class="anchor" href="#eq-9-1">#</a></h2>
 <p class="where"><b>出处</b>第 9 章 9.1.1 节 Background　<a href="../thellm/17-9-decoding-and-deployment.html#9-1-1-background">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0234.png" alt="原书公式 9.1"><span class="cap">原书公式 9.1</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0234.png" width="751" height="71" alt="原书公式 9.1"><span class="cap">原书公式 9.1</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -70,7 +70,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(u_i\)</td><td>第 \(i\) 步选出的 token</td><td>离散，\(\mathcal{V}\) 的一个元素</td></tr>
 <tr><td>\(\boldsymbol{u}_{&lt;i}\)</td><td>已生成前缀 \((u_1,\dots,u_{i-1})\)，不含 \(u_i\) 自己</td><td>序列，长度 \(i-1\)</td></tr>
 <tr><td>\(\operatorname{arg\,max}_u\)</td><td>取使后面表达式最大的那个 <b>u</b>（不是最大值本身！）。若并列则实现里取编码序最小者</td><td>函数</td></tr>
@@ -95,7 +95,7 @@
 <section class="fml" id="eq-9-2">
 <h2><span class="num">(9.2)</span>随机采样；束搜索与长度归一化<a class="anchor" href="#eq-9-2">#</a></h2>
 <p class="where"><b>出处</b>第 9 章 9.1.1–9.1.2 节 Background / Improvements to Greedy Search　<a href="../thellm/17-9-decoding-and-deployment.html#9-1-2-improvements-to-greedy-search">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0238.png" alt="原书公式 9.2"><span class="cap">原书公式 9.2</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0238.png" width="699" height="51" alt="原书公式 9.2"><span class="cap">原书公式 9.2</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -116,7 +116,7 @@
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\sim\)</td><td>"服从分布"，即按该分布抽样（\(\Pr(u_i=u)=P(u\mid\boldsymbol{u}_{&lt;i})\)）</td><td>关系</td></tr>
 <tr><td>\(\boldsymbol{y}=(y_1,\dots,y_T)\)</td><td>完整输出序列（response / hypothesis）</td><td>序列，长度 \(T\)</td></tr>
 <tr><td>\(\boldsymbol{u}_{&lt;m}\)</td><td>输入提示（prompt / source），这里固定，对求 argmax 无影响</td><td>序列</td></tr>
@@ -141,7 +141,7 @@
 <section class="fml" id="eq-9-3">
 <h2><span class="num">(9.3)</span>温度采样：softmax 里的除以 \(t\)<a class="anchor" href="#eq-9-3">#</a></h2>
 <p class="where"><b>出处</b>第 9 章 9.1.3 节 Improved Strategies for Random Sampling　<a href="../thellm/17-9-decoding-and-deployment.html#9-1-3-improved-strategies-for-random-sampling">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0240.png" alt="原书公式 9.3"><span class="cap">原书公式 9.3</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0240.png" width="787" height="103" alt="原书公式 9.3"><span class="cap">原书公式 9.3</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -163,7 +163,7 @@ V^{(p)} &= \min\Bigl\{\,u \;:\; P(X\le u)\ \ge\ p\,\Bigr\} \quad (\text{nucleus,
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(l_j\)</td><td>第 \(j\) 个候选 token 的 logit（式 5.11 最后一层线性 + bias）</td><td>标量，\(\mathbb{R}\)</td></tr>
 <tr><td>\(t\)</td><td>温度，\(t&gt;0\)；\(t=1\) 恢复原分布，\(t&lt;1\) 更尖，\(t&gt;1\) 更平</td><td>标量，无量纲</td></tr>
 <tr><td>\(P_t\)</td><td>温度化后的分布，等式右边是全词表上的重归一化 softmax</td><td>词表上的概率向量</td></tr>
@@ -190,7 +190,7 @@ V^{(p)} &= \min\Bigl\{\,u \;:\; P(X\le u)\ \ge\ p\,\Bigr\} \quad (\text{nucleus,
 <section class="fml" id="eq-9-4">
 <h2><span class="num">(9.4)</span>带 KV cache 的注意力<a class="anchor" href="#eq-9-4">#</a></h2>
 <p class="where"><b>出处</b>第 9 章 9.2.1 节 Inference Efficiency Analysis　<a href="../thellm/17-9-decoding-and-deployment.html#9-2-1-inference-efficiency-analysis">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0244.png" alt="原书公式 9.4"><span class="cap">原书公式 9.4</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0244.png" width="1180" height="155" alt="原书公式 9.4"><span class="cap">原书公式 9.4</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -204,7 +204,7 @@ V^{(p)} &= \min\Bigl\{\,u \;:\; P(X\le u)\ \ge\ p\,\Bigr\} \quad (\text{nucleus,
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\boldsymbol{Q},\boldsymbol{K},\boldsymbol{V}\)</td><td>已缓存的旧 token 的 query / key / value（cache）</td><td>\(\mathbb{R}^{m\times D}\)，\(m\) 为已有长度</td></tr>
 <tr><td>\(\tilde{\boldsymbol{x}}_{\hat{u}}\)</td><td>新生成 token \(\hat{u}\) 在当前层的输入隐状态（一行）</td><td>\(\mathbb{R}^{H}\)</td></tr>
 <tr><td>\(\tilde{\boldsymbol{x}}_{\hat{u}}\boldsymbol{W}^{Q}\)</td><td>新 token 的 query 行（\(H\times D\) 权重左乘一行）</td><td>\(\mathbb{R}^{1\times D}\)</td></tr>
@@ -228,7 +228,7 @@ V^{(p)} &= \min\Bigl\{\,u \;:\; P(X\le u)\ \ge\ p\,\Bigr\} \quad (\text{nucleus,
 <section class="fml" id="eq-9-5">
 <h2><span class="num">(9.5)</span>量化函数：浮点 &rarr; 整数<a class="anchor" href="#eq-9-5">#</a></h2>
 <p class="where"><b>出处</b>第 9 章 9.3.1 节 Fundamentals of Quantization　<a href="../thellm/17-9-decoding-and-deployment.html#9-3-1-fundamentals-of-quantization">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0260.png" alt="原书公式 9.5"><span class="cap">原书公式 9.5</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0260.png" width="729" height="51" alt="原书公式 9.5"><span class="cap">原书公式 9.5</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -238,7 +238,7 @@ V^{(p)} &= \min\Bigl\{\,u \;:\; P(X\le u)\ \ge\ p\,\Bigr\} \quad (\text{nucleus,
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\boldsymbol{X}\)</td><td>待量化的浮点张量（权重或激活）</td><td>\(\mathbb{R}^{m\times n}\)</td></tr>
 <tr><td>\(\boldsymbol{X}_q\)</td><td>整数码矩阵</td><td>\(\mathbb{Z}^{m\times n}\)（INT8）</td></tr>
 <tr><td>\(S\)</td><td>缩放因子（scale），<b>浮点</b>数；\(S=(x_{\max}-x_{\min})/(q_{\max}-q_{\min})\)</td><td>标量，与 \(\boldsymbol{X}\) 同量纲</td></tr>
@@ -262,7 +262,7 @@ V^{(p)} &= \min\Bigl\{\,u \;:\; P(X\le u)\ \ge\ p\,\Bigr\} \quad (\text{nucleus,
 <section class="fml" id="eq-9-6">
 <h2><span class="num">(9.6)</span>反量化：整数 &rarr; 恢复实数<a class="anchor" href="#eq-9-6">#</a></h2>
 <p class="where"><b>出处</b>第 9 章 9.3.1 节 Fundamentals of Quantization　<a href="../thellm/17-9-decoding-and-deployment.html#9-3-1-fundamentals-of-quantization">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0261.png" alt="原书公式 9.6"><span class="cap">原书公式 9.6</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0261.png" width="722" height="51" alt="原书公式 9.6"><span class="cap">原书公式 9.6</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -271,7 +271,7 @@ V^{(p)} &= \min\Bigl\{\,u \;:\; P(X\le u)\ \ge\ p\,\Bigr\} \quad (\text{nucleus,
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\tilde{\boldsymbol{X}}\)</td><td>反量化（de-quantize）得到的近似值，\(\tilde{\boldsymbol{X}}\approx\boldsymbol{X}\)</td><td>\(\mathbb{R}^{m\times n}\)</td></tr>
 <tr><td>\(\boldsymbol{X}_q\)</td><td>整数码矩阵（式 9.5 的输出）</td><td>\(\mathbb{Z}^{m\times n}\)</td></tr>
 <tr><td>\(Z\)</td><td>零点因子，与量化时<b>同一个</b>值</td><td>标量整数</td></tr>
@@ -292,7 +292,7 @@ V^{(p)} &= \min\Bigl\{\,u \;:\; P(X\le u)\ \ge\ p\,\Bigr\} \quad (\text{nucleus,
 <section class="fml" id="eq-9-7">
 <h2><span class="num">(9.7)</span>量化误差（\(L_2\) 范数）<a class="anchor" href="#eq-9-7">#</a></h2>
 <p class="where"><b>出处</b>第 9 章 9.3.1 节 Fundamentals of Quantization　<a href="../thellm/17-9-decoding-and-deployment.html#9-3-1-fundamentals-of-quantization">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0262.png" alt="原书公式 9.7"><span class="cap">原书公式 9.7</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0262.png" width="704" height="60" alt="原书公式 9.7"><span class="cap">原书公式 9.7</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -301,7 +301,7 @@ V^{(p)} &= \min\Bigl\{\,u \;:\; P(X\le u)\ \ge\ p\,\Bigr\} \quad (\text{nucleus,
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\Delta\)</td><td>整张张量的量化误差（标量汇总指标）</td><td>标量，与 \(\boldsymbol{X}\) 同量纲</td></tr>
 <tr><td>\(\lVert\boldsymbol{A}\rVert_2\)</td><td>向量/矩阵的<b>谱范数</b>（Frobenius 之外的另一种 2-范数：最大奇异值）。原书此处用作整体误差大小；工程上更常用 \(\lVert\cdot\rVert_2^{2}\) 逐元素平方和</td><td>标量</td></tr>
 <tr><td>\(\boldsymbol{X}\)</td><td>原始浮点矩阵</td><td>\(\mathbb{R}^{m\times n}\)</td></tr>
@@ -322,7 +322,7 @@ V^{(p)} &= \min\Bigl\{\,u \;:\; P(X\le u)\ \ge\ p\,\Bigr\} \quad (\text{nucleus,
 <section class="fml" id="eq-9-8">
 <h2><span class="num">(9.8)</span>非对称量化：上端点方程 \(S(127+Z)=13.6\)<a class="anchor" href="#eq-9-8">#</a></h2>
 <p class="where"><b>出处</b>第 9 章 9.3.1 节 Fundamentals of Quantization（Examples and Practices）　<a href="../thellm/17-9-decoding-and-deployment.html#9-3-1-fundamentals-of-quantization">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0264.png" alt="原书公式 9.8"><span class="cap">原书公式 9.8</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0264.png" width="729" height="48" alt="原书公式 9.8"><span class="cap">原书公式 9.8</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -331,7 +331,7 @@ V^{(p)} &= \min\Bigl\{\,u \;:\; P(X\le u)\ \ge\ p\,\Bigr\} \quad (\text{nucleus,
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(S\)</td><td>缩放因子（浮点）</td><td>标量，\(\mathbb{R}\)</td></tr>
 <tr><td>\(Z\)</td><td>零点因子（整数）</td><td>标量，\(\mathbb{Z}\)，INT8 下取值范围约 \([-255,255]\)</td></tr>
 <tr><td>\(127\)、\(-128\)</td><td>INT8 无符号/有符号范围的端点 \(q_{\max},q_{\min}\)</td><td>标量整数</td></tr>
@@ -351,7 +351,7 @@ V^{(p)} &= \min\Bigl\{\,u \;:\; P(X\le u)\ \ge\ p\,\Bigr\} \quad (\text{nucleus,
 <section class="fml" id="eq-9-9">
 <h2><span class="num">(9.9)</span>非对称量化：下端点方程 \(S(-128+Z)=1.2\) 与联立求解<a class="anchor" href="#eq-9-9">#</a></h2>
 <p class="where"><b>出处</b>第 9 章 9.3.1 节 Fundamentals of Quantization（Examples and Practices）　<a href="../thellm/17-9-decoding-and-deployment.html#9-3-1-fundamentals-of-quantization">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0265.png" alt="原书公式 9.9"><span class="cap">原书公式 9.9</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0265.png" width="738" height="47" alt="原书公式 9.9"><span class="cap">原书公式 9.9</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -360,7 +360,7 @@ V^{(p)} &= \min\Bigl\{\,u \;:\; P(X\le u)\ \ge\ p\,\Bigr\} \quad (\text{nucleus,
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(S,Z\)</td><td>同式 9.8，待联立确定</td><td>标量</td></tr>
 <tr><td>\(-128\)、\(127\)</td><td>INT8 有符号整数范围端点，\(q_{\max}-q_{\min}=255\)</td><td>标量整数</td></tr>
 <tr><td>\(\boldsymbol{X}_q\)</td><td>示例的量化结果 \([[-127,-103,-78],[78,103,127]]\)</td><td>\(\mathbb{Z}^{2\times3}\)</td></tr>
@@ -380,7 +380,7 @@ V^{(p)} &= \min\Bigl\{\,u \;:\; P(X\le u)\ \ge\ p\,\Bigr\} \quad (\text{nucleus,
 <section class="fml" id="eq-9-10">
 <h2><span class="num">(9.10)</span>离群感知的逐通道缩放量化<a class="anchor" href="#eq-9-10">#</a></h2>
 <p class="where"><b>出处</b>第 9 章 9.3.2 节 Post-Training Quantization Methods　<a href="../thellm/17-9-decoding-and-deployment.html#9-3-2-post-training-quantization-methods">对照原文</a></p>
-<div class="origin"><img src="../thellm/assets/fig-0271.png" alt="原书公式 9.10"><span class="cap">原书公式 9.10</span></div>
+<div class="origin"><img src="../thellm/assets/fig-0271.png" width="798" height="63" alt="原书公式 9.10"><span class="cap">原书公式 9.10</span></div>
 
 <h3>① 公式</h3>
 <div class="eq">
@@ -390,7 +390,7 @@ V^{(p)} &= \min\Bigl\{\,u \;:\; P(X\le u)\ \ge\ p\,\Bigr\} \quad (\text{nucleus,
 
 <h3>② 符号</h3>
 <table class="sym">
-<tr><th>符号</th><th>含义</th><th>形状 / 量纲</th></tr>
+<tr><th scope="col">符号</th><th scope="col">含义</th><th scope="col">形状 / 量纲</th></tr>
 <tr><td>\(\boldsymbol{s}_X\)</td><td>激活的<b>逐通道</b>尺度，典型取 \(s_j=\max_i|X^{F16}_{ij}|\)（或分位数）</td><td>\(\mathbb{R}^{d}\)，逐元素严格正</td></tr>
 <tr><td>\(\operatorname{diag}(\boldsymbol{s}_X)\)</td><td>把向量 \(\boldsymbol{s}_X\) 扩成对角矩阵</td><td>\(\mathbb{R}^{d\times d}\)</td></tr>
 <tr><td>\(\operatorname{diag}(\boldsymbol{s}_X)^{-1}\)</td><td>其逆，即 \(\operatorname{diag}(1/s_1,\dots,1/s_d)\)，作用是<b>逐列</b>除以该列尺度</td><td>\(\mathbb{R}^{d\times d}\)</td></tr>
@@ -413,8 +413,8 @@ V^{(p)} &= \min\Bigl\{\,u \;:\; P(X\le u)\ \ge\ p\,\Bigr\} \quad (\text{nucleus,
 <nav class="chapnav" aria-label="上下页导航"><div class="chapnav-inner">
 <a class="" href="11-ch08-align-c.html"><span class="lbl">上一章</span><span class="nm">Chapter 8 · 3/3　第 8 章 · 人类对齐（3/3）</span></a><a class="next" href="13-ch09-dec-b.html"><span class="lbl">下一章</span><span class="nm">Chapter 9 · 2/2　第 9 章 · 解码与部署（2/2）</span></a>
 </div></nav>
-<script src="../assets/katex/katex.min.js"></script>
-<script src="../assets/katex/auto-render.min.js"></script>
-<script src="app.js"></script>
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>

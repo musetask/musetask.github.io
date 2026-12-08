@@ -31,7 +31,7 @@
 
 <div class="tw">
 <table>
-<thead><tr><th></th><th>概率 probability</th><th>似然 likelihood</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">概率 probability</th><th scope="col">似然 likelihood</th></tr></thead>
 <tbody>
 <tr><td>方向</td><td>「给定模型，预测数据」</td><td>「给定数据，评估模型」</td></tr>
 <tr><td>性质</td><td>非负，<b>跨所有结果和为 1</b></td><td>不必归一化</td></tr>
@@ -72,7 +72,7 @@ P(y_1, y_2, y_3 \mid x) = P(y_1, y_2 \mid x)\cdot P(y_3 \mid y_1, y_2, x)
 
 <div class="tw">
 <table>
-<thead><tr><th>token 数</th><th>\(0.9^T\)</th><th>状态</th></tr></thead>
+<thead><tr><th scope="col">token 数</th><th scope="col">\(0.9^T\)</th><th scope="col">状态</th></tr></thead>
 <tbody>
 <tr><td>10</td><td>0.35</td><td>安全</td></tr>
 <tr><td>100</td><td>\(2.7 \times 10^{-5}\)</td><td>安全</td></tr>
@@ -169,7 +169,7 @@ joint_probas = torch.prod(next_token_probas)  →   joint_logprobas = torch.sum(
 
 <div class="tw">
 <table>
-<thead><tr><th></th><th>公式</th><th>用途</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">公式</th><th scope="col">用途</th></tr></thead>
 <tbody>
 <tr><td>5.5 联合</td><td>\(\sum_{t=1}^{T} \log P(y_t \mid y_{&lt;t}, x)\)</td><td>看整个序列有多不可能</td></tr>
 <tr><td>5.6 打分</td><td>\(\dfrac{1}{T}\sum_{t=1}^{T} \log P(y_t \mid y_{&lt;t}, x)\)</td><td>跨长度比较，用于选优</td></tr>
@@ -194,7 +194,7 @@ joint_probas = torch.prod(next_token_probas)  →   joint_logprobas = torch.sum(
 
 <div class="tw">
 <table>
-<thead><tr><th>#</th><th>方法</th><th>打分</th><th>轮数</th><th>模型</th><th>准确率</th><th>耗时</th></tr></thead>
+<thead><tr><th scope="col">#</th><th scope="col">方法</th><th scope="col">打分</th><th scope="col">轮数</th><th scope="col">模型</th><th scope="col">准确率</th><th scope="col">耗时</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>基线</td><td>—</td><td>—</td><td>Base</td><td>15.2%</td><td>10.1 min</td></tr>
 <tr><td>2</td><td>Self-refinement</td><td>无</td><td>1</td><td>Base</td><td><b>25.0%</b></td><td>84.8 min</td></tr>
@@ -237,7 +237,7 @@ the average logprob score is more closely related to how natural or expected an 
 
 <div class="tw">
 <table>
-<thead><tr><th>类型</th><th>依据</th><th>能否自动验证</th><th>实测表现</th></tr></thead>
+<thead><tr><th scope="col">类型</th><th scope="col">依据</th><th scope="col">能否自动验证</th><th scope="col">实测表现</th></tr></thead>
 <tbody>
 <tr><td><b>Heuristic</b></td><td>规则：有 \boxed{} 加分、长度短加分</td><td>能</td><td>较好（21.6% / 57.8%）</td></tr>
 <tr><td><b>Avg logprob</b></td><td>模型自身的对数概率</td><td>能</td><td><b>较差</b>（21.4% / 48.4%）</td></tr>

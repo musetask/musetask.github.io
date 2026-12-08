@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <title>投机解码与 DSpark：半自回归起草 + 置信度调度 · DeepSeek 架构演进</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f8f'/%3E%3Cpath d='M9 8h9a4.5 4.5 0 0 1 0 9H9zm0 9h9a4.5 4.5 0 0 1 0 9H9z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -71,7 +72,7 @@
 
 <h2 class="deriv">三、起草架构的三条路线</h2>
 <figure>
-<img src="assets/img/timeline.png" alt="投机解码技术演进路线图 2022-2026">
+<img src="assets/img/timeline.png" width="1080" height="481" alt="投机解码技术演进路线图 2022-2026">
 <figcaption>投机解码四年演进路线图。<b>2026 年的"融合落地"一栏</b>（因果并行 JetSpec、结构性剪枝 DDTree、系统调度 SSD、生产部署 DSpark）是<b>原作者的归纳与展望</b>，非已发表结论。出处：微信原文 3.3 节</figcaption>
 </figure>
 <h3>3.1 三条路线的取舍</h3>
@@ -79,7 +80,7 @@
 <div class="tablewrap">
 <table class="sym">
 <caption>三种起草架构的取舍</caption>
-<thead><tr><th>路线</th><th>起草耗时</th><th>接受质量</th><th>问题</th></tr></thead>
+<thead><tr><th scope="col">路线</th><th scope="col">起草耗时</th><th scope="col">接受质量</th><th scope="col">问题</th></tr></thead>
 <tbody>
 <tr><td>自回归起草<br><span class="caption">EAGLE / Medusa 一类</span></td><td>随 \(\gamma\) 线性增长</td><td>高，序列连贯</td><td>起草变慢，容易吃掉收益</td></tr>
 <tr><td>并行起草<br><span class="caption">DFlash</span></td><td>与 \(\gamma\) 无关</td><td>低，后缀衰减</td><td>产生"多模态冲突"</td></tr>
@@ -105,7 +106,7 @@
 <p>DFlash 在位置 2→7 上的接受率：代码 0.87→0.78，聊天 0.72→0.63，衰减明显。而自回归的 EAGLE-3 在聊天上从 0.53 <b>升到</b> 0.74。<a href="https://mp.weixin.qq.com/s/RRHg9UCCInSc_zEcIgjNBQ">（微信原文 2.4.1）</a></p>
 </div>
 <figure>
-<img src="assets/img/acceptance-by-position.png" alt="DFlash / Eagle-3 / DSpark 在数学、代码、聊天三个任务上按草稿位置 1-7 绘制的条件接受率曲线">
+<img src="assets/img/acceptance-by-position.png" width="779" height="191" alt="DFlash / Eagle-3 / DSpark 在数学、代码、聊天三个任务上按草稿位置 1-7 绘制的条件接受率曲线">
 <figcaption>按草稿位置的条件接受率。三条曲线的形状差异是这一节的核心证据：<b>DFlash（蓝）单调衰减</b>、<b>EAGLE-3（橙）单调上升</b>、<b>DSpark（绿）起点最高且全程平稳</b>。注意 Chat 子图里 EAGLE-3 的起点（≈0.53）明显低于 DFlash（≈0.72）——这就是下面要说的容量优势。出处：微信原文 2.4.1</figcaption>
 </figure>
 <p>但这里有个反直觉的事实，值得单独记住：<b>并行起草的最终接受长度仍然常常超过自回归起草</b>。原因是位置 1 的杠杆最高——投机解码是严格的前缀匹配，第一个 token 被拒整块作废，所以位置 1 的准确率不成比例地放大最终收益。而自回归起草模型为了压延迟只能做得很浅（EAGLE-3 就受此限制），位置 1 的容量打不过更深的并行主干：</p>
@@ -158,13 +159,13 @@ b_k=W_2\tanh(\text{out})
 <p>哪怕只给 DSpark 一个 <b>2 层</b>的串行头，表现也超过了 <b>5 层</b>的全并行 DFlash。总起草时间只增加约 <b>1%</b>，换来高达 <b>30%</b> 的草稿质量提升。<a href="https://mp.weixin.qq.com/s/RRHg9UCCInSc_zEcIgjNBQ">（微信原文 2.4.2）</a></p>
 </div>
 <figure>
-<img src="assets/img/depth-vs-accepted-length.png" alt="接受长度随串行头深度（1L/2L/5L）和起草方法（DSpark/DFlash）在八项基准上的散点对比">
+<img src="assets/img/depth-vs-accepted-length.png" width="844" height="279" alt="接受长度随串行头深度（1L/2L/5L）和起草方法（DSpark/DFlash）在八项基准上的散点对比">
 <figcaption>接受长度随串行头深度变化。<b>绿色圆点是 DSpark、蓝色是 DFlash，点的大小表示深度</b>。每个基准上 2L（浅绿）与 5L（深绿）明显高于 DFlash 的对应点——半层串行头换来 5 层并行的效果。注意聊天类基准（MT-Bench / Alpaca / Arena-Hard）上差距明显小于数学和代码。出处：微信原文 2.4.2</figcaption>
 </figure>
 
 <h2 class="deriv">六、DSpark 之二：置信度头与校准</h2>
 <figure>
-<img src="assets/img/why-scheduled-verification.png" alt="示意图：大的草稿块经全块验证产生性能瓶颈，分别受数据领域差异与系统负载影响">
+<img src="assets/img/why-scheduled-verification.png" width="1080" height="603" alt="示意图：大的草稿块经全块验证产生性能瓶颈，分别受数据领域差异与系统负载影响">
 <figcaption>为什么要"调度"验证而非全块验证。两个瓶颈各自独立成立：<b>因素一（数据领域差异）</b>结构化文本接受率高、开放式聊天接受率低；<b>因素二（系统负载）</b>高并发部署下每个验证 slot 都有机会成本，占用批处理容量会挤掉其他请求。此图为原文作者自绘。出处：微信原文 2.2 节</figcaption>
 </figure>
 <p>半自回归让 DSpark 能起草出很大的块，但<b>不加选择地验证整块会压低系统吞吐</b>。两个维度的原因：</p>
@@ -203,11 +204,11 @@ b_i^{\text{target}}=\operatorname{TV}\!\left(q(\cdot\mid x,\,y_{&lt;i}),\ p(\cdo
 </div>
 <p>把置信度当阈值用时，效果已经很明显（接受率随阈值提高而上升，因为估计器滤掉了会被拒的尾部 token）：聊天 45.7%→95.7%，数学 76.9%→92.5%，代码 67.6%→92.0%。<b>聊天的修剪幅度最大</b>——高熵的分布让固定长度验证最不划算。</p>
 <figure>
-<img src="assets/img/threshold-sweep.png" alt="数学/代码/聊天三个任务上，置信度阈值从 0 到 0.9 扫描时的每步平均 token 数（柱状）与接受率（折线）">
+<img src="assets/img/threshold-sweep.png" width="828" height="236" alt="数学/代码/聊天三个任务上，置信度阈值从 0 到 0.9 扫描时的每步平均 token 数（柱状）与接受率（折线）">
 <figcaption>静态阈值扫描诊断。柱状图是每步平均产出 token 数（斜纹部分为被拒 token），折线是接受率。<b>Chat 子图的修剪幅度显著大于 Math 与 Code</b>——这印证了上文"高熵分布让固定长度验证最不划算"的判断。数学与代码的曲线明显更平缓。出处：微信原文 2.4.3</figcaption>
 </figure>
 <figure>
-<img src="assets/img/reliability-diagram.png" alt="草稿位置 1/3/5/7 的可靠性图，含校准前后的对比曲线与 ECE / AUC 数值">
+<img src="assets/img/reliability-diagram.png" width="784" height="233" alt="草稿位置 1/3/5/7 的可靠性图，含校准前后的对比曲线与 ECE / AUC 数值">
 <figcaption>可靠性图（横轴模型预测的接受概率，纵轴经验观察频率，对角线为完美校准）。<b>橙色为校准前、蓝色为 STS 校准后</b>：校准前曲线整体位于对角线下方（系统性过度自信），校准后贴合对角线。注意 ECE 随位置下降（5.7%→3.3%），而 AUC 反而随位置上升（0.818→0.907）——越靠后的位置预测越容易，这正是 STS 逐位置校准而非一次性全局校准的理由。出处：微信原文 2.4.3</figcaption>
 </figure>
 
@@ -226,7 +227,7 @@ b_i^{\text{target}}=\operatorname{TV}\!\left(q(\cdot\mid x,\,y_{&lt;i}),\ p(\cdo
 
 <h3>7.1 贪心为什么是对的</h3>
 <figure>
-<img src="assets/img/algorithm1-prefix-scheduler.png" alt="Algorithm 1 Hardware-Aware Prefix Scheduler 的完整伪代码">
+<img src="assets/img/algorithm1-prefix-scheduler.png" width="850" height="465" alt="Algorithm 1 Hardware-Aware Prefix Scheduler 的完整伪代码">
 <figcaption>原文 Algorithm 1 伪代码。几个关键行：第 1 行 \(a_{r,j}=\prod_{i\le j} c_{r,i}\) 就是前缀存活概率；第 5 行初值 <b>Expected accepts \(\tau^*\leftarrow R\)</b>——每个请求至少贡献 1 个 bonus token，所以基数是请求数而不是 0；第 8 行 \(\tau^*\leftarrow\tau^*+a_{r,j}\) 说明每准入一个 token 的边际收益就是它的存活概率；第 12 行的 <b>break 就是第 7.3 节要讨论的正确性要求，不是性能优化</b>。出处：微信原文 2.2 节</figcaption>
 </figure>
 <p>看着像组合搜索，但因为存活概率 \(S_i\) 相对 \(n_i\) <b>单调不增</b>，贪心就够了：把请求的验证长度从 \(n\) 扩到 \(n+1\)，预期接受数的边际增益恰好等于 \(S_{n+1}\)。所以按存活概率全局排序，本身就尊重了块内的前缀依赖关系。</p>
@@ -251,7 +252,7 @@ b_i^{\text{target}}=\operatorname{TV}\!\left(q(\cdot\mid x,\,y_{&lt;i}),\ p(\cdo
 <div class="tablewrap">
 <table>
 <caption>异步调度：决策什么 vs 决策多少</caption>
-<thead><tr><th>决策内容</th><th>用哪份信息</th><th>作用</th></tr></thead>
+<thead><tr><th scope="col">决策内容</th><th scope="col">用哪份信息</th><th scope="col">作用</th></tr></thead>
 <tbody>
 <tr><td><b>决策哪些</b>（准入哪些 token）</td><td>当前步<b>最新</b>的累积置信度</td><td>排序、挑最有信心的一定在前</td></tr>
 <tr><td><b>决策多少</b>（截断到多长）</td><b>两步前</b>的置信度输出</td><td>估计容量上限，适配 ZOS 流水线</td></tr>
@@ -270,17 +271,17 @@ b_i^{\text{target}}=\operatorname{TV}\!\left(q(\cdot\mid x,\,y_{&lt;i}),\ p(\cdo
 
 <h2 class="deriv">九、实验数字汇总</h2>
 <figure>
-<img src="assets/img/serving-pareto.png" alt="DeepSeek-V4-Flash 与 V4-Pro 上聚合吞吐与单用户 TPS 的帕累托前沿对比（MTP vs DSpark）">
+<img src="assets/img/serving-pareto.png" width="873" height="284" alt="DeepSeek-V4-Flash 与 V4-Pro 上聚合吞吐与单用户 TPS 的帕累托前沿对比（MTP vs DSpark）">
 <figcaption>服务帕累托前沿。<b>蓝点为 MTP 基线、绿点为 DSpark，两片点云取自真实用户流量遥测</b>，实线为拟合的性能前沿。箭头标出的是同等吞吐量下的单用户速度提升（Flash +60%/+85%，Pro +57%/+78%）。注意蓝点云在低 TPS 端迅速塌到接近零——这就是高 SLA 下 MTP 基线"接近操作边界"的直观表现。出处：微信原文 2.5.4</figcaption>
 </figure>
 <figure>
-<img src="assets/img/throughput-under-load.png" alt="聚合吞吐（上排）与动态验证预算（下排）随并发请求数的变化">
+<img src="assets/img/throughput-under-load.png" width="855" height="409" alt="聚合吞吐（上排）与动态验证预算（下排）随并发请求数的变化">
 <figcaption>负载下的吞吐动态。上排为聚合吞吐、下排为验证预算。<b>蓝线（MTP）恒定在 2</b>，绿线（DSpark）从并发约 40 时的 5 随负载平滑回落到约 3.5——调度器在轻度流量下主动吃掉空闲算力，在高并发下主动收缩预算保住批处理容量。这条曲线是"置信度调度确实在按硬件容量调节"的最直接证据。出处：微信原文 2.5.4</figcaption>
 </figure>
 <div class="tablewrap">
 <table>
 <caption>DSpark 关键结果（均出自微信原文）</caption>
-<thead><tr><th>项目</th><th>数值</th></tr></thead>
+<thead><tr><th scope="col">项目</th><th scope="col">数值</th></tr></thead>
 <tbody>
 <tr><td>DSpark 位置 1 接受率（数学）</td><td>0.93 起步</td></tr>
 <tr><td>置信度头 ROC-AUC</td><td>0.81 → 0.90</td></tr>
@@ -307,7 +308,7 @@ b_i^{\text{target}}=\operatorname{TV}\!\left(q(\cdot\mid x,\,y_{&lt;i}),\ p(\cdo
 <div class="tablewrap">
 <table class="sym">
 <caption>V4.1 Flash 的 DSpark 相关配置</caption>
-<thead><tr><th>配置项</th><th>值</th><th>含义</th></tr></thead>
+<thead><tr><th scope="col">配置项</th><th scope="col">值</th><th scope="col">含义</th></tr></thead>
 <tbody>
 <tr><td>\(\texttt{dspark\_block\_size}\)</td><td>5</td><td>草稿块长度，对应 \(\gamma=5\)</td></tr>
 <tr><td>\(\texttt{dspark\_target\_layer\_ids}\)</td><td>[37, 38, 39]</td><td>3 个额外的 SWA-128 草稿层</td></tr>

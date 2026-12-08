@@ -31,7 +31,7 @@
 <p>Rejection sampling overall follows a few stages.</p>
 <ol class="lst"><li><strong>Prompt and reward model selection:</strong> First, you must select the prompts you want to train on, relative to other stages of training. The simplest method is to re-use every prompt from the first SFT/IFT stage, but this can cause some overfitting. Before doing rejection sampling, you must also have trained a reward model (see Chapter 5 for more <a href="https://livebook.manning.com/book/the-rlhf-book/chapter-9?potentialInternalRefId=11---book-markup-container">information). </a></li><li><strong>Generate completions from the starting checkpoint:</strong> Next, one must generate completions to the selected prompts with the model they want to optimize. This can involve tweaking many settings, such as sampling temperature, top-p, max sequence length, number of completions per <a href="https://livebook.manning.com/book/the-rlhf-book/chapter-9?potentialInternalRefId=12---book-markup-container">prompt, etc. </a></li><li><strong>Select top completions with a reward model</strong>: All completions are ranked by a reward model. This can include deduplication to only have one prompt per completion after this stage, or not, as a lot of the <a href="https://livebook.manning.com/book/the-rlhf-book/chapter-9?potentialInternalRefId=13---book-markup-container">decisions become based on empirical ablation studies. </a></li><li><strong>SFT on top completions:</strong> To finish rejection sampling, one instruction <a href="https://livebook.manning.com/book/the-rlhf-book/chapter-9?potentialInternalRefId=14---book-markup-container">fine-tunes the starting checkpoint on the selected completions. </a></li></ol>
 <p><a href="11-rejection-sampling.html">A visual overview of the rejection sampling process is included below in fig. 9.1.</a></p>
-<figure class="fig"><a class="zoom" href="assets/0105.png"><img src="assets/0105.png" alt="插图" loading="lazy"></a></figure>
+<figure class="fig"><a class="zoom" href="assets/0105.png"><img src="assets/0105.png" width="925" height="231" alt="插图" loading="lazy"></a></figure>
 <figcaption><span class="lbl">Figure 9.1</span> Rejection sampling overview.</figcaption>
 <p>The actual details on which prompts to use, how to select a reward model, how to sequence rejection sampling, etc. are not well documented in the literature. This chapter provides an overview of the methods and leaves further experimentation to the reader.</p>
 <h3 id="9-1-1-generating-completions"><a class="anchor" href="#9-1-1-generating-completions">#</a>9.1.1 Generating Completions</h3>
@@ -39,10 +39,10 @@
 <p>X = [x<sub>1</sub>, x<sub>2</sub>, . . . , x<sub>M</sub>]</p>
 <p>These prompts can come from many sources, but most commonly they come from the instruction training set.</p>
 <p>For each prompt x<sub>i</sub>, we generate N completions. We can represent this as a matrix:</p>
-<figure class="eq"><a class="zoom" href="assets/0106.png"><img src="assets/0106.png" alt="公式" loading="lazy"></a></figure>
+<figure class="eq"><a class="zoom" href="assets/0106.png"><img src="assets/0106.png" width="1422" height="119" alt="公式" loading="lazy"></a></figure>
 <p>the j-th sampled completion across all prompts.</p>
 <h3 id="9-1-2-scoring-completions"><a class="anchor" href="#9-1-2-scoring-completions">#</a>9.1.2 Scoring Completions</h3>
-<figure class="eq"><a class="zoom" href="assets/0107.png"><img src="assets/0107.png" alt="公式" loading="lazy"></a></figure>
+<figure class="eq"><a class="zoom" href="assets/0107.png"><img src="assets/0107.png" width="1422" height="73" alt="公式" loading="lazy"></a></figure>
 <p>of rewards. We’ll represent the rewards as a matrix R:</p>
 <p>Each reward r is computed by passing the completion y<sub>i</sub><sub>,</sub><sub>j</sub> and its corresponding prompt x<sub>i</sub> through a reward model R:</p>
 <p>r<sub>i</sub><sub>,</sub><sub>j</sub> = R(y<sub>i</sub><sub>,</sub><sub>j</sub> ∣x<sub>i</sub>)</p>
@@ -62,12 +62,12 @@
 <p>To get our selected completions, we need to map these flattened indices back to our original completion matrix Y. To recover the corresponding (prompt, completion) pair, you can map a zero-indexed flattened index k to (i, j) via i = ⌊k/N⌋+ 1 and j = (k mod N) + 1.</p>
 <h3 id="selection-example"><a class="anchor" href="#selection-example">#</a>SELECTION EXAMPLE</h3>
 <p>Consider the case where we have the following situation, with 5 prompts and 4 completions. We will show two ways of selecting the completions based on reward.</p>
-<figure class="eq"><a class="zoom" href="assets/0108.png"><img src="assets/0108.png" alt="公式" loading="lazy"></a></figure>
+<figure class="eq"><a class="zoom" href="assets/0108.png"><img src="assets/0108.png" width="1199" height="73" alt="公式" loading="lazy"></a></figure>
 <p>Using the argmax method, we select the best completion for each prompt:</p>
-<figure class="eq"><a class="zoom" href="assets/0109.png"><img src="assets/0109.png" alt="公式" loading="lazy"></a></figure>
+<figure class="eq"><a class="zoom" href="assets/0109.png"><img src="assets/0109.png" width="286" height="72" alt="公式" loading="lazy"></a></figure>
 <p>This means we would select:</p>
 <ul class="lst"><li><a href="https://livebook.manning.com/book/the-rlhf-book/chapter-9?potentialInternalRefId=54---book-markup-container">For prompt 1: completion 1 (reward 0.7) </a></li><li><a href="https://livebook.manning.com/book/the-rlhf-book/chapter-9?potentialInternalRefId=55---book-markup-container">For prompt 2: completion 2 (reward 0.8) </a></li><li><a href="https://livebook.manning.com/book/the-rlhf-book/chapter-9?potentialInternalRefId=56---book-markup-container">For prompt 3: completion 1 (reward 0.9) </a></li><li><a href="https://livebook.manning.com/book/the-rlhf-book/chapter-9?potentialInternalRefId=57---book-markup-container">For prompt 4: completion 3 (reward 0.8) </a></li><li><a href="https://livebook.manning.com/book/the-rlhf-book/chapter-9?potentialInternalRefId=58---book-markup-container">For prompt 5: completion 4 (reward 0.6) </a></li></ul>
-<figure class="eq"><a class="zoom" href="assets/0110.png"><img src="assets/0110.png" alt="公式" loading="lazy"></a></figure>
+<figure class="eq"><a class="zoom" href="assets/0110.png"><img src="assets/0110.png" width="1074" height="73" alt="公式" loading="lazy"></a></figure>
 <p>First, we flatten the reward matrix:</p>
 <p>R<sub>f</sub><sub>l</sub><sub>a</sub><sub>t</sub> = [0.7, 0.3, 0.5, 0.2, 0.4, 0.8, 0.6, 0.5, 0.9, 0.3, 0.4, 0.7, 0.2, 0.5, 0.8, 0.6, 0.5, 0.4, 0.3, 0.6]</p>
 <p>Now, we select the indices of the 5 highest values:</p>
@@ -99,10 +99,10 @@ np.allclose(x, x_sorted[np.argsort(sorted_indices)])</code></pre></div>
 <p>Best-of-N sampling is often included as a baseline relative to RLHF training methods. It is important to remember that BoN <em>does not</em> modify the underlying model, but is a sampling technique. For this reason, comparisons for BoN sampling to online training methods, such as PPO, are still valid in some contexts. For example, you can still measure the KL distance when running BoN sampling relative to any other policy.</p>
 <p>Here, we will show that when using simple BoN sampling over one prompt, both selection criteria shown above are equivalent.</p>
 <p>Let R be a reward vector for our single prompt with N completions:</p>
-<figure class="eq"><div class="eqno">Equation 9.1</div><a class="zoom" href="assets/0111.png"><img src="assets/0111.png" alt="公式 9.1" loading="lazy"></a></figure>
+<figure class="eq"><div class="eqno">Equation 9.1</div><a class="zoom" href="assets/0111.png"><img src="assets/0111.png" width="268" height="74" alt="公式 9.1" loading="lazy"></a></figure>
 <p>Where r<sub>j</sub> represents the reward for the j-th completion.</p>
 <p>Using the argmax method, we select the best completion for the prompt:</p>
-<figure class="eq"><div class="eqno">Equation 9.2</div><a class="zoom" href="assets/0112.png"><img src="assets/0112.png" alt="公式 9.2" loading="lazy"></a></figure>
+<figure class="eq"><div class="eqno">Equation 9.2</div><a class="zoom" href="assets/0112.png"><img src="assets/0112.png" width="276" height="90" alt="公式 9.2" loading="lazy"></a></figure>
 <p>Using the Top-K method with K = 1 reduces to the same method, which is common practice.</p>
 <p>[1]W. R. Gilks and P. Wild, “Adaptive rejection sampling for gibbs sampling,” <em>Journal of</em> <em>the Royal Statistical Society: Series C (Applied Statistics)</em>, vol. 41, no. 2, pp. 337– 348, 1992.</p>
 <p>[2]R. Nakano <em>et al.</em>, “Webgpt: Browser-assisted question-answering with human</p>

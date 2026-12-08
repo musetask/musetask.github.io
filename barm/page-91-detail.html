@@ -150,7 +150,7 @@ y_i = \gamma_i \cdot \frac{x_i}{\mathrm{RMS}(\mathbf{x})},
 
 <div class="tw">
 <table>
-<thead><tr><th>输入 \(x_i\)</th><th>\(x_i / 22.6517\)</th><th>图 C.2 标注</th></tr></thead>
+<thead><tr><th scope="col">输入 \(x_i\)</th><th scope="col">\(x_i / 22.6517\)</th><th scope="col">图 C.2 标注</th></tr></thead>
 <tbody>
 <tr><td>5.61</td><td>0.2477</td><td><b>0.25</b></td></tr>
 <tr><td>14.32</td><td>0.6322</td><td><b>0.63</b></td></tr>
@@ -185,7 +185,7 @@ y_i = \gamma_i \cdot \frac{x_i}{\mathrm{RMS}(\mathbf{x})},
 
 <div class="tw">
 <table>
-<thead><tr><th>\(x_i\)</th><th>\(x_i - 17.4667\)</th><th>除以 14.4212</th><th>图 C.2 标注</th></tr></thead>
+<thead><tr><th scope="col">\(x_i\)</th><th scope="col">\(x_i - 17.4667\)</th><th scope="col">除以 14.4212</th><th scope="col">图 C.2 标注</th></tr></thead>
 <tbody>
 <tr><td>5.61</td><td>−11.8567</td><td>−0.8222</td><td><b>−0.82</b></td></tr>
 <tr><td>14.32</td><td>−3.1467</td><td>−0.2182</td><td><b>−0.22</b></td></tr>
@@ -269,7 +269,7 @@ y_i = \gamma_i \cdot \frac{x_i}{\mathrm{RMS}(\mathbf{x})},
 
 <div class="tw">
 <table>
-<thead><tr><th></th><th>需要的 reduction</th><th>次数</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">需要的 reduction</th><th scope="col">次数</th></tr></thead>
 <tbody>
 <tr><td>LayerNorm</td><td>\(\sum x_i\)、\(\sum x_i^2\)、最后除法 <code>x.sum()</code> / <code>pow(2).mean()</code></td><td><b>2 次</b>跨特征 reduction</td></tr>
 <tr><td>RMSNorm</td><td>只需 <code>pow(2).mean()</code></td><td><b>1 次</b></td></tr>
@@ -289,7 +289,7 @@ y_i = \gamma_i \cdot \frac{x_i}{\mathrm{RMS}(\mathbf{x})},
 
 <div class="tw">
 <table>
-<thead><tr><th>方案</th><th>每层参数</th><th>57 层合计</th></tr></thead>
+<thead><tr><th scope="col">方案</th><th scope="col">每层参数</th><th scope="col">57 层合计</th></tr></thead>
 <tbody>
 <tr><td>LayerNorm（\(\gamma,\beta\)）</td><td>\(2 \times 1024 = 2048\)</td><td><b>116,736</b></td></tr>
 <tr><td>RMSNorm（只有 \(\gamma\)）</td><td>\(1 \times 1024 = 1024\)</td><td><b>58,368</b></td></tr>

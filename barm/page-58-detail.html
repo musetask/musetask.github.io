@@ -34,7 +34,7 @@
 
 <div class="tw">
 <table class="sym">
-<thead><tr><th>符号</th><th>含义</th></tr></thead>
+<thead><tr><th scope="col">符号</th><th scope="col">含义</th></tr></thead>
 <tbody>
 <tr><td>\(x\)</td><td>输入 prompt 的 token 序列，长度 \(P\)（prompt length）</td></tr>
 <tr><td>\(y_t\)</td><td>生成回答中的第 \(t\) 个 token，\(t = 1, \dots, T_i\)</td></tr>
@@ -177,7 +177,7 @@ P(y_t \mid y_{&lt;t}, x, \theta)
 
 <div class="tw">
 <table>
-<thead><tr><th>代码片段</th><th>对应数学</th><th>作用</th></tr></thead>
+<thead><tr><th scope="col">代码片段</th><th scope="col">对应数学</th><th scope="col">作用</th></tr></thead>
 <tbody>
 <tr><td><code>logprobs[:-1]</code></td><td>取行 \(0 \dots L-2\)</td><td>最后一行没有「下一个 token」，丢弃</td></tr>
 <tr><td><code>.gather(1, token_ids[1:])</code></td><td>\(\text{logprobs}[i-1,\, \text{token\_ids}[i]]\)</td><td><b>错位配对</b>：从每行 151,936 个值里挑出实际生成的那个 token 的标量值</td></tr>
@@ -240,7 +240,7 @@ next_token_logps = logprobs[t_idx, next_tokens]</code></pre>
 
 <div class="tw">
 <table>
-<thead><tr><th>回答</th><th>token 数</th><th>每步平均 logprob</th><th>sum</th><th>mean</th></tr></thead>
+<thead><tr><th scope="col">回答</th><th scope="col">token 数</th><th scope="col">每步平均 logprob</th><th scope="col">sum</th><th scope="col">mean</th></tr></thead>
 <tbody>
 <tr><td>答案 A</td><td>5</td><td>−0.1</td><td>−0.5</td><td>−0.1</td></tr>
 <tr><td>答案 B</td><td>500</td><td>−0.1</td><td>−50</td><td>−0.1</td></tr>
@@ -274,7 +274,7 @@ next_token_logps = logprobs[t_idx, next_tokens]</code></pre>
 
 <div class="tw">
 <table>
-<thead><tr><th>选择</th><th>梯度量级</th><th>后果</th></tr></thead>
+<thead><tr><th scope="col">选择</th><th scope="col">梯度量级</th><th scope="col">后果</th></tr></thead>
 <tbody>
 <tr><td><b>sum</b></td><td>\(\propto T_i\)</td><td>长回答对参数更新影响更大。<b>有偏</b>，但忠实反映「这个完整序列的联合概率有多小」</td></tr>
 <tr><td><b>mean</b></td><td>\(\propto T_i \cdot \frac{1}{T_i} = 1\)，每个 token 权重一样</td><td><b>丢失了「整个序列多不可能」的信息</b>，把长推理和短推理当等价看待</td></tr>
@@ -313,7 +313,7 @@ For two equally good answers, the optimization implicitly favors the shorter one
 
 <div class="tw">
 <table>
-<thead><tr><th>回答</th><th>reward</th><th>序列 logprob</th><th>观察</th></tr></thead>
+<thead><tr><th scope="col">回答</th><th scope="col">reward</th><th scope="col">序列 logprob</th><th scope="col">观察</th></tr></thead>
 <tbody>
 <tr><td><code>\boxed{83}</code></td><td>1</td><td>−7.92</td><td>最短 → 最高（最不负）</td></tr>
 <tr><td><code>The final answer is 83</code></td><td>0</td><td>−16.61</td><td>—</td></tr>
@@ -434,7 +434,7 @@ A_i = \frac{1-0.5}{0.5774} \approx 0.866, \qquad \frac{0-0.5}{0.5774} \approx -0
 
 <div class="tw">
 <table>
-<thead><tr><th>reward 向量</th><th>难度</th><th>原始 \(A_i\)（未标准化）</th><th>标准化后 \(A_i\)</th></tr></thead>
+<thead><tr><th scope="col">reward 向量</th><th scope="col">难度</th><th scope="col">原始 \(A_i\)（未标准化）</th><th scope="col">标准化后 \(A_i\)</th></tr></thead>
 <tbody>
 <tr><td>\([0, 0, 0, 1]\)</td><td>难（只有 1 个对）</td><td>\([-0.25, -0.25, -0.25, 0.75]\)</td><td>\([-0.5, -0.5, -0.5, +1.5]\)</td></tr>
 <tr><td>\([0, 0, 1, 1]\)</td><td>较易（2 个对）</td><td>\([-0.5, -0.5, 0.5, 0.5]\)</td><td>\([-0.866, -0.866, +0.866, +0.866]\)</td></tr>
@@ -446,7 +446,7 @@ A_i = \frac{1-0.5}{0.5774} \approx 0.866, \qquad \frac{0-0.5}{0.5774} \approx -0
 
 <div class="tw">
 <table>
-<thead><tr><th>adv_std 范围</th><th>含义</th></tr></thead>
+<thead><tr><th scope="col">adv_std 范围</th><th scope="col">含义</th></tr></thead>
 <tbody>
 <tr><td>接近 1</td><td>信号尺度良好，通常训练稳定</td></tr>
 <tr><td>非常小</td><td>学习信号消失，常伴随 reward collapse（组内全对或全错）</td></tr>
@@ -540,7 +540,7 @@ A &= [0.8659,\ 0.8659,\ -0.8659,\ -0.8659]
 
 <div class="tw">
 <table>
-<thead><tr><th>rollout</th><th>\(A_i\)</th><th>\(\log \pi\)</th><th>乘积</th><th>梯度的作用</th></tr></thead>
+<thead><tr><th scope="col">rollout</th><th scope="col">\(A_i\)</th><th scope="col">\(\log \pi\)</th><th scope="col">乘积</th><th scope="col">梯度的作用</th></tr></thead>
 <tbody>
 <tr><td><code>\boxed{83}</code></td><td>+0.87</td><td>−7.92</td><td><b>−6.86</b></td><td>✅ 正确 → <b>推高</b>其概率</td></tr>
 <tr><td><code>The correct answer is \boxed{83}</code></td><td>+0.87</td><td>−20.15</td><td><b>−17.45</b></td><td>✅ 正确 → <b>强烈</b>推高</td></tr>
@@ -602,7 +602,7 @@ A &= [0.8659,\ 0.8659,\ -0.8659,\ -0.8659]
 
 <div class="tw">
 <table>
-<thead><tr><th>小节</th><th>数学</th><th>作用</th><th>唯一要记的点</th></tr></thead>
+<thead><tr><th scope="col">小节</th><th scope="col">数学</th><th scope="col">作用</th><th scope="col">唯一要记的点</th></tr></thead>
 <tbody>
 <tr><td>6.8</td><td>链式法则 + 取对数</td><td>把「整个序列的可能性」变成可加、可微的标量</td><td>sum 是真实联合概率；mean 是长度归一化</td></tr>
 <tr><td>6.7</td><td>组内中心化 + 标准化</td><td>把绝对奖励变成相对信号，去掉 baseline</td><td>减均值 = 无 critic 的 advantage 估计</td></tr>
